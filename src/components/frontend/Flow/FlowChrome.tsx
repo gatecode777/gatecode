@@ -73,8 +73,20 @@ export default function FlowChrome() {
     );
     new Set([...zones, ...chapters]).forEach((el) => io.observe(el));
 
+    // Mark zones near the screen: only those animate the tone fade. Zones far
+    // away switch colour instantly (nobody can see them), which keeps a fade
+    // from restyling hundreds of off-screen elements on every frame.
+    const nearIo = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) (e.target as HTMLElement).toggleAttribute('data-near', e.isIntersecting);
+      },
+      { rootMargin: '40% 0px 40% 0px', threshold: 0 }
+    );
+    zones.forEach((z) => nearIo.observe(z));
+
     return () => {
       io.disconnect();
+      nearIo.disconnect();
       delete html.dataset.flowTone;
     };
   }, []);

@@ -77,6 +77,10 @@
 :where(.flow) a {
   color: inherit;
   text-decoration: none;
+  /* The global `a { transition: color }` would restart on every frame while
+     an inherited tone fade runs (dark <-> light), forcing a style recalc per
+     link per frame. Plain links just follow their parent's colour. */
+  transition: none;
 }
 :where(.flow) :where(ul, ol) {
   list-style: none;
@@ -2317,4 +2321,87 @@ html:not(.gc-js) .fl-caps__viewport,
     right: -25%;
     opacity: 0.5;
   }
+}
+
+/* ---------- fixes: readable stats, roomier services plate ---------- */
+
+/* Stats cards sit on a near-solid ink backing, so the particle wave shows
+   around and between the cards but never runs through their text. */
+.fl-stat {
+  background:
+    linear-gradient(165deg, rgba(15, 185, 177, 0.17), rgba(14, 58, 93, 0.16) 55%, rgba(128, 128, 128, 0.04)),
+    rgba(7, 11, 16, 0.9);
+}
+
+/* Services, desktop: the heading moves into the left column so the particle
+   plate can run the full height of the pinned stage on the right. */
+@media (min-width: 901px) {
+  .fl-services__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: clamp(32px, 4.5vw, 88px);
+  }
+  .fl-services__body {
+    display: contents;
+  }
+  .fl-services__head {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .fl-services__head .fl-eyebrow {
+    flex-basis: auto;
+  }
+  .fl-services__head .fl-h2 {
+    font-size: clamp(34px, min(3.7vw, 6.6vh), 66px);
+  }
+  .fl-services__sub {
+    margin-top: clamp(10px, 1.6vh, 18px);
+    text-align: left;
+  }
+  .fl-services__list {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    justify-content: flex-end;
+    margin-top: clamp(18px, 3.4vh, 44px);
+  }
+  .fl-svc__link,
+  .flow .fl-svc__link:hover {
+    padding-block: clamp(8px, 1.9vh, 24px);
+  }
+  .fl-svc__title {
+    font-size: clamp(24px, min(3vw, 5.2vh), 54px);
+  }
+  .fl-services__plate {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 0;
+  }
+  .fl-services__plate:has(.fl-smoke) .fl-services__captions {
+    margin-top: clamp(12px, 2vh, 18px);
+  }
+}
+
+/* ---------- perf: tone fades only where they can be seen ---------- */
+/* The root no longer animates `color` (that restyled the whole page per frame);
+   each zone near the screen fades on its own, far zones switch instantly. */
+.flow {
+  transition: none;
+}
+.flow [data-zone] {
+  color: var(--fg);
+}
+.flow [data-zone][data-near] {
+  transition: color 0.9s var(--gc-ease-io);
+}
+.flow [data-zone]:not([data-near]) * {
+  transition: none !important;
+}
+.fl-chrome {
+  transition: color 0.9s var(--gc-ease-io);
 }
