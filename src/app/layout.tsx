@@ -19,14 +19,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before first paint: flags JS-driven motion (so reveal states never flash),
+// skips the intro on repeat visits, and falls back to static content if the
+// motion layer has not booted within a few seconds.
+const motionBootScript = `(function(){try{var d=document.documentElement;d.classList.add('gc-js');if(location.pathname==='/'){d.setAttribute('data-flow-tone','ink')}var s=window.sessionStorage;if(location.pathname!=='/'||(s&&s.getItem('gc-intro'))){d.classList.add('gc-seen')}else if(s){s.setItem('gc-intro','1')}if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('gc-seen')}setTimeout(function(){if(!window.__gcMotion){d.classList.add('gc-fallback')}},4000)}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />

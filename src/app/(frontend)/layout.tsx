@@ -4,6 +4,7 @@ import Navbar from '@/components/frontend/Navbar/Navbar';
 
 const Footer = dynamic(() => import('@/components/frontend/Footer/Footer'));
 import FloatingWidgets from '@/components/frontend/FloatingWidgets/FloatingWidgets';
+import MotionRoot from '@/components/frontend/Motion/MotionRoot';
 import './frontend.css';
 
 export const metadata: Metadata = {
@@ -70,6 +71,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
       </main>
       <Footer />
       <FloatingWidgets />
+      <MotionRoot />
     </div>
   );
 }

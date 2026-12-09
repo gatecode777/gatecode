@@ -1,4 +1,4 @@
-const expertiseData = [
+export const expertiseData = [
   {
     title: 'Multi-Domain Expertise',
     description: 'Experience across IT services, BPO, data entry, accounting, and consultancy gives us a versatile edge.',

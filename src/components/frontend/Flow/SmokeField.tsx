@@ -1,0 +1,361 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { buildShape, type ShapeName } from './smokeShapes';
+
+type Props = {
+  /** Shapes to morph between. With more than one, the active index follows `data-step`
+   *  on the closest `[data-steps]` ancestor (set by the scroll engine), or `auto` cycling. */
+  shapes: ShapeName[];
+  /** Particle count on capable hardware (scaled down on small / weak devices). */
+  count?: number;
+  /** Cycle shapes every N ms instead of following the scroll step. */
+  auto?: number;
+  className?: string;
+  /** Base particle color (linear 0–1 rgb). */
+  color?: [number, number, number];
+  /** Camera tilt in radians (more negative looks further down onto the shape). */
+  pitch?: number;
+  /** Continuous spin around the vertical axis, radians per second. */
+  spin?: number;
+  /** Amplitude of the rolling wave applied to the cloud (for terrain shapes). */
+  wave?: number;
+  /** Point size multiplier. */
+  size?: number;
+};
+
+const VERT = `
+attribute vec3 aFrom;
+attribute vec3 aTo;
+attribute vec4 aRand;
+uniform float uMix;
+uniform float uTime;
+uniform float uAspect;
+uniform float uPx;
+uniform float uHover;
+uniform float uFit;
+uniform vec2 uMouse;
+uniform vec2 uVel;
+uniform vec2 uRot;
+uniform float uWave;
+varying float vAlpha;
+varying float vHot;
+
+mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
+mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
+
+void main(){
+  // staggered morph: every particle leaves at its own moment
+  float t = clamp(uMix * 1.6 - aRand.w * 0.6, 0.0, 1.0);
+  t = t * t * (3.0 - 2.0 * t);
+  vec3 p = mix(aFrom, aTo, t);
+
+  // dissolve into smoke mid-flight, reform at the end
+  float scatter = sin(t * 3.14159);
+  p += (aRand.xyz - 0.5) * scatter * 1.1;
+
+  // curling drift — keeps the cloud alive even when still
+  float ph = aRand.w * 6.2831;
+  float amp = 0.022 + scatter * 0.06 + aRand.x * 0.018;
+  p += vec3(
+    sin(uTime * 0.42 + p.y * 2.3 + ph),
+    cos(uTime * 0.35 + p.x * 1.9 + ph * 1.3),
+    sin(uTime * 0.29 + p.z * 2.1 + ph * 0.7)
+  ) * amp;
+  // rolling terrain
+  p.y += uWave * (sin(p.x * 1.6 + uTime * 0.7) * 0.6 + cos(p.z * 2.2 - uTime * 0.5) * 0.4 + sin((p.x + p.z) * 3.1 + uTime * 1.1) * 0.18);
+
+  p = rotX(uRot.x) * rotY(uRot.y) * p;
+  p *= uFit;
+
+  float depth = p.z + 3.4;
+  vec2 ndc = p.xy * (2.6 / depth);
+  ndc.x /= uAspect;
+
+  // cursor: push particles aside and swirl them like a hand through smoke
+  vec2 d = ndc - uMouse;
+  d.x *= uAspect;
+  float r2 = dot(d, d);
+  float f = exp(-r2 * 14.0) * uHover;
+  vec2 dir = d / (sqrt(r2) + 1e-4);
+  vec2 push = dir * f * (0.1 + aRand.z * 0.12) + vec2(-dir.y, dir.x) * f * 0.07 + uVel * f * 1.4;
+  push.x /= uAspect;
+  ndc += push;
+
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  gl_PointSize = uPx * (0.65 + aRand.w * 0.9) * (3.4 / depth);
+  vAlpha = (0.32 + aRand.y * 0.55) * smoothstep(5.2, 2.2, depth);
+  vHot = f;
+}
+`;
+
+const FRAG = `
+precision mediump float;
+uniform vec3 uColor;
+uniform float uFade;
+varying float vAlpha;
+varying float vHot;
+void main(){
+  vec2 c = gl_PointCoord - 0.5;
+  float d = dot(c, c);
+  if (d > 0.25) discard;
+  float a = smoothstep(0.25, 0.02, d) * vAlpha * uFade;
+  vec3 col = mix(uColor, vec3(0.37, 0.89, 0.85), clamp(vHot * 1.4, 0.0, 1.0));
+  gl_FragColor = vec4(col * a, a);
+}
+`;
+
+function compile(gl: WebGLRenderingContext, type: number, src: string) {
+  const s = gl.createShader(type)!;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    if (!gl.isContextLost()) console.warn('[SmokeField]', gl.getShaderInfoLog(s));
+    return null;
+  }
+  return s;
+}
+
+export default function SmokeField({ shapes, count = 60000, auto, className, color = [0.86, 0.95, 0.9], pitch = -0.42, spin = 0, wave = 0, size = 1 }: Props) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const shapesKey = shapes.join(',');
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+    if (!gl) {
+      canvas.dataset.fallback = 'true';
+      return;
+    }
+
+    const html = document.documentElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = window.innerWidth < 900;
+    const lite = html.classList.contains('gc-lite');
+    const n = Math.floor(count * (lite ? 0.35 : small ? 0.5 : 1));
+    const list = shapesKey.split(',') as ShapeName[];
+    const clouds = list.map((s) => buildShape(s, n));
+
+    const vs = compile(gl, gl.VERTEX_SHADER, VERT);
+    const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    // random per-particle attributes
+    const rnd = new Float32Array(n * 4);
+    let seed = 12345;
+    for (let i = 0; i < rnd.length; i++) {
+      seed = (seed * 16807) % 2147483647;
+      rnd[i] = seed / 2147483647;
+    }
+    const bufs: WebGLBuffer[] = [];
+    const mkBuf = (data: Float32Array, name: string, size: number) => {
+      const buf = gl.createBuffer()!;
+      bufs.push(buf);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+      const loc = gl.getAttribLocation(prog, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+      return buf;
+    };
+    const fromBuf = mkBuf(clouds[0], 'aFrom', 3);
+    const toBuf = mkBuf(clouds[0], 'aTo', 3);
+    mkBuf(rnd, 'aRand', 4);
+
+    const U = (name: string) => gl.getUniformLocation(prog, name);
+    const u = {
+      mix: U('uMix'),
+      time: U('uTime'),
+      aspect: U('uAspect'),
+      px: U('uPx'),
+      hover: U('uHover'),
+      fit: U('uFit'),
+      mouse: U('uMouse'),
+      vel: U('uVel'),
+      rot: U('uRot'),
+      color: U('uColor'),
+      fade: U('uFade'),
+      wave: U('uWave'),
+    };
+    gl.uniform3f(u.color, color[0], color[1], color[2]);
+    gl.uniform1f(u.wave, wave);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.DEPTH_TEST);
+
+    // ---- state ----
+    let current = 0; // shape currently being morphed towards
+    let fromData = clouds[0];
+    const scratch = new Float32Array(n * 3);
+    let mixV = 1;
+    let fade = 0;
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, hover: 0, thover: 0 };
+    let dpr = 1;
+    let aspect = 1;
+    let visible = false;
+    let raf = 0;
+    const t0 = performance.now();
+    let last = t0;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      aspect = w / Math.max(1, h);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(u.aspect, aspect);
+      // keep the shape inside narrow (portrait) frames
+      gl.uniform1f(u.fit, Math.min(1, aspect * 0.95));
+      gl.uniform1f(u.px, 1.25 * size * dpr);
+    };
+
+    const goTo = (idx: number) => {
+      idx = ((idx % clouds.length) + clouds.length) % clouds.length;
+      if (idx === current) return;
+      // start the new morph from wherever the particles roughly are now
+      let start = clouds[current];
+      if (mixV < 1) {
+        const e = mixV * mixV * (3 - 2 * mixV);
+        for (let i = 0; i < scratch.length; i++) scratch[i] = fromData[i] + (clouds[current][i] - fromData[i]) * e;
+        start = scratch.slice();
+      }
+      fromData = start;
+      gl.bindBuffer(gl.ARRAY_BUFFER, fromBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, start, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, toBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, clouds[idx], gl.DYNAMIC_DRAW);
+      current = idx;
+      mixV = 0;
+    };
+
+    const frame = (now: number) => {
+      raf = 0;
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const time = reduce ? 0 : (now - t0) / 1000;
+
+      mixV = Math.min(1, mixV + dt / (reduce ? 0.01 : 1.9));
+      fade = Math.min(1, fade + dt / 1.2);
+
+      const k = 1 - Math.pow(0.0015, dt);
+      const px = mouse.x;
+      const py = mouse.y;
+      mouse.x += (mouse.tx - mouse.x) * k;
+      mouse.y += (mouse.ty - mouse.y) * k;
+      mouse.vx += ((mouse.x - px) - mouse.vx) * 0.2;
+      mouse.vy += ((mouse.y - py) - mouse.vy) * 0.2;
+      mouse.hover += (mouse.thover - mouse.hover) * (1 - Math.pow(0.02, dt));
+
+      const yaw = -0.38 + (reduce ? 0 : spin ? time * spin : Math.sin(time * 0.16) * 0.32) + mouse.x * 0.3 * mouse.hover;
+      const tilt = pitch + (reduce ? 0 : Math.sin(time * 0.11) * 0.08) + mouse.y * 0.15 * mouse.hover;
+
+      gl.uniform1f(u.mix, mixV);
+      gl.uniform1f(u.time, time);
+      gl.uniform1f(u.hover, reduce ? 0 : mouse.hover);
+      gl.uniform2f(u.mouse, mouse.x, mouse.y);
+      gl.uniform2f(u.vel, mouse.vx, mouse.vy);
+      gl.uniform2f(u.rot, tilt, yaw);
+      gl.uniform1f(u.fade, fade);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.POINTS, 0, n);
+
+      if (visible && !reduce) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => {
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
+    // ---- inputs ----
+    const onMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      mouse.tx = x;
+      mouse.ty = y;
+      mouse.thover = Math.abs(x) < 1.15 && Math.abs(y) < 1.15 ? 1 : 0;
+      if (reduce) kick();
+    };
+    const onLeave = () => {
+      mouse.thover = 0;
+      mouse.tx *= 0.3;
+      mouse.ty *= 0.3;
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+
+    // step from the scroll engine
+    const host = canvas.closest<HTMLElement>('[data-steps]');
+    let mo: MutationObserver | null = null;
+    if (host && clouds.length > 1 && !auto) {
+      const read = () => goTo(Number(host.dataset.step || 0));
+      mo = new MutationObserver(() => {
+        read();
+        kick();
+      });
+      mo.observe(host, { attributes: true, attributeFilter: ['data-step'] });
+      // initial shape without a morph
+      const s = Number(host.dataset.step || 0);
+      if (s > 0) {
+        current = s % clouds.length;
+        fromData = clouds[current];
+        gl.bindBuffer(gl.ARRAY_BUFFER, fromBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, clouds[current], gl.DYNAMIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, toBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, clouds[current], gl.DYNAMIC_DRAW);
+      }
+    }
+    let timer: ReturnType<typeof setInterval> | undefined;
+    if (auto && clouds.length > 1) timer = setInterval(() => visible && goTo(current + 1), auto);
+
+    // only animate while on screen
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible) kick();
+      },
+      { rootMargin: '80px' }
+    );
+    io.observe(canvas);
+    const ro = new ResizeObserver(() => {
+      resize();
+      kick();
+    });
+    ro.observe(canvas);
+    resize();
+    kick();
+
+    const onLost = (e: Event) => e.preventDefault();
+    canvas.addEventListener('webglcontextlost', onLost);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      if (timer) clearInterval(timer);
+      mo?.disconnect();
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      // free GPU memory but keep the context: a remount (React dev / HMR) reuses this canvas
+      bufs.forEach((b) => gl.deleteBuffer(b));
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shapesKey, count, auto, pitch, spin, wave, size]);
+
+  return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
+}
