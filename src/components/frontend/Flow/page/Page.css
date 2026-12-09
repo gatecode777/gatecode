@@ -1748,3 +1748,61 @@ a.pg-contact__card:hover {
 .pg-legacy .case-study {
   background: transparent;
 }
+
+/* ---------- Header dropdowns + mobile menu in the flow theme (overrides Navbar/NavbarDropdown.css) ---------- */
+.services-dropdown,
+.simple-dropdown {
+  background: rgba(9, 14, 19, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.services-dropdown__heading {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0fb9b1;
+}
+.services-dropdown__link,
+.services-dropdown__text,
+.simple-dropdown__link {
+  color: rgba(255, 255, 255, 0.86);
+}
+.services-dropdown__sublink,
+.services-dropdown__item {
+  color: rgba(255, 255, 255, 0.58);
+}
+.services-dropdown__link:hover,
+.services-dropdown__text:hover,
+.services-dropdown__sublink:hover,
+.simple-dropdown__link:hover {
+  color: #0fb9b1;
+  background: rgba(15, 185, 177, 0.08);
+}
+.services-dropdown__bullet { color: #0fb9b1; }
+.services-dropdown__column,
+.services-dropdown__group { border-color: rgba(255, 255, 255, 0.08); }
+
+/* Mobile menu */
+.navbar__mobile-menu {
+  background: rgba(7, 11, 16, 0.97);
+  width: 100%;
+  border-radius: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+.navbar__mobile-link { width: 100%; color: rgba(255, 255, 255, 0.86); border-bottom: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0; }
+.navbar__mobile-link:hover { color: #0fb9b1; background: rgba(15, 185, 177, 0.06); }
+.navbar__mobile-actions { border-top-color: rgba(255, 255, 255, 0.08); }
+.services-dropdown--mobile,
+.simple-dropdown--mobile,
+.services-dropdown--mobile .services-dropdown__container {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.simple-dropdown--mobile .simple-dropdown__link { color: rgba(255, 255, 255, 0.66); }
