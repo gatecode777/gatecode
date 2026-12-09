@@ -5,6 +5,7 @@ import Navbar from '@/components/frontend/Navbar/Navbar';
 const Footer = dynamic(() => import('@/components/frontend/Footer/Footer'));
 import FloatingWidgets from '@/components/frontend/FloatingWidgets/FloatingWidgets';
 import MotionRoot from '@/components/frontend/Motion/MotionRoot';
+import { organizationLd } from '@/components/frontend/Flow/page/seo';
 import './frontend.css';
 
 export const metadata: Metadata = {
@@ -36,34 +37,11 @@ export const metadata: Metadata = {
 };
 
 export default function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': 'https://www.gatecode.in/#organization',
-    name: 'Gatecode Technologies Pvt. Ltd.',
-    alternateName: 'Gatecode Technologies',
-    url: 'https://www.gatecode.in',
-    logo: 'https://www.gatecode.in/images/logo.webp',
-    image: 'https://www.gatecode.in/images/digitalbg1.webp',
-    description: 'Gatecode Technologies is a premier Web & Custom Software Development Company in Jaipur, India providing software engineering and digital solutions.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Jaipur',
-      addressRegion: 'Rajasthan',
-      addressCountry: 'India',
-    },
-    priceRange: '$$',
-    sameAs: [
-      'https://gatecode.hashnode.dev',
-      'https://medium.com',
-    ],
-  };
-
   return (
     <div className="">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd()).replace(/</g, '\\u003c') }}
       />
       <Navbar />
       <main id="main-content">

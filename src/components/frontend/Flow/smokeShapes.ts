@@ -4,7 +4,13 @@
  * A share of each cloud is always loose haze so shapes read as smoke, not wireframes.
  */
 
-export type ShapeName = 'browser' | 'hub' | 'chart' | 'data' | 'growth' | 'portal' | 'drift' | 'core' | 'wave' | 'vortex';
+export type ShapeName =
+  | 'browser' | 'hub' | 'chart' | 'data' | 'growth' | 'portal' | 'drift' | 'core' | 'wave' | 'vortex'
+  // service pages
+  | 'code' | 'layers' | 'gear' | 'phone' | 'search' | 'chat' | 'mail' | 'doc' | 'funnel' | 'grid'
+  | 'headset' | 'shield' | 'pen' | 'cube' | 'pin'
+  // city pages
+  | 'palace' | 'gate' | 'arch' | 'towers' | 'fort';
 
 type Vec3 = [number, number, number];
 
@@ -117,6 +123,27 @@ class Builder {
       this.push(c[0] + Math.cos(a) * rr, y, c[2] + Math.sin(a) * rr);
     }
   }
+  /** Rectangle outline in the x/y plane. */
+  frame(x0: number, y0: number, x1: number, y1: number, z: number, thick: number, share: number) {
+    const w = x1 - x0;
+    const h = y1 - y0;
+    const per = 2 * (w + h);
+    this.line([x0, y0, z], [x1, y0, z], thick, (share * w) / per);
+    this.line([x0, y1, z], [x1, y1, z], thick, (share * w) / per);
+    this.line([x0, y0, z], [x0, y1, z], thick, (share * h) / per);
+    this.line([x1, y0, z], [x1, y1, z], thick, (share * h) / per);
+  }
+  /** Flat sheet in the x/z plane at height y. */
+  slab(c: Vec3, w: number, d: number, jitter: number, share: number) {
+    const m = this.count(share);
+    for (let j = 0; j < m; j++) {
+      this.push(
+        c[0] + (this.r() - 0.5) * w + this.gauss() * jitter,
+        c[1] + this.gauss() * jitter,
+        c[2] + (this.r() - 0.5) * d + this.gauss() * jitter
+      );
+    }
+  }
   /** Loose drifting haze around everything so far — the "smoke" edge. */
   haze(spread: number) {
     const placed = this.i;
@@ -137,9 +164,9 @@ class Builder {
   }
 }
 
-const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
+const generators = {
   /** Web development — a floating browser window with code lines and a cursor beam. */
-  browser(b) {
+  browser(b: Builder) {
     const z = 0;
     b.rect(-1.05, -0.7, 1.05, 0.7, z, 0.015, 0.3);
     b.rect(-1.05, 0.55, 1.05, 0.7, z + 0.02, 0.01, 0.08);
@@ -161,7 +188,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** BPO — a central hub with agents orbiting on a ring, connected by beams. */
-  hub(b) {
+  hub(b: Builder) {
     b.ball([0, 0, 0], 0.55, 0.16);
     const nodes = 7;
     for (let k = 0; k < nodes; k++) {
@@ -176,7 +203,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Accounting — a 3D bar chart on a grid floor with a trend line. */
-  chart(b) {
+  chart(b: Builder) {
     // floor (x/z plane)
     const fm = b.count(0.16);
     for (let j = 0; j < fm; j++) b.push(-1.1 + 2.2 * b.r(), -0.7 + b.gauss() * 0.01, -0.6 + 1.2 * b.r());
@@ -192,7 +219,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Data management — stacked database disks with a data stream rising through. */
-  data(b) {
+  data(b: Builder) {
     for (let k = 0; k < 4; k++) b.disk([0, -0.75 + k * 0.42, 0], 0.72, 0.26, 0.15);
     b.line([0, -1.1, 0], [0, 1.15, 0], 0.05, 0.08);
     for (let k = 0; k < 5; k++) {
@@ -203,7 +230,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Digital marketing — a launch arc from a dense origin into spreading audience clouds. */
-  growth(b) {
+  growth(b: Builder) {
     b.curve([-1.05, -0.8, 0.2], [-0.2, -0.65, 0.0], [0.75, 0.75, -0.2], 0.016, 0.14);
     b.ball([0.75, 0.75, -0.2], 0.3, 0.07);
     b.ball([-1.05, -0.8, 0.2], 0.16, 0.025);
@@ -214,7 +241,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Hero — a slowly swirling gate/portal of smoke. */
-  portal(b) {
+  portal(b: Builder) {
     b.ring([0, 0, 0], 0.95, 0.06, 0.34, Math.PI / 2);
     b.ring([0, 0, 0], 0.72, 0.1, 0.16, Math.PI / 2);
     b.ball([0, 0, 0], 0.9, 0.12);
@@ -223,7 +250,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Scattered, directionless haze — the "before" state. */
-  drift(b) {
+  drift(b: Builder) {
     for (let k = 0; k < 9; k++) {
       const c: Vec3 = [(b.r() - 0.5) * 3.6, (b.r() - 0.5) * 1.8, (b.r() - 0.5) * 1.6];
       b.ball(c, 0.4 + b.r() * 0.7, 0.07);
@@ -234,7 +261,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Everything condensed into one dense core with an orbit shell. */
-  core(b) {
+  core(b: Builder) {
     b.ball([0, 0, 0], 0.75, 0.32);
     const m = b.count(0.22);
     for (let j = 0; j < m; j++) {
@@ -251,7 +278,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Flat lattice terrain; the shader rolls it into waves. */
-  wave(b) {
+  wave(b: Builder) {
     const W = 3.4;
     const D = 1.6;
     const lines = b.count(0.62);
@@ -270,7 +297,7 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 
   /** Three-armed spiral galaxy (x/z plane) — spun by the camera. */
-  vortex(b) {
+  vortex(b: Builder) {
     b.ball([0, 0, 0], 0.38, 0.12);
     const arms = 3;
     const m = b.count(0.68);
@@ -286,13 +313,237 @@ const generators: Record<ShapeName, (b: Builder) => Float32Array> = {
   },
 };
 
+const UP = Math.PI / 2; // ring tilt that turns an x/z ring to face the camera
+
+Object.assign(generators, {
+  /** Software — a floating </> */
+  code(b: Builder) {
+    b.line([-0.5, 0.5, 0], [-1.05, 0, 0], 0.024, 0.1);
+    b.line([-1.05, 0, 0], [-0.5, -0.5, 0], 0.024, 0.1);
+    b.line([0.5, 0.5, 0], [1.05, 0, 0], 0.024, 0.1);
+    b.line([1.05, 0, 0], [0.5, -0.5, 0], 0.024, 0.1);
+    b.line([0.24, 0.68, 0.05], [-0.24, -0.68, -0.05], 0.024, 0.13);
+    b.ball([0, 0, -0.2], 1.1, 0.1);
+    return b.haze(0.1);
+  },
+  /** UI/UX — stacked interface layers. */
+  layers(b: Builder) {
+    for (let k = 0; k < 3; k++) {
+      const y = -0.55 + k * 0.55;
+      b.slab([0, y, 0], 1.7, 1.15, 0.012, 0.13);
+      b.slab([-0.45, y + 0.02, -0.2], 0.55, 0.35, 0.01, 0.035);
+      b.line([-0.05, y + 0.02, 0.25], [0.7, y + 0.02, 0.25], 0.01, 0.02);
+    }
+    b.line([0.85, -0.55, 0.58], [0.85, 0.55, 0.58], 0.01, 0.03);
+    return b.haze(0.09);
+  },
+  /** Support & maintenance — a turning gear. */
+  gear(b: Builder) {
+    b.ring([0, 0, 0], 0.72, 0.05, 0.26, UP);
+    b.ring([0, 0, 0], 0.28, 0.04, 0.1, UP);
+    const teeth = 10;
+    for (let k = 0; k < teeth; k++) {
+      const a = (k / teeth) * Math.PI * 2;
+      b.box([Math.cos(a) * 0.9, Math.sin(a) * 0.9, 0], [0.2, 0.2, 0.18], 0.026);
+    }
+    for (let k = 0; k < 4; k++) {
+      const a = (k / 4) * Math.PI * 2 + 0.4;
+      b.line([Math.cos(a) * 0.3, Math.sin(a) * 0.3, 0], [Math.cos(a) * 0.7, Math.sin(a) * 0.7, 0], 0.02, 0.02);
+    }
+    return b.haze(0.1);
+  },
+  /** Mobile apps — a phone with an app grid. */
+  phone(b: Builder) {
+    b.frame(-0.5, -0.95, 0.5, 0.95, 0, 0.02, 0.24);
+    b.rect(-0.44, -0.82, 0.44, 0.82, -0.02, 0.01, 0.12);
+    b.line([-0.12, 0.88, 0.02], [0.12, 0.88, 0.02], 0.012, 0.015);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) b.ball([-0.27 + c * 0.27, 0.55 - r * 0.32, 0.06], 0.13, 0.016);
+    b.line([-0.15, -0.86, 0.03], [0.15, -0.86, 0.03], 0.01, 0.01);
+    return b.haze(0.09);
+  },
+  /** SEO & search — a magnifying glass over a results list. */
+  search(b: Builder) {
+    b.ring([-0.2, 0.2, 0], 0.55, 0.045, 0.28, UP);
+    b.line([0.2, -0.2, 0], [0.9, -0.9, 0], 0.06, 0.16);
+    b.ball([-0.2, 0.2, -0.05], 0.55, 0.08);
+    for (let k = 0; k < 3; k++) b.line([-0.5, 0.42 - k * 0.2, 0.02], [0.05 - k * 0.12, 0.42 - k * 0.2, 0.02], 0.012, 0.025);
+    return b.haze(0.1);
+  },
+  /** Social & support — two speech bubbles. */
+  chat(b: Builder) {
+    b.frame(-1.0, -0.05, 0.35, 0.7, 0, 0.02, 0.14);
+    b.line([-0.7, -0.05, 0], [-0.82, -0.3, 0], 0.018, 0.02);
+    for (let k = 0; k < 3; k++) b.ball([-0.55 + k * 0.22, 0.33, 0.02], 0.1, 0.02);
+    b.frame(-0.25, -0.75, 1.0, -0.12, 0.25, 0.02, 0.13);
+    b.line([0.7, -0.75, 0.25], [0.82, -0.98, 0.25], 0.018, 0.02);
+    b.rect(-0.2, -0.7, 0.95, -0.17, 0.24, 0.01, 0.1);
+    return b.haze(0.1);
+  },
+  /** Email — an envelope. */
+  mail(b: Builder) {
+    b.frame(-0.95, -0.6, 0.95, 0.6, 0, 0.02, 0.2);
+    b.line([-0.95, 0.6, 0], [0, -0.08, 0.05], 0.02, 0.07);
+    b.line([0.95, 0.6, 0], [0, -0.08, 0.05], 0.02, 0.07);
+    b.line([-0.95, -0.6, 0], [-0.25, 0.05, 0.02], 0.016, 0.03);
+    b.line([0.95, -0.6, 0], [0.25, 0.05, 0.02], 0.016, 0.03);
+    b.rect(-0.9, -0.55, 0.9, 0.55, -0.03, 0.01, 0.12);
+    return b.haze(0.1);
+  },
+  /** Content, documents & tax — a page of text. */
+  doc(b: Builder) {
+    b.frame(-0.62, -0.85, 0.62, 0.85, 0, 0.018, 0.18);
+    b.rect(-0.58, -0.8, 0.58, 0.8, -0.02, 0.01, 0.1);
+    b.line([0.32, 0.85, 0.02], [0.62, 0.55, 0.02], 0.016, 0.02);
+    const rows = [0.5, 0.3, 0.1, -0.1, -0.3, -0.5];
+    rows.forEach((y, k) => b.line([-0.42, y, 0.04], [k % 2 ? 0.2 : 0.42, y, 0.04], 0.012, 0.03));
+    b.ball([0.25, -0.62, 0.06], 0.2, 0.03);
+    return b.haze(0.1);
+  },
+  /** Lead generation — a funnel with leads dropping through. */
+  funnel(b: Builder) {
+    for (let k = 0; k < 6; k++) b.ring([0, 0.75 - k * 0.24, 0], 1.0 - k * 0.15, 0.02, 0.05);
+    b.line([0, -0.45, 0], [0, -1.05, 0], 0.05, 0.08);
+    for (let k = 0; k < 7; k++) b.ball([(b.r() - 0.5) * 1.3, 0.95 + b.r() * 0.35, (b.r() - 0.5) * 0.6], 0.12, 0.012);
+    return b.haze(0.1);
+  },
+  /** Data entry & spreadsheets — a sheet of cells. */
+  grid(b: Builder) {
+    for (let r = 0; r <= 5; r++) b.line([-1.0, -0.7 + r * 0.28, 0], [1.0, -0.7 + r * 0.28, 0], 0.01, 0.028);
+    for (let c = 0; c <= 5; c++) b.line([-1.0 + c * 0.4, -0.7, 0], [-1.0 + c * 0.4, 0.7, 0], 0.01, 0.022);
+    const filled = [[0, 0], [1, 2], [2, 1], [3, 3], [4, 0], [2, 4], [0, 3], [4, 4]];
+    for (const [r, c] of filled) b.rect(-0.98 + c * 0.4, -0.68 + r * 0.28, -0.64 + c * 0.4, -0.44 + r * 0.28, 0.02, 0.006, 0.03);
+    b.rect(-1.0, 0.7, 1.0, 0.86, 0.01, 0.01, 0.06);
+    return b.haze(0.08);
+  },
+  /** Call centre & tech support — a headset. */
+  headset(b: Builder) {
+    b.curve([-0.78, -0.05, 0], [0, 1.25, 0], [0.78, -0.05, 0], 0.035, 0.2);
+    b.ball([-0.82, -0.25, 0], 0.4, 0.12);
+    b.ball([0.82, -0.25, 0], 0.4, 0.12);
+    b.curve([-0.82, -0.45, 0.1], [-0.7, -0.95, 0.3], [-0.05, -0.85, 0.35], 0.02, 0.06);
+    b.ball([-0.02, -0.85, 0.35], 0.16, 0.03);
+    return b.haze(0.1);
+  },
+  /** Audit & compliance — a shield with a check. */
+  shield(b: Builder) {
+    b.line([-0.75, 0.72, 0], [0.75, 0.72, 0], 0.02, 0.06);
+    b.curve([-0.75, 0.72, 0], [-0.8, -0.35, 0], [0, -0.98, 0], 0.02, 0.12);
+    b.curve([0.75, 0.72, 0], [0.8, -0.35, 0], [0, -0.98, 0], 0.02, 0.12);
+    b.ball([0, 0, -0.08], 0.85, 0.1);
+    b.line([-0.32, 0.0, 0.08], [-0.06, -0.28, 0.08], 0.03, 0.04);
+    b.line([-0.06, -0.28, 0.08], [0.4, 0.3, 0.08], 0.03, 0.06);
+    return b.haze(0.1);
+  },
+  /** Graphic design — a pen nib drawing a bezier curve. */
+  pen(b: Builder) {
+    b.line([0, -0.25, 0], [-0.42, 0.45, 0], 0.02, 0.07);
+    b.line([0, -0.25, 0], [0.42, 0.45, 0], 0.02, 0.07);
+    b.curve([-0.42, 0.45, 0], [0, 0.75, 0], [0.42, 0.45, 0], 0.02, 0.05);
+    b.line([0, -0.25, 0.02], [0, 0.3, 0.02], 0.012, 0.03);
+    b.ring([0, 0.3, 0.02], 0.07, 0.012, 0.02, UP);
+    b.curve([-1.05, -0.9, 0.2], [-0.2, -0.05, 0.3], [1.05, -0.85, 0.1], 0.016, 0.12);
+    b.ball([-1.05, -0.9, 0.2], 0.12, 0.02);
+    b.ball([1.05, -0.85, 0.1], 0.12, 0.02);
+    b.line([-0.2, -0.05, 0.3], [-0.7, 0.3, 0.3], 0.01, 0.02);
+    b.ball([-0.7, 0.3, 0.3], 0.1, 0.012);
+    return b.haze(0.1);
+  },
+  /** Packaging & products — a cube. */
+  cube(b: Builder) {
+    const s = 0.62;
+    const v: Vec3[] = [];
+    for (const x of [-s, s]) for (const y of [-s, s]) for (const z of [-s, s]) v.push([x, y, z]);
+    const edges = [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]];
+    for (const [a, c] of edges) b.line(v[a], v[c], 0.02, 0.045);
+    b.box([0, 0, 0], [s * 1.6, s * 1.6, s * 1.6], 0.12);
+    return b.haze(0.1);
+  },
+  /** Locations — a map pin over a ground ring. */
+  pin(b: Builder) {
+    b.ring([0, 0.35, 0], 0.5, 0.03, 0.18, UP);
+    b.curve([-0.47, 0.18, 0], [-0.3, -0.35, 0], [0, -0.85, 0], 0.025, 0.09);
+    b.curve([0.47, 0.18, 0], [0.3, -0.35, 0], [0, -0.85, 0], 0.025, 0.09);
+    b.ball([0, 0.35, 0], 0.32, 0.06);
+    b.ring([0, -0.95, 0], 0.7, 0.02, 0.1);
+    b.ring([0, -0.95, 0], 1.2, 0.03, 0.08);
+    return b.haze(0.12);
+  },
+  /** Jaipur — a stepped palace facade of small windows (jharokhas). */
+  palace(b: Builder) {
+    const rows = 8;
+    for (let r = 0; r < rows; r++) {
+      const y = -0.85 + r * 0.22;
+      const cols = Math.max(1, 9 - r);
+      for (let c = 0; c < cols; c++) {
+        const x = (c - (cols - 1) / 2) * 0.22;
+        b.ball([x, y, (r % 2) * 0.05], 0.1, 0.0085);
+      }
+      b.line([-((cols - 1) / 2) * 0.22 - 0.1, y - 0.1, 0.03], [((cols - 1) / 2) * 0.22 + 0.1, y - 0.1, 0.03], 0.008, 0.008);
+    }
+    for (let k = -1; k <= 1; k++) b.curve([k * 0.3 - 0.1, 0.95, 0], [k * 0.3, 1.12, 0], [k * 0.3 + 0.1, 0.95, 0], 0.012, 0.01);
+    b.rect(-1.05, -0.98, 1.05, -0.92, 0, 0.01, 0.05);
+    return b.haze(0.08);
+  },
+  /** Delhi — a memorial arch. */
+  gate(b: Builder) {
+    b.box([-0.62, -0.25, 0], [0.38, 1.3, 0.3], 0.13);
+    b.box([0.62, -0.25, 0], [0.38, 1.3, 0.3], 0.13);
+    b.box([0, 0.62, 0], [1.66, 0.42, 0.32], 0.15);
+    b.box([0, 0.95, 0], [1.1, 0.22, 0.26], 0.06);
+    b.curve([-0.43, -0.9, 0.16], [0, 0.85, 0.16], [0.43, -0.9, 0.16], 0.016, 0.06);
+    b.slab([0, -0.95, 0], 2.4, 1.2, 0.01, 0.08);
+    return b.haze(0.09);
+  },
+  /** Mumbai — a waterfront arch with domed turrets over the sea. */
+  arch(b: Builder) {
+    b.box([0, 0.05, 0], [1.3, 1.1, 0.3], 0.12);
+    b.curve([-0.3, -0.5, 0.17], [0, 0.6, 0.17], [0.3, -0.5, 0.17], 0.016, 0.05);
+    for (const x of [-0.85, -0.5, 0.5, 0.85]) {
+      b.box([x, -0.05, 0], [0.22, 0.9, 0.22], 0.035);
+      b.ball([x, 0.5, 0], 0.18, 0.02);
+    }
+    b.ball([0, 0.78, 0], 0.3, 0.04);
+    const m = b.count(0.18);
+    for (let j = 0; j < m; j++) {
+      const x = -1.5 + 3 * b.r();
+      const z = -0.2 + 1.4 * b.r();
+      b.push(x, -0.62 + Math.sin(x * 4 + z * 3) * 0.04 + b.gauss() * 0.01, z);
+    }
+    return b.haze(0.09);
+  },
+  /** Gurugram — a skyline of glass towers. */
+  towers(b: Builder) {
+    const hs = [0.9, 1.5, 1.15, 1.85, 1.3, 0.8, 1.6];
+    hs.forEach((h, k) => {
+      const x = -1.05 + k * 0.35;
+      const z = (k % 3) * 0.18 - 0.18;
+      b.box([x, -0.95 + h / 2, z], [0.24, h, 0.24], 0.06);
+      for (let f = 0.2; f < h; f += 0.22) b.line([x - 0.12, -0.95 + f, z + 0.125], [x + 0.12, -0.95 + f, z + 0.125], 0.006, 0.004);
+    });
+    b.slab([0, -0.97, 0], 2.8, 1.2, 0.01, 0.06);
+    return b.haze(0.08);
+  },
+  /** Pune — a fortified gateway between two bastions. */
+  fort(b: Builder) {
+    b.rect(-1.1, -0.9, 1.1, 0.25, 0, 0.012, 0.22);
+    for (let k = 0; k < 11; k++) b.box([-1.0 + k * 0.2, 0.33, 0], [0.1, 0.14, 0.08], 0.006);
+    b.disk([-0.45, -0.35, 0.15], 0.3, 1.25, 0.12);
+    b.disk([0.45, -0.35, 0.15], 0.3, 1.25, 0.12);
+    b.curve([-0.17, -0.9, 0.2], [0, 0.0, 0.2], [0.17, -0.9, 0.2], 0.016, 0.05);
+    return b.haze(0.09);
+  },
+});
+
 const cache = new Map<string, Float32Array>();
 
 export function buildShape(name: ShapeName, n: number): Float32Array {
   const key = `${name}:${n}`;
   let v = cache.get(key);
   if (!v) {
-    v = generators[name](new Builder(n, name.length * 7919 + n));
+    const gen = (generators as Record<string, (b: Builder) => Float32Array>)[name];
+    let seed = n;
+    for (let k = 0; k < name.length; k++) seed = (seed * 31 + name.charCodeAt(k)) >>> 0;
+    v = gen(new Builder(n, seed));
     cache.set(key, v);
   }
   return v;

@@ -1,7 +1,10 @@
 // @ts-nocheck
 import type { Metadata } from 'next';
 import CaseStudyComponent from '@/components/frontend/CaseStudy/CaseStudy';
-import ProjectBanner from '@/components/frontend/ProjectBanner/ProjectBanner';
+import FlowContact from '@/components/frontend/Flow/FlowContact';
+import { Faq, PageHero } from '@/components/frontend/Flow/page/kit';
+import { JsonLd, breadcrumbLd } from '@/components/frontend/Flow/page/seo';
+import Shell from '@/components/frontend/Flow/page/Shell';
 import connectDB from '@/lib/db';
 import CaseStudyModel from '@/models/CaseStudy';
 
@@ -58,6 +61,24 @@ function plain(data: any) {
   return JSON.parse(JSON.stringify(data));
 }
 
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Case Studies', href: '/case-study' },
+];
+
+const faqs = [
+  {
+    question: 'What industries do Gatecode Technologies case studies cover?',
+    answer:
+      'Our case studies cover custom software engineering, e-commerce web development, mobile apps, SaaS platforms, healthcare, fintech, environmental services, and BPO process automation.',
+  },
+  {
+    question: 'How does Gatecode Technologies deliver measurable results in case studies?',
+    answer:
+      'We apply agile sprint engineering, Core Web Vitals optimization, cloud microservices, and user-centric UI/UX design to deliver verified traffic growth and operational savings.',
+  },
+];
+
 export default async function CaseStudyPage() {
   await connectDB();
 
@@ -78,41 +99,37 @@ export default async function CaseStudyPage() {
     })),
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What industries do Gatecode Technologies case studies cover?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our case studies cover custom software engineering, e-commerce web development, mobile apps, SaaS platforms, healthcare, fintech, environmental services, and BPO process automation.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How does Gatecode Technologies deliver measurable results in case studies?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'We apply agile sprint engineering, Core Web Vitals optimization, cloud microservices, and user-centric UI/UX design to deliver verified traffic growth and operational savings.',
-        },
-      },
-    ],
-  };
 
   return (
     <>
+      <JsonLd data={breadcrumbLd(crumbs)} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <CaseStudyComponent studies={plain(studies)} />
-      <ProjectBanner />
+      <Shell
+        chapter="Case studies"
+        hero={
+          <PageHero
+            variant="center"
+            shape="chart"
+            crumbs={crumbs}
+            eyebrow="Case studies · real projects"
+            title="Case studies"
+            lead="Explore how Gatecode Technologies Pvt. Ltd. helps businesses overcome challenges and achieve measurable results through innovative solutions."
+            primary={{ label: 'Start a project', href: '/get-started' }}
+            secondary={{ label: 'Visit our portfolio', href: '/portfolio' }}
+          />
+        }
+        after={
+          <>
+            <Faq id="faq" index="02" tone="ink" chapter="FAQ" eyebrow="Questions, answered" title="About our case studies" items={faqs} />
+            <FlowContact index="03" title="Want results like these?" />
+          </>
+        }
+      >
+        <CaseStudyComponent studies={plain(studies)} hideHero />
+      </Shell>
     </>
   );
 }

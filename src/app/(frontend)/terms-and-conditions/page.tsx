@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import HeroSection from '@/components/frontend/TermsAndConditions/HeroSection';
-import TermsContent from '@/components/frontend/TermsAndConditions/TermsContent';
+import LegalPage from '@/components/frontend/Flow/page/legal/LegalPage';
+import TermsBody, { TERMS_DATE, TERMS_LEAD, TERMS_TOC } from '@/components/frontend/Flow/page/legal/TermsBody';
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions | Gatecode Technologies',
@@ -22,9 +22,8 @@ export const metadata: Metadata = {
 
 export default function TermsAndConditionsPage() {
   return (
-    <>
-      <HeroSection />
-      <TermsContent />
-    </>
+    <LegalPage title="Terms & Conditions" path="/terms-and-conditions" lead={TERMS_LEAD} date={TERMS_DATE} toc={TERMS_TOC}>
+      <TermsBody />
+    </LegalPage>
   );
 }

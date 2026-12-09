@@ -15,7 +15,20 @@ const startSteps = [
 const empty = { projectDetails: '', name: '', email: '', phone: '', agreePrivacy: false, requestNda: false };
 
 /** Closing CTA + project enquiry form (same /api/contact contract as ContactSection). */
-export default function FlowContact() {
+type ContactProps = {
+  /** Eyebrow number, e.g. "09". */
+  index?: string;
+  eyebrow?: string;
+  /** Heading; the last two words are highlighted. */
+  title?: string;
+  /** Chapter name in the corner indicator. */
+  chapter?: string;
+  /** Section id (anchor). */
+  id?: string;
+};
+
+export default function FlowContact({ index = '09', eyebrow = 'Start a project', title = 'Have a project in mind?', chapter = 'Contact', id = 'contact' }: ContactProps = {}) {
+  const words = title.split(' ');
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -76,15 +89,15 @@ export default function FlowContact() {
   };
 
   return (
-    <section className="fl-contact" id="contact" data-zone="ink" data-chapter="Contact" aria-labelledby="fl-cta-title">
+    <section className="fl-contact" id={id} data-zone="ink" data-chapter={chapter} aria-labelledby="fl-cta-title">
       <div className="fl-wrap">
         <div className="fl-cta">
           <div className="fl-cta__smoke" aria-hidden="true">
             <SmokeField shapes={['vortex']} count={45000} pitch={-0.85} spin={0.12} className="fl-smoke-fill" />
           </div>
-          <Eyebrow index="09">Start a project</Eyebrow>
+          <Eyebrow index={index}>{eyebrow}</Eyebrow>
           <h2 id="fl-cta-title" className="fl-cta__title" data-reveal="words">
-            <Words text="Have a project in mind?" accent={[3, 4]} />
+            <Words text={title} accent={[words.length - 2, words.length - 1]} />
           </h2>
           <div className="fl-cta__row">
             <p data-reveal style={{ '--d': 140 } as CSSVars}>

@@ -51,7 +51,7 @@ export const CostAndTimeline = () => {
 };
 
 // ==================== Software Development in 2026 ====================
-const trends2026 = [
+export const trends2026 = [
   {
     title: 'AI-assisted development',
     text: 'AI-assisted tooling now handles much of the routine work, such as boilerplate code, test scaffolding and documentation, which can shorten build cycles. The time saved is best spent on architecture, security review and user testing, where human judgment still matters most.',

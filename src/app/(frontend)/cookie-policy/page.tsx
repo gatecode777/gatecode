@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import HeroSection from '@/components/frontend/CookiePolicy/HeroSection';
-import CookieContent from '@/components/frontend/CookiePolicy/CookieContent';
+import LegalPage from '@/components/frontend/Flow/page/legal/LegalPage';
+import CookieBody, { COOKIE_DATE, COOKIE_LEAD, COOKIE_TOC } from '@/components/frontend/Flow/page/legal/CookieBody';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | Gatecode Technologies',
@@ -22,9 +22,8 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <>
-      <HeroSection />
-      <CookieContent />
-    </>
+    <LegalPage title="Cookie Policy" path="/cookie-policy" lead={COOKIE_LEAD} date={COOKIE_DATE} toc={COOKIE_TOC}>
+      <CookieBody />
+    </LegalPage>
   );
 }

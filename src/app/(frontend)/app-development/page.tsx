@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import AppLandingPage from '@/components/frontend/LandingPage/AppLandingPage';
+import LandingFlow from '@/components/frontend/Flow/page/LandingFlow';
+import { LANDING } from '@/content/landing';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/app-development' },
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function AppDevelopmentRoutePage() {
-  return <AppLandingPage />;
+  return <LandingFlow doc={LANDING.app} path="/app-development" name="App Development" />;
 }

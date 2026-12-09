@@ -1,224 +1,113 @@
-// @ts-nocheck
-'use client';
-
-import {  useState, useCallback  } from 'react';
-import ProjectBanner from '@/components/frontend/ProjectBanner/ProjectBanner';
 import ApplicationForm from '@/components/frontend/ApplicationForm/ApplicationForm';
-import './Careers.css';
+import { Faq, FlowChrome, Intro, PageHero, Panel, Related, pad } from '@/components/frontend/Flow/page/kit';
+import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page/seo';
+import { JOBS } from '@/content/careers';
 
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Careers', href: '/careers' },
+];
 
-const jobsData = [
+const faqs = [
   {
-    title: 'Web Developer',
-    skills: [
-      'Strong expertise in HTML, CSS, JavaScript (ES6+)',
-      'Experience with modern frameworks (React / Angular / Vue)',
-      'Backend development (Node.js / PHP / Python)',
-      'RESTful API development & integration',
-      'Database management (MySQL, MongoDB)',
-      'Version control (Git / GitHub)',
-      'Performance optimization & debugging',
-      'Understanding of security best practices',
-    ],
+    question: 'Why should I join Gatecode Technologies Pvt Ltd?',
+    answer:
+      'Gatecode Technologies is recognized among the best IT companies to work for in India, offering competitive salaries, fast-track promotions, hands-on exposure to modern tech stacks, and a collaborative work environment.',
   },
   {
-    title: 'UI/UX Designer',
-    skills: [
-      'Expert in Figma / Adobe XD / design systems',
-      'User research & usability testing',
-      'Wireframing, prototyping, and interaction design',
-      'Strong understanding of UX principles & user psychology',
-      'Responsive & mobile-first design approach',
-      'Design consistency & branding',
-      'Collaboration with developers (handoff process)',
-    ],
-  },
-  {
-    title: 'Digital Marketing Executive',
-    skills: [
-      'Advanced SEO (on-page, off-page, technical SEO)',
-      'Paid ads management (Google Ads, Meta Ads)',
-      'Google Analytics & performance tracking',
-      'Content marketing & strategy planning',
-      'Conversion rate optimization (CRO)',
-      'Email marketing & automation tools',
-      'Social media growth strategies',
-    ],
-  },
-  {
-    title: 'Data Entry Operator',
-    skills: [
-      'High-speed typing with 99%+ accuracy',
-      'Advanced Excel (formulas, pivot tables, data validation)',
-      'Data cleaning & data management',
-      'Handling large datasets efficiently',
-      'Knowledge of data security & confidentiality',
-      'Automation tools (basic macros preferred)',
-    ],
-  },
-  {
-    title: 'BPO Executive',
-    skills: [
-      'Advanced communication & negotiation skills',
-      'Customer relationship management (CRM tools)',
-      'Conflict resolution & problem-solving',
-      'Multitasking and time management',
-      'Process understanding & quality assurance',
-    ],
-  },
-  {
-    title: 'Accounting Executive',
-    skills: [
-      'Expertise in accounting software (Tally, QuickBooks)',
-      'GST, taxation, and compliance knowledge',
-      'Financial reporting & analysis',
-      'Budgeting and forecasting',
-      'Advanced Excel for financial data',
-      'Audit support and documentation',
-    ],
-  },
-  {
-    title: 'Graphic Designer',
-    skills: [
-      'Proficiency in Adobe Photoshop, Illustrator, and Canva',
-      'Strong understanding of design principles (color, typography, layout)',
-      'Ability to create social media creatives, banners, and marketing materials',
-      'Creativity with attention to detail',
-      'Knowledge of branding and visual identity',
-      'Basic understanding of UI design is a plus',
-      'Time management and ability to meet deadlines',
-    ],
+    question: 'Where are Gatecode Technologies job openings located?',
+    answer:
+      'Our primary office is located in Jaipur, India, with remote and hybrid work opportunities for select software developer and designer roles.',
   },
 ];
 
-
-const Careers = () => {
-  const [activeJob, setActiveJob] = useState(null);
-
-  const handleJobToggle = useCallback((index) => {
-    setActiveJob((prev) => (prev === index ? null : index));
-  }, []);
-
-  const jobPostingsSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Gatecode Technologies Job Openings',
-    itemListElement: jobsData.map((job, index) => ({
-      '@type': 'JobPosting',
-      position: index + 1,
-      title: job.title,
-      description: `Careers opportunity for ${job.title} at Gatecode Technologies. Skills: ${job.skills.join(', ')}`,
-      hiringOrganization: {
-        '@type': 'Organization',
-        name: 'Gatecode Technologies Pvt. Ltd.',
-        sameAs: 'https://www.gatecode.in',
-      },
-      jobLocation: {
-        '@type': 'Place',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Jaipur',
-          addressCountry: 'IN',
-        },
-      },
-    })),
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Why should I join Gatecode Technologies Pvt Ltd?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Gatecode Technologies is recognized among the best IT companies to work for in India, offering competitive salaries, fast-track promotions, hands-on exposure to modern tech stacks, and a collaborative work environment.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Where are Gatecode Technologies job openings located?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our primary office is located in Jaipur, India, with remote and hybrid work opportunities for select software developer and designer roles.',
-        },
-      },
-    ],
-  };
-
+export default function Careers() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingsSchema) }}
+    <div className="flow flow--page" data-tone="ink">
+      <JsonLd data={breadcrumbLd(crumbs)} />
+      <JsonLd
+        data={webPageLd({
+          name: 'Careers at Gatecode Technologies',
+          description: 'Open roles at Gatecode Technologies in Jaipur: developers, designers, marketers, data, support and accounts.',
+          path: '/careers',
+        })}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      <FlowChrome />
+
+      <PageHero
+        variant="plate"
+        shape="towers"
+        crumbs={crumbs}
+        eyebrow="Careers · Jaipur, India"
+        title="Build your career with us"
+        lead="Join Gatecode Technologies Pvt. Ltd. and be part of a team that values innovation, growth, and excellence."
+        image={{ src: '/images/Herocareer.webp', alt: 'Careers at Gatecode Technologies' }}
+        plateLabel={`${JOBS.length} roles`}
+        primary={{ label: 'Apply now', href: '#apply' }}
+        secondary={{ label: 'See open roles', href: '#roles' }}
       />
 
-      <div
-        className="careers-hero"
-        style={{ backgroundImage: `url('/images/Herocareer.webp')` }}
+      <Intro
+        variant="statement"
+        id="people"
+        index="01"
+        tone="paper"
+        chapter="Our people"
+        eyebrow="Our people"
+        title="Why work at Gatecode"
+        paras={[
+          "At Gatecode Technologies Pvt. Ltd., we believe our people are our greatest strength. We offer a collaborative and growth-driven environment where individuals can learn, innovate, and build meaningful careers. Whether you're a fresher or an experienced professional, we provide opportunities to grow and make an impact.",
+        ]}
+      />
+
+      <Panel
+        id="roles"
+        index="02"
+        tone="ink"
+        chapter="Open roles"
+        eyebrow="Open roles"
+        title="Join our team, where your skills make an impact"
+        sub="We're looking for passionate individuals ready to learn, grow, and make a real impact with us."
+        wide
       >
-        <div className="careers-hero-overlay">
-          <h1>BUILD YOUR CAREER <br /> WITH US</h1>
-          <p>
-            Join Gatecode Technologies Pvt. Ltd. and be part of a team that values
-            innovation, growth, and excellence.
-          </p>
-        </div>
-      </div>
-
-      <section className="career-section">
-        <div className="careers-info-box">
-          <p>
-            At Gatecode Technologies Pvt. Ltd., we believe our people are our greatest strength.
-            We offer a collaborative and growth-driven environment where individuals can learn,
-            innovate, and build meaningful careers. Whether you're a fresher or an experienced
-            professional, we provide opportunities to grow and make an impact.
-          </p>
-        </div>
-
-        <ApplicationForm />
-      </section>
-
-      <section className="careers-jobs">
-        <h2>JOIN OUR TEAM – WHERE YOUR SKILLS<br />MAKE AN IMPACT</h2>
-        <p>
-          We're looking for passionate individuals ready to learn, grow, and make a real impact with us.
-        </p>
-
-        <div className="careers-job-list">
-          {jobsData.map((job, index) => (
-            <div
-              key={index}
-              className={`careers-job ${activeJob === index ? 'active' : ''}`}
-            >
-              <div
-                className="careers-job-header"
-                onClick={() => handleJobToggle(index)}
-              >
-                <span>{job.title}</span>
-                <span className="careers-toggle-icon">
-                  {activeJob === index ? '−' : '+'}
-                </span>
-              </div>
-              <div className="careers-job-desc">
-                <ul>
-                  {job.skills.map((skill, i) => (
-                    <li key={i}>{skill}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+        <div className="pg-faq__list pg-jobs">
+          {JOBS.map((job, i) => (
+            <details key={job.title} className="pg-faq__item" data-reveal>
+              <summary>
+                <span className="pg-num">{pad(i + 1)}</span>
+                <span className="pg-faq__q pg-jobs__title">{job.title}</span>
+                <span className="pg-faq__icon" aria-hidden="true" />
+              </summary>
+              <ul className="pg-jobs__skills">
+                {job.skills.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </details>
           ))}
         </div>
-      </section>
+      </Panel>
 
-    </>
+      <Panel id="apply" index="03" tone="paper" chapter="Apply" eyebrow="Apply" title="Send us your application" className="pg-apply">
+        <ApplicationForm />
+      </Panel>
+
+      <Faq id="faq" index="04" tone="ink" chapter="FAQ" eyebrow="Questions, answered" title="Working at Gatecode" items={faqs} />
+
+      <Related
+        id="related"
+        index="05"
+        tone="paper"
+        chapter="Keep exploring"
+        eyebrow="Keep exploring"
+        title="More about us"
+        links={[
+          { label: 'Internship program', href: '/internship', note: 'For students and freshers' },
+          { label: 'About Gatecode', href: '/about', note: 'Who we are and how we work' },
+          { label: 'Engagement process', href: '/engagement-process', note: 'How projects run' },
+          { label: 'Contact us', href: '/contact', note: 'Questions about a role' },
+        ]}
+      />
+    </div>
   );
-};
-
-export default Careers;
+}

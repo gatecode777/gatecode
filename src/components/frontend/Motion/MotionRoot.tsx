@@ -126,6 +126,8 @@ export default function MotionRoot() {
         main.querySelectorAll<HTMLElement>('section').forEach((sec) => {
           if (sec.hasAttribute('data-reveal') || sec.hasAttribute('data-no-reveal')) return;
           if (sec.parentElement?.closest('[data-reveal]')) return;
+          // Flow pages choreograph their own reveals.
+          if (sec.closest('.flow')) return;
           if (sec.getBoundingClientRect().top < vh * 0.92) return;
           sec.setAttribute('data-reveal', 'auto');
         });

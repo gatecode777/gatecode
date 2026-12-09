@@ -1,6 +1,9 @@
 // @ts-nocheck
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FlowContact from '@/components/frontend/Flow/FlowContact';
+import { PageHero } from '@/components/frontend/Flow/page/kit';
+import Shell from '@/components/frontend/Flow/page/Shell';
 import { notFound } from 'next/navigation';
 import './Blog.css';
 import BlogCard from './BlogCard';
@@ -209,17 +212,31 @@ export default async function BlogListing({ categorySlug = 'all', currentPage = 
   };
 
   return (
+    <Shell
+      chapter={isCategory ? activeCat.name : 'Articles'}
+      hero={
+        <PageHero
+          variant="center"
+          shape="doc"
+          crumbs={[
+            { name: 'Home', href: '/' },
+            { name: 'Blog', href: '/blog' },
+            ...(isCategory ? [{ name: activeCat.name, href: blogHref(1, activeCat.slug) }] : []),
+          ]}
+          eyebrow={currentPage > 1 ? `Blog · page ${currentPage}` : 'Blog · insights'}
+          title={isCategory ? activeCat.name : 'Our blogs & insights'}
+          lead={
+            isCategory && activeCat.description
+              ? activeCat.description
+              : 'Explore expert articles, tech insights, and industry trends on software engineering, web development, UI/UX, and IT outsourcing.'
+          }
+        />
+      }
+      after={<FlowContact index="02" title="Have a project in mind?" />}
+    >
     <div className="blog-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
-      <header className="blog-hero">
-        <h1 className="blog-hero-title">{isCategory ? activeCat.name.toUpperCase() : 'OUR BLOGS & INSIGHTS'}</h1>
-        <p className="blog-hero-subtitle">
-          {isCategory && activeCat.description
-            ? activeCat.description
-            : 'Explore expert articles, tech insights, and industry trends on software engineering, web development, UI/UX, and IT outsourcing.'}
-        </p>
-      </header>
 
       <div className="blog-container">
         <CategorySidebar categories={sidebarCats} activeCategory={activeCat.name} />
@@ -274,5 +291,6 @@ export default async function BlogListing({ categorySlug = 'all', currentPage = 
         </main>
       </div>
     </div>
+    </Shell>
   );
 }

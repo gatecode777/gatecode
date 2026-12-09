@@ -1,5 +1,5 @@
-import NotFoundContent from '@/components/frontend/NotFound/NotFoundContent';
+import NotFoundFlow from '@/components/frontend/Flow/page/NotFoundFlow';
 
 export default function FrontendNotFound() {
-  return <NotFoundContent />;
+  return <NotFoundFlow />;
 }

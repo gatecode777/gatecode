@@ -60,6 +60,7 @@ export default function Footer() {
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/engagement-process">Engagement Process</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
+              <li><Link href="/locations">Locations</Link></li>
             </ul>
           </div>
           <div className="ft-col">

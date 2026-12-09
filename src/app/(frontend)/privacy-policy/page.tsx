@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import HeroSection from '@/components/frontend/PrivacyPolicy/HeroSection';
-import PrivacyContent from '@/components/frontend/PrivacyPolicy/PrivacyContent';
+import LegalPage from '@/components/frontend/Flow/page/legal/LegalPage';
+import PrivacyBody, { PRIVACY_DATE, PRIVACY_LEAD, PRIVACY_TOC } from '@/components/frontend/Flow/page/legal/PrivacyBody';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Gatecode Technologies',
@@ -22,9 +22,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <>
-      <HeroSection />
-      <PrivacyContent />
-    </>
+    <LegalPage title="Privacy Policy" path="/privacy-policy" lead={PRIVACY_LEAD} date={PRIVACY_DATE} toc={PRIVACY_TOC}>
+      <PrivacyBody />
+    </LegalPage>
   );
 }

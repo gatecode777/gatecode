@@ -2,6 +2,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import FlowContact from '@/components/frontend/Flow/FlowContact';
+import Shell from '@/components/frontend/Flow/page/Shell';
 import '@/components/frontend/Blog/BlogDetail.css';
 import '@/components/frontend/Blog/Blog.css';
 import connectDB from '@/lib/db';
@@ -294,6 +296,7 @@ export default async function BlogDetailPage({ params }) {
   const coverImg = blogPost.coverImage || '';
 
   return (
+    <Shell chapter={catName || 'Article'} after={<FlowContact index="01" title="Have a project in mind?" />}>
     <div className="blog-detail-page">
       <div className="blog-detail-container">
         <BlogDetailSidebarClient
@@ -330,5 +333,6 @@ export default async function BlogDetailPage({ params }) {
         </main>
       </div>
     </div>
+    </Shell>
   );
 }

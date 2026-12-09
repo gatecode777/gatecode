@@ -39,10 +39,9 @@ export default function FlowChrome() {
       const zone = latest(liveZones, zoneOrder);
       if (zone) {
         const tone = zone.dataset.zone || 'ink';
-        if (flow.dataset.tone !== tone) {
-          flow.dataset.tone = tone;
-          html.dataset.flowTone = tone;
-        }
+        if (flow.dataset.tone !== tone) flow.dataset.tone = tone;
+        // the header reads this; set it even when the page starts in its first tone
+        if (html.dataset.flowTone !== tone) html.dataset.flowTone = tone;
       }
       const ch = latest(liveChapters, chapterOrder);
       if (ch) {

@@ -7,7 +7,8 @@ import '@/components/frontend/CaseStudyDetails/ChallengeSolution.css';
 import '@/components/frontend/CaseStudyDetails/FeaturesResults.css';
 import '@/components/frontend/CaseStudyDetails/Technologies.css';
 import '@/components/frontend/CaseStudyDetails/Conclusion.css';
-import ProjectBanner from '@/components/frontend/ProjectBanner/ProjectBanner';
+import FlowContact from '@/components/frontend/Flow/FlowContact';
+import Shell from '@/components/frontend/Flow/page/Shell';
 import RichHtml from '@/components/frontend/RichHtml';
 import connectDB from '@/lib/db';
 import CaseStudyModel from '@/models/CaseStudy';
@@ -355,7 +356,7 @@ export default async function CaseStudyDetailPage({ params }) {
   const blocks = study.contentBlocks || [];
 
   return (
-    <>
+    <Shell chapter="Case study" after={<FlowContact index="01" title="Want results like these?" />}>
       {blocks.length > 0
         ? renderBlocks(blocks, plain(study))
         : (
@@ -363,8 +364,8 @@ export default async function CaseStudyDetailPage({ params }) {
             <section className="case-study">
               <div className="case-container">
                 <div className="case-text">
-                  <h4 className="head_four">CASE STUDIES</h4>
-                  <h2 className="head_two">{study.title}</h2>
+                  <p className="head_four">CASE STUDIES</p>
+                  <h1 className="head_two">{study.title}</h1>
                   <p className="head_p">{study.shortDesc}</p>
                 </div>
                 <div className="case-image">
@@ -381,7 +382,6 @@ export default async function CaseStudyDetailPage({ params }) {
           </>
         )
       }
-      <ProjectBanner />
-    </>
+    </Shell>
   );
 }
