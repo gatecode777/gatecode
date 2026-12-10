@@ -258,3 +258,11 @@ body:has(.flow)::after {
 @media (prefers-reduced-motion: reduce) {
   body:has(.flow)::after { animation: none; }
 }
+
+/* label scramble (MotionRoot): the real text goes see-through, a decorative copy sits on top */
+.gc-scr-on { color: transparent !important; }
+.gc-scr {
+  position: absolute;
+  white-space: normal;
+  pointer-events: none;
+}

@@ -361,7 +361,7 @@
 .bl-tile:has(.bl-tile__link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 16px; }
 .bl-tile__text {
   margin: 0 0 14px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 3;

@@ -25,15 +25,15 @@
 
   --bg: var(--ink);
   --fg: #eef3f2;
-  --fg-mute: rgba(238, 243, 242, 0.62);
+  --fg-mute: rgba(238, 243, 242, 0.78);
   --accent: var(--teal);
 
   position: relative;
   overflow-x: clip;
   color: var(--fg);
   font-family: var(--body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: color 0.9s var(--gc-ease-io);
@@ -42,7 +42,7 @@
 .flow[data-tone='paper'] {
   --bg: var(--paper);
   --fg: #0a1a2e;
-  --fg-mute: rgba(10, 26, 46, 0.64);
+  --fg-mute: rgba(10, 26, 46, 0.76);
   --accent: var(--teal-deep);
 }
 
@@ -470,7 +470,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
   --a: clamp(0, (var(--p, 0) - 0.02) / 0.58, 1);
   --b: clamp(0, (var(--p, 0) - 0.64) / 0.24, 1);
   position: relative;
-  height: 260vh;
+  height: 220vh;
   margin-top: calc(var(--nav-h) * -1);
 }
 .fl-hero__stage {
@@ -637,7 +637,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 }
 .fl-hero__lead {
   max-width: 31ch;
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
   line-height: 1.6;
   color: rgba(238, 243, 242, 0.7);
 }
@@ -706,7 +706,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 /* ---------- 01 · manifesto ---------- */
 .fl-manifesto {
   position: relative;
-  height: 250vh;
+  height: 190vh;
 }
 .fl-manifesto__stage {
   position: sticky;
@@ -726,7 +726,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
   letter-spacing: -0.035em;
 }
 .fl-fill {
-  opacity: clamp(0.14, calc(var(--p, 1) * (var(--n) + 3) - var(--i)), 1);
+  opacity: clamp(0.24, calc(var(--p, 1) * (var(--n) + 3) * 1.9 - var(--i)), 1);
 }
 .fl-manifesto__foot {
   display: flex;
@@ -742,7 +742,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 
 /* ---------- 02 · clients ---------- */
 .fl-clients {
-  padding-block: clamp(110px, 14vw, 200px) clamp(90px, 11vw, 160px);
+  padding-block: clamp(76px, 9.5vw, 140px) clamp(64px, 8vw, 116px);
 }
 .fl-clients__head {
   display: grid;
@@ -756,7 +756,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 }
 .fl-clients__lead {
   max-width: 44ch;
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
 }
 
 .fl-marquee {
@@ -791,8 +791,8 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 
 .fl-logo {
   flex: none;
-  width: clamp(150px, 15vw, 224px);
-  height: clamp(86px, 8.2vw, 120px);
+  width: clamp(180px, 17vw, 260px);
+  height: clamp(104px, 9.4vw, 140px);
   border-radius: 18px;
   background: #ffffff;
   border: 1px solid rgba(11, 17, 23, 0.06);
@@ -808,16 +808,30 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
   display: grid;
   place-items: center;
 }
+/* one quiet ink colour for every logo, full colour on hover */
 .fl-logo__img {
   width: auto;
   height: auto;
-  max-width: 64%;
-  max-height: 60%;
+  max-width: 70%;
+  max-height: 52%;
   object-fit: contain;
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  transition: filter 0.5s ease, opacity 0.5s ease;
+}
+/* square artwork carries its own padding, so it gets more room */
+.fl-logo__img--square {
+  max-width: 62%;
+  max-height: 84%;
 }
 .fl-logo:hover {
   transform: translate3d(0, -4px, 0);
   box-shadow: 0 20px 40px -22px rgba(11, 17, 23, 0.35);
+}
+.fl-logo:hover .fl-logo__img {
+  filter: none;
+  opacity: 1;
 }
 
 .fl-marquee--ticker {
@@ -1041,7 +1055,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 
 /* ---------- 04 · stats ---------- */
 .fl-stats {
-  padding-block: clamp(110px, 14vw, 210px) clamp(100px, 12vw, 180px);
+  padding-block: clamp(76px, 9.5vw, 140px) clamp(70px, 8.5vw, 124px);
 }
 .fl-stats__top {
   display: grid;
@@ -1086,7 +1100,7 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 }
 .fl-stat__note {
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .fl-stat__glow {
   position: absolute;
@@ -1197,7 +1211,7 @@ html:not(.gc-js) .fl-caps__viewport,
 }
 .fl-cap__desc {
   margin-top: 12px;
-  font-size: 15px;
+  font-size: 16.5px;
   line-height: 1.55;
 }
 .fl-cap--media {
@@ -1251,7 +1265,7 @@ html:not(.gc-js) .fl-caps__viewport,
 
 /* ---------- 06 · case studies (stacking deck) ---------- */
 .fl-work {
-  padding-block: clamp(110px, 14vw, 210px) clamp(70px, 8vw, 130px);
+  padding-block: clamp(76px, 9.5vw, 140px) clamp(56px, 6vw, 96px);
 }
 .fl-work__head {
   display: flex;
@@ -1356,7 +1370,7 @@ html:not(.gc-js) .fl-caps__viewport,
 .fl-case__body {
   margin-top: 12px;
   max-width: 46ch;
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.6;
   color: rgba(11, 17, 23, 0.62);
 }
@@ -1475,7 +1489,7 @@ html:not(.gc-js) .fl-caps__viewport,
 
 /* ---------- 07 · process ---------- */
 .fl-process {
-  padding-block: clamp(110px, 14vw, 210px);
+  padding-block: clamp(76px, 9.5vw, 140px);
 }
 .fl-process__head {
   display: flex;
@@ -1559,7 +1573,7 @@ html:not(.gc-js) .fl-caps__viewport,
 .fl-step__desc {
   margin-top: 18px;
   max-width: 40ch;
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
   line-height: 1.65;
 }
 .fl-step__media {
@@ -1571,7 +1585,7 @@ html:not(.gc-js) .fl-caps__viewport,
 
 /* ---------- 08 · partners + vision ---------- */
 .fl-about {
-  padding-block: clamp(110px, 14vw, 210px) clamp(90px, 11vw, 170px);
+  padding-block: clamp(76px, 9.5vw, 140px) clamp(64px, 8vw, 120px);
 }
 .fl-partners__grid {
   display: grid;
@@ -1651,13 +1665,13 @@ html:not(.gc-js) .fl-caps__viewport,
 .fl-pillar__text p {
   margin-top: 26px;
   max-width: 52ch;
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
   line-height: 1.75;
 }
 
 /* ---------- 09 · contact ---------- */
 .fl-contact {
-  padding-block: clamp(120px, 15vw, 230px) clamp(90px, 10vw, 150px);
+  padding-block: clamp(84px, 10vw, 160px) clamp(64px, 7vw, 110px);
 }
 .fl-cta__title {
   max-width: 11ch;
@@ -1676,7 +1690,7 @@ html:not(.gc-js) .fl-caps__viewport,
 }
 .fl-cta__row p {
   max-width: 46ch;
-  font-size: clamp(15px, 1.2vw, 18px);
+  font-size: clamp(16.5px, 1.3vw, 19px);
 }
 .fl-orb,
 .flow .fl-orb:hover {
@@ -1750,7 +1764,7 @@ html:not(.gc-js) .fl-caps__viewport,
 }
 .fl-contact__steps p {
   margin-top: 6px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1987,7 +2001,7 @@ html:not(.gc-js) .fl-caps__viewport,
 
 @media (max-width: 760px) {
   .fl-hero {
-    height: 220vh;
+    height: 165vh;
   }
   .fl-hero__foot {
     max-width: none;
@@ -2417,7 +2431,7 @@ html:not(.gc-js) .fl-caps__viewport,
 .flow [data-zone='ink'] {
   --bg: var(--ink);
   --fg: #eaf2fb;
-  --fg-mute: rgba(234, 242, 251, 0.64);
+  --fg-mute: rgba(234, 242, 251, 0.78);
   --accent: var(--teal);
   background-color: var(--ink);
   background-image: radial-gradient(120% 70% at 85% 0%, rgba(30, 80, 140, 0.16), transparent 60%);
@@ -2425,7 +2439,7 @@ html:not(.gc-js) .fl-caps__viewport,
 .flow [data-zone='paper'] {
   --bg: var(--paper);
   --fg: #0a1a2e;
-  --fg-mute: rgba(10, 26, 46, 0.64);
+  --fg-mute: rgba(10, 26, 46, 0.76);
   --accent: var(--teal-deep);
   background-color: var(--paper);
 }

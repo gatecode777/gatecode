@@ -19,6 +19,9 @@ import { useEffect, useRef } from 'react';
 
 const COVER_MS = 900;
 const REVEAL_MS = 1450;
+// after the first page change of a visit the effect runs at ~1.4s so browsing stays quick
+const COVER_FAST_MS = 560;
+const REVEAL_FAST_MS = 880;
 const CELL = 5; // px size of an erase cell; particles snap to the same grid
 const BAND = 120; // px width of the dissolving edge
 const MAX_PARTICLES = 16000;
@@ -318,6 +321,9 @@ export default function PageTransition() {
       arrived: false,
       arrivedAt: 0,
       scale: 1,
+      cover: COVER_MS,
+      reveal: REVEAL_MS,
+      runs: 0,
       timers: [] as number[],
     };
     let ctx: Gl | null = null;
@@ -386,7 +392,7 @@ export default function PageTransition() {
       gl.uniform2f(pts.u.uPt, s.x, s.y);
       gl.uniform1f(pts.u.uSpan, span);
       gl.uniform1f(pts.u.uBand, BAND);
-      gl.uniform1f(pts.u.uCoverDur, COVER_MS / 1000);
+      gl.uniform1f(pts.u.uCoverDur, s.cover / 1000);
       gl.uniform1f(pts.u.uTime, time);
       gl.uniform1f(pts.u.uU, u);
       gl.uniform1f(pts.u.uRevR, revR);
@@ -415,19 +421,19 @@ export default function PageTransition() {
     const frame = (now: number) => {
       const sec = (now - s.t0) / 1000;
       if (s.phase === 'cover') {
-        const t = (now - s.start) / COVER_MS;
+        const t = (now - s.start) / s.cover;
         paint('cover', t, sec);
         if (t >= 1) s.phase = 'hold';
       } else if (s.phase === 'hold') {
         paint('hold', 0, sec);
         // let the new page render under the cover, then read its layout
-        if (s.arrived && now - s.arrivedAt > 120) {
+        if (s.arrived && now - s.arrivedAt > (s.runs > 1 ? 60 : 120)) {
           upload('target');
           s.phase = 'reveal';
           s.start = performance.now();
         }
       } else if (s.phase === 'reveal') {
-        const t = (now - s.start) / REVEAL_MS;
+        const t = (now - s.start) / s.reveal;
         paint('reveal', Math.min(t, 1), sec);
         if (t >= 1) return hide();
       } else return;
@@ -507,6 +513,9 @@ export default function PageTransition() {
         y = box.top + box.height / 2;
       }
       prepare(x, y);
+      const first = s.runs++ === 0;
+      s.cover = first ? COVER_MS : COVER_FAST_MS;
+      s.reveal = first ? REVEAL_MS : REVEAL_FAST_MS;
       s.arrived = false;
       s.phase = 'cover';
       s.t0 = s.start = performance.now();
@@ -516,7 +525,7 @@ export default function PageTransition() {
       cancelAnimationFrame(s.raf);
       s.raf = requestAnimationFrame(frame);
       s.timers.push(
-        window.setTimeout(() => router.push(href), COVER_MS),
+        window.setTimeout(() => router.push(href), s.cover),
         // never leave the page covered if navigation stalls
         window.setTimeout(() => arriveRef.current?.(), 8000)
       );
@@ -532,6 +541,8 @@ export default function PageTransition() {
         if (!ensureGl()) return;
         prepare(x, y, true);
         canvas.dataset.on = 'true';
+        s.cover = COVER_MS;
+        s.reveal = REVEAL_MS;
         const cover = COVER_MS / 1000;
         const sec = phase === 'cover' ? t * cover : phase === 'hold' ? cover + 0.4 : cover + 0.4 + t * (REVEAL_MS / 1000);
         paint(phase, t, sec);
