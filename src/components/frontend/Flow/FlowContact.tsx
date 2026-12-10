@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { contactFor } from './looks';
 import Link from 'next/link';
 import { Arrow, Eyebrow, Words, type CSSVars } from './parts';
 import SmokeField from './SmokeField';
@@ -29,6 +31,9 @@ type ContactProps = {
 
 export default function FlowContact({ index = '09', eyebrow = 'Start a project', title = 'Have a project in mind?', chapter = 'Contact', id = 'contact' }: ContactProps = {}) {
   const words = title.split(' ');
+  const path = usePathname();
+  // the homepage keeps its original vortex; every other page gets its own pair
+  const mix = path && path !== "/" ? contactFor(path) : null;
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -93,7 +98,11 @@ export default function FlowContact({ index = '09', eyebrow = 'Start a project',
       <div className="fl-wrap">
         <div className="fl-cta">
           <div className="fl-cta__smoke" aria-hidden="true">
-            <SmokeField shapes={['vortex']} count={45000} pitch={-0.85} spin={0.12} className="fl-smoke-fill" />
+            {mix ? (
+              <SmokeField shapes={mix.shapes} auto={mix.look.auto} count={45000} pitch={-0.85} spin={0.12} color={mix.look.color} size={mix.look.size} className="fl-smoke-fill" />
+            ) : (
+              <SmokeField shapes={['vortex']} count={45000} pitch={-0.85} spin={0.12} className="fl-smoke-fill" />
+            )}
           </div>
           <Eyebrow index={index}>{eyebrow}</Eyebrow>
           <h2 id="fl-cta-title" className="fl-cta__title" data-reveal="words">

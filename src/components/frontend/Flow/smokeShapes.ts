@@ -10,7 +10,9 @@ export type ShapeName =
   | 'code' | 'layers' | 'gear' | 'phone' | 'search' | 'chat' | 'mail' | 'doc' | 'funnel' | 'grid'
   | 'headset' | 'shield' | 'pen' | 'cube' | 'pin'
   // city pages
-  | 'palace' | 'gate' | 'arch' | 'towers' | 'fort';
+  | 'palace' | 'gate' | 'arch' | 'towers' | 'fort'
+  // companions mixed into page heroes (see looks.ts)
+  | 'helix' | 'torus' | 'globe' | 'bloom';
 
 type Vec3 = [number, number, number];
 
@@ -531,6 +533,70 @@ Object.assign(generators, {
     b.disk([0.45, -0.35, 0.15], 0.3, 1.25, 0.12);
     b.curve([-0.17, -0.9, 0.2], [0, 0.0, 0.2], [0.17, -0.9, 0.2], 0.016, 0.05);
     return b.haze(0.09);
+  },
+});
+
+Object.assign(generators, {
+  /** Double helix, like a strand of DNA, with rungs between the strands. */
+  helix(b: Builder) {
+    const strands = b.count(0.66);
+    for (let j = 0; j < strands; j++) {
+      const t = b.r();
+      const a = t * Math.PI * 5 + (j % 2) * Math.PI;
+      b.push(Math.cos(a) * 0.55 + b.gauss() * 0.03, -1.2 + t * 2.4 + b.gauss() * 0.02, Math.sin(a) * 0.55 + b.gauss() * 0.03);
+    }
+    const rungs = b.count(0.2);
+    for (let j = 0; j < rungs; j++) {
+      const t = (Math.floor(b.r() * 24) + 0.5) / 24;
+      const a = t * Math.PI * 5;
+      const u = -1 + 2 * b.r();
+      b.push(Math.cos(a) * 0.55 * u, -1.2 + t * 2.4 + b.gauss() * 0.006, Math.sin(a) * 0.55 * u);
+    }
+    return b.haze(0.1);
+  },
+  /** A tilted ring of smoke (torus). */
+  torus(b: Builder) {
+    const m = b.count(0.82);
+    const tilt = 1.15;
+    for (let j = 0; j < m; j++) {
+      const u = b.r() * Math.PI * 2;
+      const v = b.r() * Math.PI * 2;
+      const rr = 0.3 * Math.sqrt(b.r());
+      const x = (1.05 + rr * Math.cos(v)) * Math.cos(u);
+      const y = rr * Math.sin(v);
+      const z = (1.05 + rr * Math.cos(v)) * Math.sin(u);
+      b.push(x, y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt));
+    }
+    return b.haze(0.1);
+  },
+  /** Wireframe globe: latitude and longitude lines around a soft core. */
+  globe(b: Builder) {
+    b.ball([0, 0, 0], 0.5, 0.1);
+    const m = b.count(0.74);
+    const R = 1.1;
+    for (let j = 0; j < m; j++) {
+      if (b.r() < 0.5) {
+        const lat = (Math.floor(b.r() * 9) - 4) * (Math.PI / 10);
+        const lon = b.r() * Math.PI * 2;
+        b.push(R * Math.cos(lat) * Math.cos(lon), R * Math.sin(lat), R * Math.cos(lat) * Math.sin(lon));
+      } else {
+        const lon = Math.floor(b.r() * 12) * (Math.PI / 6);
+        const lat = (b.r() - 0.5) * Math.PI;
+        b.push(R * Math.cos(lat) * Math.cos(lon), R * Math.sin(lat), R * Math.cos(lat) * Math.sin(lon));
+      }
+    }
+    return b.haze(0.06);
+  },
+  /** Seven-petal flower drawn as a rose curve, with depth. */
+  bloom(b: Builder) {
+    b.ball([0, 0, 0], 0.22, 0.08);
+    const m = b.count(0.8);
+    for (let j = 0; j < m; j++) {
+      const a = b.r() * Math.PI * 2;
+      const r = 1.25 * Math.abs(Math.cos(3.5 * a)) * Math.pow(b.r(), 0.35);
+      b.push(Math.cos(a) * r + b.gauss() * 0.02, Math.sin(a) * r + b.gauss() * 0.02, (1.25 - r) * 0.35 * (b.r() - 0.5) + b.gauss() * 0.03);
+    }
+    return b.haze(0.1);
   },
 });
 

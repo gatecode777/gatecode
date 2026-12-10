@@ -5,6 +5,7 @@ import Navbar from '@/components/frontend/Navbar/Navbar';
 const Footer = dynamic(() => import('@/components/frontend/Footer/Footer'));
 import FloatingWidgets from '@/components/frontend/FloatingWidgets/FloatingWidgets';
 import MotionRoot from '@/components/frontend/Motion/MotionRoot';
+import PageTransition from '@/components/frontend/Flow/PageTransition';
 import { organizationLd } from '@/components/frontend/Flow/page/seo';
 import './frontend.css';
 
@@ -50,6 +51,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
       <Footer />
       <FloatingWidgets />
       <MotionRoot />
+      <PageTransition />
     </div>
   );
 }

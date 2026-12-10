@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 import { Arrow, ArrowUpRight, Eyebrow, Words, type CSSVars } from '../parts';
 import SmokeField from '../SmokeField';
+import { lookFor } from '../looks';
 import type { ShapeName } from '../smokeShapes';
 import { JsonLd, faqLd } from './seo';
 import InViewVideo from './InViewVideo';
@@ -140,15 +141,19 @@ export function Plate({
   spin = 0.07,
   className = '',
   fallback,
+  lookKey,
 }: {
   shape: ShapeName;
   label?: string;
   count?: number;
+  /** Picks the particle look; defaults to the shape name. */
+  lookKey?: string;
   pitch?: number;
   spin?: number;
   className?: string;
   fallback?: Img;
 }) {
+  const look = lookFor(lookKey ?? shape);
   return (
     <div className={`pg-plate fl-smoke ${className}`} aria-hidden="true">
       {fallback ? (
@@ -156,7 +161,7 @@ export function Plate({
           <Image src={fallback.src} alt="" fill sizes="(max-width: 900px) 92vw, 44vw" className="fl-cover" />
         </div>
       ) : null}
-      <SmokeField shapes={[shape]} count={count} pitch={pitch} spin={spin} className="fl-smoke__canvas" />
+      <SmokeField shapes={[shape, look.mix]} auto={look.auto} count={count} pitch={pitch ?? look.pitch} spin={look.spin || spin} color={look.color} size={look.size} wave={look.wave} className="fl-smoke__canvas" />
       <span className="fl-smoke__corner fl-smoke__corner--tl" />
       <span className="fl-smoke__corner fl-smoke__corner--tr" />
       <span className="fl-smoke__corner fl-smoke__corner--br" />
@@ -247,6 +252,7 @@ function Included({ title, items, i = 6 }: { title: string; items: LinkItem[]; i
 
 export function PageHero(p: HeroProps) {
   const long = p.title.split(' ').length > 6;
+  const look = lookFor(p.shape + '|' + p.title);
   const titleCls = `pg-hero__title${long ? ' pg-hero__title--long' : ''}`;
   const head = (
     <>
@@ -270,7 +276,7 @@ export function PageHero(p: HeroProps) {
     return (
       <section className="pg-hero pg-hero--center" data-zone={p.tone ?? 'ink'} data-chapter={p.chapter ?? 'Overview'} aria-label="Introduction">
         <div className="pg-hero__field" aria-hidden="true">
-          <SmokeField shapes={[p.shape]} count={48000} spin={0.06} className="fl-smoke__canvas" />
+          <SmokeField shapes={[p.shape, look.mix]} auto={look.auto} count={48000} spin={look.spin} pitch={look.pitch} color={look.color} size={look.size} wave={look.wave} className="fl-smoke__canvas" />
         </div>
         <div className="fl-wrap pg-hero__inner">
           {head}
@@ -307,7 +313,7 @@ export function PageHero(p: HeroProps) {
               <Image src={p.image.src} alt={p.image.alt} fill priority sizes="(max-width: 1500px) 94vw, 1440px" className="fl-cover pg-hero__img" />
             ) : null}
             <div className="pg-hero__media-smoke" aria-hidden="true">
-              <SmokeField shapes={[p.shape]} count={40000} spin={0.05} className="fl-smoke__canvas" />
+              <SmokeField shapes={[p.shape, look.mix]} auto={look.auto} count={40000} spin={look.spin} pitch={look.pitch} color={look.color} size={look.size} wave={look.wave} className="fl-smoke__canvas" />
             </div>
             {p.included ? <Included title={p.included.title} items={p.included.items} i={7} /> : null}
           </div>
@@ -328,7 +334,7 @@ export function PageHero(p: HeroProps) {
           {p.children}
         </div>
         <div className="pg-hero__side fl-load" style={{ '--i': 3 } as CSSVars}>
-          <Plate shape={p.shape} label={p.plateLabel} count={46000} fallback={p.image} />
+          <Plate shape={p.shape} label={p.plateLabel} count={46000} fallback={p.image} lookKey={p.shape + '|' + p.title} />
         </div>
       </div>
     </section>

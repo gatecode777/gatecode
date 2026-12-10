@@ -7,8 +7,8 @@
    ========================================================================== */
 
 .flow {
-  --ink: #070b10;
-  --paper: #eef0ec;
+  --ink: #071120; /* black with a blue cast */
+  --paper: #f0f8ff; /* alice blue */
   --teal: #0fb9b1;
   --teal-hi: #5fe3da;
   --teal-deep: #0a8f89;
@@ -41,8 +41,8 @@
 
 .flow[data-tone='paper'] {
   --bg: var(--paper);
-  --fg: #0b1117;
-  --fg-mute: rgba(11, 17, 23, 0.62);
+  --fg: #0a1a2e;
+  --fg-mute: rgba(10, 26, 46, 0.64);
   --accent: var(--teal-deep);
 }
 
@@ -2404,4 +2404,97 @@ html:not(.gc-js) .fl-caps__viewport,
 }
 .fl-chrome {
   transition: color 0.9s var(--gc-ease-io);
+}
+
+/* ---------- calmer tone changes ---------- */
+/* Each zone paints its own background and colours, so a dark/light boundary scrolls
+   through the screen with the content (half and half) instead of the whole screen
+   flipping at once. The fixed backdrop and header still follow the zone in the middle. */
+.flow [data-zone] {
+  position: relative;
+  isolation: isolate;
+}
+.flow [data-zone='ink'] {
+  --bg: var(--ink);
+  --fg: #eaf2fb;
+  --fg-mute: rgba(234, 242, 251, 0.64);
+  --accent: var(--teal);
+  background-color: var(--ink);
+  background-image: radial-gradient(120% 70% at 85% 0%, rgba(30, 80, 140, 0.16), transparent 60%);
+}
+.flow [data-zone='paper'] {
+  --bg: var(--paper);
+  --fg: #0a1a2e;
+  --fg-mute: rgba(10, 26, 46, 0.64);
+  --accent: var(--teal-deep);
+  background-color: var(--paper);
+}
+/* soft seam where light meets dark, so the change is a fade rather than a hard line */
+.flow [data-zone='paper'] + [data-zone='ink']::before,
+.flow [data-zone='ink'] + [data-zone='paper']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: clamp(60px, 10vh, 120px);
+  z-index: -1;
+  pointer-events: none;
+}
+.flow [data-zone='paper'] + [data-zone='ink']::before {
+  background: linear-gradient(180deg, rgba(240, 248, 255, 0.10), transparent);
+}
+.flow [data-zone='ink'] + [data-zone='paper']::before {
+  background: linear-gradient(180deg, rgba(7, 17, 32, 0.10), transparent);
+}
+.fl-backdrop {
+  transition-duration: 1.2s;
+}
+
+/* ---------- page transition: paint + torn paper (PageTransition.tsx) ---------- */
+.pt {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pt__sheet {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: 140vh;
+  transform: translate3d(0, 110vh, 0);
+  will-change: transform;
+  filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.25));
+}
+.pt__sheet--paint path { fill: #0fb9b1; }
+.pt__sheet--paper path { fill: #071120; }
+.pt__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font: 500 12px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.5em;
+  color: rgba(234, 242, 251, 0.7);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.pt[data-state='cover'] { pointer-events: auto; }
+.pt[data-state='cover'] .pt__sheet {
+  transform: translate3d(0, -20vh, 0);
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.25, 1);
+}
+.pt[data-state='cover'] .pt__sheet--paper { transition-delay: 0.07s; }
+.pt[data-state='cover'] .pt__mark { opacity: 1; transition-delay: 0.45s; }
+.pt[data-state='reveal'] .pt__sheet {
+  transform: translate3d(0, -150vh, 0);
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.25, 1);
+}
+.pt[data-state='reveal'] .pt__sheet--paint { transition-delay: 0.1s; }
+.pt[data-state='idle'] .pt__sheet { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pt { display: none; }
 }
