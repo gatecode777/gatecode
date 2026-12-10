@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import TechBankingLandingPage from '@/components/frontend/LandingPage/TechBankingLandingPage';
+import LandingFlow from '@/components/frontend/Flow/page/LandingFlow';
+import { LANDING } from '@/content/landing';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/technology-banking' },
@@ -21,5 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function TechBankingPage() {
-  return <TechBankingLandingPage />;
+  return <LandingFlow doc={LANDING.banking} path="/technology-banking" name="Technology Banking" />;
 }

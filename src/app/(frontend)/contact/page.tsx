@@ -1,431 +1,167 @@
-"use client";
+import Link from 'next/link';
+import CompanyContactForm from '@/components/frontend/Flow/page/CompanyContactForm';
+import { Faq, FlowChrome, PageHero, Panel, Related, pad } from '@/components/frontend/Flow/page/kit';
+import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page/seo';
+import { CONTACT } from '@/components/frontend/SoftwareDevelopment/content';
+import { CITY_LINKS } from '@/content/places';
 
-import React, { useEffect, useState } from 'react';
-import { FiPhone, FiMail, FiMapPin, FiClock, FiSend, FiCheckCircle } from 'react-icons/fi';
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
-import { BsTwitterX } from 'react-icons/bs';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact' },
+];
 
-import '@/components/frontend/Contact.css';
-import '@/components/frontend/ContactForm.css';
-import '@/components/frontend/ContactInfo.css';
+const channels = [
+  { title: 'Call us', lines: ['+91 8502888838', '+91 8502888839'], href: 'tel:+918502888838' },
+  { title: 'Email us', lines: ['info@gatecode.in', 'support@gatecode.in'], href: 'mailto:info@gatecode.in' },
+  { title: 'Visit us', lines: ['412, Sumer Nagar, Mansarovar', 'Jaipur, Rajasthan 302020'], href: 'https://maps.app.goo.gl/makpC6JDuUg7jbgi9' },
+  { title: 'Office hours', lines: ['Mon – Fri: 9:00 AM – 6:00 PM', 'Sat: 10:00 AM – 2:00 PM'] },
+];
 
-// ==================== ContactInfo Component ====================
-const InfoCard = ({ icon, title, details, link }: { icon: React.ReactNode; title: string; details: string[]; link?: string }) => {
-  const content = (
-    <div className="info-card">
-      <div className="info-icon-wrapper">{icon}</div>
-      <div className="info-details">
-        <h2>{title}</h2>
-        {details.map((detail, index) => (
-          <p key={index}>{detail}</p>
-        ))}
-      </div>
-    </div>
-  );
+const socials = [
+  { label: 'LinkedIn', href: CONTACT.sameAs[0] },
+  { label: 'X (Twitter)', href: CONTACT.sameAs[1] },
+  { label: 'Instagram', href: CONTACT.sameAs[2] },
+  { label: 'Facebook', href: CONTACT.sameAs[3] },
+];
 
-  if (link) {
-    return (
-      <a
-        href={link}
-        target={link.startsWith('http') ? '_blank' : undefined}
-        rel={link.startsWith('http') ? 'noopener noreferrer' : undefined}
-        style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-      >
-        {content}
-      </a>
-    );
-  }
+const faqs = [
+  {
+    question: 'How fast can I get a custom software project estimate from Gatecode Technologies?',
+    answer: 'Our engineering leads review all project inquiries and provide a detailed estimate and proposal within 24 business hours.',
+  },
+  {
+    question: 'Can I schedule a video call with Gatecode Technologies engineers?',
+    answer: 'Yes! After submitting your contact inquiry, our team schedules a 1-on-1 Zoom or Google Meet technical discovery call.',
+  },
+  {
+    question: 'Do you meet clients in person outside Jaipur?',
+    answer:
+      'Yes. We work with clients across India from our Jaipur office and can arrange in-person meetings and on-site visits in cities such as [Delhi](/locations/delhi), [Gurugram](/locations/gurugram), [Mumbai](/locations/mumbai) and [Pune](/locations/pune) when a project needs it. Most day-to-day work runs on video calls and shared project boards.',
+  },
+];
 
-  return content;
-};
-
-const ContactInfo = () => {
-  const contactDetails = [
-    {
-      icon: <FiPhone />,
-      title: 'Call Us',
-      details: ['+91 8502888838', '+91 8502888839'],
-      link: 'tel:+918502888838'
-    },
-    {
-      icon: <FiMail />,
-      title: 'Email Us',
-      details: ['info@gatecode.in', 'support@gatecode.in'],
-      link: 'mailto:info@gatecode.in'
-    },
-    {
-      icon: <FiMapPin />,
-      title: 'Visit Us',
-      details: ['412, Sumer Nagar, Mansarovar.', 'Jaipur, India'],
-      link: 'https://maps.app.goo.gl/makpC6JDuUg7jbgi9'
-    },
-    {
-      icon: <FiClock />,
-      title: 'Office Hours',
-      details: ['Mon - Fri: 9:00 AM - 6:00 PM', 'Sat: 10:00 AM - 2:00 PM']
-    }
-  ];
-
-  const socials = [
-    { icon: <FaLinkedinIn />, link: '#' },
-    { icon: <BsTwitterX />, link: '#' },
-    { icon: <FaInstagram />, link: '#' },
-    { icon: <FaFacebookF />, link: '#' }
-  ];
-
+export default function Contact() {
   return (
-    <div className="contact-info-col">
-      <div className="info-card-grid">
-        {contactDetails.map((item, index) => (
-          <InfoCard key={index} {...item} />
-        ))}
-      </div>
+    <div className="flow flow--page" data-tone="ink">
+      <JsonLd data={breadcrumbLd(crumbs)} />
+      <JsonLd
+        data={webPageLd({
+          type: 'ContactPage',
+          name: 'Contact Gatecode Technologies',
+          description: 'Phone, email, office address and hours for Gatecode Technologies Pvt. Ltd., Jaipur.',
+          path: '/contact',
+        })}
+      />
+      <FlowChrome />
 
-      <div className="social-connect">
-        <h2 style={{ color: '#ffffff' }}>Connect With Us</h2>
-        <div className="social-links">
-          {socials.map((social, index) => (
-            <a key={index} href={social.link} className="social-btn" target="_blank" rel="noopener noreferrer">
-              {social.icon}
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
+      <PageHero
+        variant="center"
+        shape="pin"
+        crumbs={crumbs}
+        eyebrow="Contact · Jaipur, serving all of India"
+        title="Get in touch"
+        lead="Have a project in mind or just want to say hello? We'd love to hear from you. Our team is ready to help you navigate your digital transformation."
+        primary={{ label: 'Send a message', href: '#message' }}
+        secondary={{ label: 'Call +91 85028 88838', href: 'tel:+918502888838' }}
+      />
 
-// ==================== ContactForm Component ===============
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    let { name, value } = e.target;
-    if (name === 'phone') {
-      let digits = value.replace(/\D/g, '');
-      if (digits.startsWith('91') && digits.length > 10) {
-        digits = digits.substring(2);
-      } else if (digits.startsWith('0') && digits.length > 10) {
-        digits = digits.substring(1);
-      }
-      value = digits.slice(0, 10);
-    }
-    setFormData(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors(prev => {
-        const next = { ...prev };
-        delete next[name];
-        return next;
-      });
-    }
-  };
-
-  const handlePhoneBlur = () => {
-    if (formData.phone.trim()) {
-      if (!/^[6-9]\d{9}$/.test(formData.phone.trim())) {
-        setErrors(prev => ({ ...prev, phone: 'Invalid phone number' }));
-      }
-    }
-  };
-
-  const validate = () => {
-    const nextErrors: Record<string, string> = {};
-    if (!formData.firstName.trim()) nextErrors.firstName = 'First name is required';
-    if (!formData.lastName.trim()) nextErrors.lastName = 'Last name is required';
-    if (!formData.email.trim()) nextErrors.email = 'Email is required';
-    else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(formData.email)) nextErrors.email = 'Invalid email address';
-
-    if (formData.phone.trim()) {
-      if (!/^[6-9]\d{9}$/.test(formData.phone.trim())) {
-        nextErrors.phone = 'Invalid phone number';
-      }
-    }
-
-    if (!formData.subject.trim()) nextErrors.subject = 'Subject is required';
-    if (!formData.message.trim()) nextErrors.message = 'Message is required';
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-
-    setSubmitting(true);
-    setErrors({});
-
-    try {
-      const response = await fetch('/api/company-contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      const data = await response.json();
-
-      if (data.success) {
-        setSuccess(true);
-        setFormData({
-          firstName: '',
-          lastName: '',
-          email: '',
-          phone: '',
-          subject: '',
-          message: ''
-        });
-      } else {
-        setErrors({ submit: data.message || 'Submission failed. Please try again.' });
-      }
-    } catch {
-      setErrors({ submit: 'Network error. Please try again.' });
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const errStyle: React.CSSProperties = { color: '#e53e3e', fontSize: 12, marginTop: 4, display: 'block', fontWeight: 500 };
-
-  return (
-    <div className="contact-form-col">
-      <div className="form-container">
-        <div className="form-header">
-          <h2>Send Us a Message</h2>
-          <p>Fill out the form below and we'll get back to you within 24 hours.</p>
-        </div>
-        {success ? (
-          <div className="form-success">
-            <FiCheckCircle className="form-success__icon" />
-            <h3 className="form-success__title">Message Sent!</h3>
-            <p className="form-success__text">Thank you! Your message has been submitted successfully.</p>
+      <Panel id="message" index="01" tone="paper" chapter="Write to us" eyebrow="Write to us" title="We reply within 24 hours">
+        <div className="pg-contact">
+          <div className="pg-contact__info">
+            <ul className="pg-contact__channels">
+              {channels.map((c, i) => {
+                const body = (
+                  <>
+                    <span className="pg-num">{pad(i + 1)}</span>
+                    <span className="pg-contact__title">{c.title}</span>
+                    {c.lines.map((l) => (
+                      <span key={l} className="pg-contact__line">
+                        {l}
+                      </span>
+                    ))}
+                  </>
+                );
+                return (
+                  <li key={c.title} data-reveal style={{ '--d': i * 70 } as React.CSSProperties}>
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        className="pg-contact__card"
+                        {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="pg-contact__card">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="pg-contact__social">
+              <p className="pg-included__title">Connect with us</p>
+              <ul>
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        ) : (
-          <form className="main-contact-form" onSubmit={handleSubmit}>
-            <div className="form-row">
-              <div className="input-group">
-                <label htmlFor="firstName">First Name</label>
-                <input
-                  type="text"
-                  id="firstName"
-                  name="firstName"
-                  placeholder="Enter FirstName"
-                  value={formData.firstName}
-                  onChange={handleChange}
-                  style={errors.firstName ? { borderColor: '#e53e3e' } : {}}
-                  required
-                />
-                {errors.firstName && <span className="field-error-msg">{errors.firstName}</span>}
-              </div>
-              <div className="input-group">
-                <label htmlFor="lastName">Last Name</label>
-                <input
-                  type="text"
-                  id="lastName"
-                  name="lastName"
-                  placeholder="Enter LastName"
-                  value={formData.lastName}
-                  onChange={handleChange}
-                  style={errors.lastName ? { borderColor: '#e53e3e' } : {}}
-                  required
-                />
-                {errors.lastName && <span className="field-error-msg">{errors.lastName}</span>}
-              </div>
-            </div>
+          <CompanyContactForm />
+        </div>
+      </Panel>
 
-            <div className="form-row">
-              <div className="input-group">
-                <label htmlFor="email">Email Address</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="youremail@example.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  style={errors.email ? { borderColor: '#e53e3e' } : {}}
-                  required
-                />
-                {errors.email && <span className="field-error-msg">{errors.email}</span>}
-              </div>
-              <div className="input-group">
-                <label htmlFor="phone">Phone Number</label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  placeholder="Enter contact number"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  onBlur={handlePhoneBlur}
-                  maxLength={10}
-                  style={errors.phone ? { borderColor: '#e53e3e' } : {}}
-                />
-                {errors.phone && <span className="field-error-msg">{errors.phone}</span>}
-              </div>
-            </div>
+      <Panel
+        id="meet"
+        index="02"
+        tone="ink"
+        chapter="Meet us"
+        eyebrow="Meet us in person"
+        title="Based in Jaipur, a call away across India"
+        sub="Our team works from Mansarovar, Jaipur. Clients in other cities get a video call the same week, and we arrange in-person meetings when a project calls for it."
+        wide
+      >
+        <ul className="pg-meet">
+          <li className="pg-meet__home" data-reveal>
+            <span className="pg-num">HQ</span>
+            <span className="pg-contact__title">Jaipur</span>
+            <span className="pg-contact__line">412, Sumer Nagar, Mansarovar — walk in during office hours.</span>
+            <a className="fl-link" href="https://maps.app.goo.gl/makpC6JDuUg7jbgi9" target="_blank" rel="noopener noreferrer">
+              Get directions
+            </a>
+          </li>
+          {CITY_LINKS.filter((c) => c.label !== 'Jaipur').map((c, i) => (
+            <li key={c.href} data-reveal style={{ '--d': (i + 1) * 70 } as React.CSSProperties}>
+              <Link href={c.href} className="pg-meet__city">
+                <span className="pg-num">{pad(i + 1)}</span>
+                <span className="pg-contact__title">{c.label}</span>
+                <span className="pg-contact__line">Video calls any day, on-site meetings by appointment.</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Panel>
 
-            <div className="input-group">
-              <label htmlFor="subject">Subject</label>
-              <select
-                id="subject"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                style={errors.subject ? { borderColor: '#e53e3e' } : {}}
-                required
-              >
-                <option value="">Select a Subject</option>
-                <option value="web">Web Development</option>
-                <option value="app">App Development</option>
-                <option value="marketing">Digital Marketing</option>
-                <option value="consultancy">Business Consultancy</option>
-                <option value="other">Other Inquiry</option>
-              </select>
-              {errors.subject && <span className="field-error-msg">{errors.subject}</span>}
-            </div>
+      <Faq id="faq" index="03" tone="paper" chapter="FAQ" eyebrow="Questions, answered" title="Before you write" items={faqs} />
 
-            <div className="input-group">
-              <label htmlFor="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Tell us about your project..."
-                rows={6}
-                value={formData.message}
-                onChange={handleChange}
-                style={errors.message ? { borderColor: '#e53e3e' } : {}}
-                required
-              ></textarea>
-              {errors.message && <span className="field-error-msg">{errors.message}</span>}
-            </div>
-
-            {errors.submit && <p className="field-error-msg" style={{ fontSize: 13, marginBottom: 8 }}>{errors.submit}</p>}
-
-            <button type="submit" className="contact-submit-btn" disabled={submitting}>
-              <span>{submitting ? 'Sending...' : 'Send Message'}</span>
-              {!submitting && <FiSend />}
-            </button>
-          </form>
-        )}
-      </div>
+      <Related
+        id="related"
+        index="04"
+        tone="ink"
+        chapter="Keep exploring"
+        eyebrow="Keep exploring"
+        title="Other ways to start"
+        links={[
+          { label: 'Get started', href: '/get-started', note: 'Share project requirements' },
+          { label: 'Engagement process', href: '/engagement-process', note: 'What happens after you write' },
+          { label: 'Services', href: '/services', note: 'Everything we do' },
+          { label: 'Careers', href: '/careers', note: 'Looking for a job instead?' },
+        ]}
+      />
     </div>
   );
-};
-
-
-// ==================== Main Contact Page Component ====================
-const ContactPage = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const handleGetDirections = () => {
-    window.open('https://maps.app.goo.gl/makpC6JDuUg7jbgi9', '_blank', 'noopener,noreferrer');
-  };
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Gatecode Technologies Pvt. Ltd.',
-    image: 'https://www.gatecode.in/images/logo.webp',
-    '@id': 'https://www.gatecode.in/#organization',
-    url: 'https://www.gatecode.in',
-    hasMap: 'https://maps.app.goo.gl/makpC6JDuUg7jbgi9',
-    telephone: '+918502888838',
-    email: 'info@gatecode.in',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '412, Sumer Nagar, Mansarovar',
-      addressLocality: 'Jaipur',
-      addressRegion: 'Rajasthan',
-      postalCode: '302020',
-      addressCountry: 'IN',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 26.8524,
-      longitude: 75.7656,
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'How fast can I get a custom software project estimate from Gatecode Technologies?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our engineering leads review all project inquiries and provide a detailed estimate and proposal within 24 business hours.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I schedule a video call with Gatecode Technologies engineers?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! After submitting your contact inquiry, our team schedules a 1-on-1 Zoom or Google Meet technical discovery call.',
-        },
-      },
-    ],
-  };
-
-  return (
-    <div className="contact-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <section className="contact-hero">
-        <div className="contact-hero__container">
-          <h1 className="contact-hero__title">Get In Touch</h1>
-          <p className="contact-hero__subtitle">
-            Have a project in mind or just want to say hello? We'd love to hear from you.
-            Our team is ready to help you navigate your digital transformation.
-          </p>
-        </div>
-      </section>
-
-      <div className="contact-content-wrapper">
-        <div className="contact-grid">
-          <ContactInfo />
-          <ContactForm />
-        </div>
-      </div>
-
-
-      <section className="map-section">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d222.5025393089399!2d75.76394306045302!3d26.838660024305852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db51bd1cf3183%3A0xa513eaa0701b81ec!2sGATECODE%20TECHNOLOGIES%20PVT.%20LTD.!5e0!3m2!1sen!2sin!4v1791019481229!5m2!1sen!2sin"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          title="GATECODE TECHNOLOGIES PVT. LTD. Location"
-        />
-      </section>
-    </div>
-  );
-};
-
-export default ContactPage;
+}

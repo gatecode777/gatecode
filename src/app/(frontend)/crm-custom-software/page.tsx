@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import CrmLandingPage from '@/components/frontend/LandingPage/CrmLandingPage';
+import LandingFlow from '@/components/frontend/Flow/page/LandingFlow';
+import { LANDING } from '@/content/landing';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/crm-custom-software' },
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function CrmCustomSoftwareRoutePage() {
-  return <CrmLandingPage />;
+  return <LandingFlow doc={LANDING.crm} path="/crm-custom-software" name="Custom CRM Software" />;
 }

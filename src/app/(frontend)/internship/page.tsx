@@ -1,9 +1,7 @@
-// @ts-nocheck
 import type { Metadata } from 'next';
-import InternshipHero from '@/components/frontend/InternshipHero/InternshipHero';
-import InternshipInfo from '@/components/frontend/InternshipInfo/InternshipInfo';
-import CareerSuccess from '@/components/frontend/CareerSuccess/CareerSuccess';
 import ApplicationForm from '@/components/frontend/ApplicationForm/ApplicationForm';
+import { Faq, FlowChrome, Offer, PageHero, Panel, Related, Why } from '@/components/frontend/Flow/page/kit';
+import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page/seo';
 
 export const metadata: Metadata = {
   title: 'IT & Software Internship Program in India | Gatecode Technologies',
@@ -39,73 +37,112 @@ export const metadata: Metadata = {
   },
 };
 
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Internship', href: '/internship' },
+];
 
-export default function InternshipPage() {
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.gatecode.in' },
-      { '@type': 'ListItem', position: 2, name: 'Company', item: 'https://www.gatecode.in/about' },
-      { '@type': 'ListItem', position: 3, name: 'Internship', item: 'https://www.gatecode.in/internship' },
-    ],
-  };
+const faqs = [
+  {
+    question: 'Who can apply for the Gatecode Technologies IT internship program?',
+    answer:
+      'B.Tech, BCA, MCA, and Diploma students or fresh graduates looking for hands-on experience in software engineering, web development, UI/UX design, or digital marketing can apply.',
+  },
+  {
+    question: 'Will I get an internship certificate and project experience?',
+    answer:
+      'Yes! All successful candidates receive an official Certificate of Completion, a Letter of Recommendation (LOR), and real project experience on live production builds.',
+  },
+];
 
-  const programSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'EducationalOccupationalProgram',
-    name: 'Gatecode Technologies Software Development Internship Program',
-    description: 'Hands-on IT & software engineering internship program at Gatecode Technologies Pvt Ltd.',
-    educationalProgramMode: 'in-person',
-    provider: {
-      '@type': 'Organization',
-      name: 'Gatecode Technologies Pvt. Ltd.',
-      url: 'https://www.gatecode.in',
-    },
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Who can apply for the Gatecode Technologies IT internship program?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'B.Tech, BCA, MCA, and Diploma students or fresh graduates looking for hands-on experience in software engineering, web development, UI/UX design, or digital marketing can apply.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Will I get an internship certificate and project experience?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! All successful candidates receive an official Certificate of Completion, a Letter of Recommendation (LOR), and real project experience on live production builds.',
-        },
-      },
-    ],
-  };
-
+export default function Internship() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    <div className="flow flow--page" data-tone="ink">
+      <JsonLd data={breadcrumbLd(crumbs)} />
+      <JsonLd
+        data={webPageLd({
+          name: 'Internship at Gatecode Technologies',
+          description:
+            'Join Gatecode Technologies Pvt. Ltd. as an intern and gain real-world experience, practical skills, and the opportunity to grow in a professional environment.',
+          path: '/internship',
+        })}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(programSchema) }}
+      <FlowChrome />
+
+      <PageHero
+        variant="center"
+        shape="growth"
+        crumbs={crumbs}
+        eyebrow="Internship · Jaipur"
+        title="Start your career with us"
+        lead="Join Gatecode Technologies Pvt. Ltd. as an intern and gain real-world experience, practical skills, and the opportunity to grow in a professional environment."
+        primary={{ label: 'Apply for the internship', href: '#apply' }}
+        secondary={{ label: "What you'll get", href: '#benefits' }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+
+      <Why
+        variant="check"
+        id="benefits"
+        index="01"
+        tone="paper"
+        chapter="What you get"
+        eyebrow="The program"
+        title="Learn by working on real projects."
+        paras={[
+          "At Gatecode Technologies Pvt. Ltd., the internship program is designed to help you learn, grow, and develop practical skills by working on real projects. Whether you're a student or a fresher, this is your opportunity to explore your potential, enhance your knowledge, and prepare for a successful professional career.",
+        ]}
+        listTitle="What you'll get"
+        list={[
+          'Real Project Experience – Work on live projects',
+          'Mentorship & Guidance – Learn from industry professionals',
+          'Skill Development – Hands-on learning with modern tools',
+          'Certificate of Completion (if applicable)',
+          'Future Opportunities – Chance to join as a full-time employee',
+        ]}
+        image={{ src: '/images/bird_img.webp', alt: 'Professional IT and Software Internship Benefits - Gatecode Technologies' }}
       />
-      <InternshipHero />
-      <InternshipInfo />
-      <CareerSuccess />
-      <ApplicationForm />
-    </>
+
+      <Offer
+        variant="track"
+        id="success"
+        index="02"
+        tone="ink"
+        chapter="Career success"
+        eyebrow="From learning to career success"
+        title="Turn knowledge into real-world skills"
+        sub="Our internship program is designed to bridge the gap between academic learning and real-world industry experience: live projects, experienced mentors and practical exposure to real business challenges."
+        items={[
+          { title: 'Hands-On Project Experience', desc: 'Real projects, real experience.' },
+          { title: 'Expert Mentorship & Support', desc: 'Mentorship that matters.' },
+          { title: 'Practical Skill Building', desc: 'Advanced skill development.' },
+          { title: 'Job-Ready Preparation', desc: 'Career-ready expertise.' },
+          { title: 'Flexible & Friendly Work Environment', desc: 'A dynamic learning atmosphere.' },
+          { title: 'Recognized Certification', desc: 'Verified certificate of completion.' },
+          { title: 'Collaborative Team Experience', desc: 'Team-based problem solving.' },
+          { title: 'Opportunity for Full-Time Role', desc: 'Promising future job opportunities.' },
+        ]}
+      />
+
+      <Panel id="apply" index="03" tone="paper" chapter="Apply" eyebrow="Apply" title="Apply for the internship" className="pg-apply">
+        <ApplicationForm />
+      </Panel>
+
+      <Faq id="faq" index="04" tone="ink" chapter="FAQ" eyebrow="Questions, answered" title="Internship questions" items={faqs} />
+
+      <Related
+        id="related"
+        index="05"
+        tone="paper"
+        chapter="Keep exploring"
+        eyebrow="Keep exploring"
+        title="More from Gatecode"
+        links={[
+          { label: 'Careers', href: '/careers', note: 'Full-time roles' },
+          { label: 'About Gatecode', href: '/about', note: 'Who we are' },
+          { label: 'Web development', href: '/services/web-development', note: 'What our developers build' },
+          { label: 'Digital marketing', href: '/services/digital-marketing', note: 'What our marketers do' },
+        ]}
+      />
+    </div>
   );
 }
-

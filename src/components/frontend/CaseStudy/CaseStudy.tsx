@@ -18,7 +18,7 @@ const FALLBACK = [
   { _id:'3', slug:'cocofina-sugar',title:'COCOFINA SUGAR',   shortDesc:'Coconut Sugar E-Commerce Website', description:'Created an e-commerce experience that presents Cocofina Sugar products clearly and helps customers browse and purchase with confidence.', thumbnail:'/images/cocofina_mockup.webp' },
 ];
 
-function CaseStudy({ studies: initialStudies }) {
+function CaseStudy({ studies: initialStudies, hideHero = false }) {
   const router     = useRouter();
   const sectionRef = useRef(null);
   const studies = initialStudies && initialStudies.length > 0 ? initialStudies : FALLBACK;
@@ -62,6 +62,7 @@ function CaseStudy({ studies: initialStudies }) {
 
   return (
     <div className="cs">
+      {!hideHero && (
       <div className="cs-hero" style={{ backgroundImage: `url(${heroBg})` }}>
         <Image 
           src={heroMan} 
@@ -82,6 +83,7 @@ function CaseStudy({ studies: initialStudies }) {
           </div>
         </div>
       </div>
+      )}
 
       <div className="cs-main-container" ref={sectionRef}>
         <div className="cs-container">

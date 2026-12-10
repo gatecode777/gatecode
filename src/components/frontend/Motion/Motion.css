@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Gatecode motion layer — site-wide (public pages)
+   Reveals use the individual `translate` property so they never fight with
+   component `transform`s; everything animates opacity / transform only.
+   ========================================================================== */
+
+:root {
+  --gc-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gc-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --gc-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- reveal on view ---------- */
+.gc-js [data-reveal] {
+  opacity: 0;
+  translate: 0 34px;
+  transition:
+    opacity 1s var(--gc-ease-soft),
+    translate 1.2s var(--gc-ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.gc-js [data-reveal].is-in {
+  opacity: 1;
+  translate: none;
+}
+
+.gc-js [data-reveal='fade'] {
+  translate: none;
+}
+
+.gc-js [data-reveal='auto'] {
+  translate: 0 48px;
+  transition:
+    opacity 1.1s var(--gc-ease-soft),
+    translate 1.3s var(--gc-ease-out);
+}
+
+/* word mask: <span class="w"><span style="--i:n">word</span></span> */
+.gc-js [data-reveal='words'] {
+  opacity: 1;
+  translate: none;
+}
+.w {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.w > span {
+  display: inline-block;
+}
+.gc-js [data-reveal='words'] .w > span {
+  translate: 0 108%;
+  transition: translate 1.15s var(--gc-ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + var(--i, 0) * 42ms);
+}
+.gc-js [data-reveal='words'].is-in .w > span {
+  translate: none;
+}
+
+/* image curtain */
+.gc-js [data-reveal='clip'] {
+  opacity: 1;
+  translate: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.35s var(--gc-ease-io);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.gc-js [data-reveal='clip'].is-in {
+  clip-path: inset(0 0 0 0);
+}
+.gc-js [data-reveal='clip'] img {
+  scale: 1.16;
+  transition: scale 1.8s var(--gc-ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.gc-js [data-reveal='clip'].is-in img {
+  scale: 1;
+}
+
+/* hairline draw */
+.gc-js [data-reveal='line'] {
+  opacity: 1;
+  translate: none;
+  transform-origin: left center;
+  scale: 0 1;
+  transition: scale 1.4s var(--gc-ease-io);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.gc-js [data-reveal='line'].is-in {
+  scale: 1 1;
+}
+
+/* Failsafe: if the motion script never boots, show everything. */
+.gc-fallback [data-reveal],
+.gc-fallback [data-reveal] .w > span {
+  opacity: 1 !important;
+  translate: none !important;
+  clip-path: none !important;
+  scale: none !important;
+}
+
+/* ---------- header hide on read ---------- */
+.navbar {
+  transition:
+    transform 0.55s var(--gc-ease-out),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.gc-nav-hidden .navbar {
+  transform: translate3d(0, -112%, 0);
+  box-shadow: none;
+}
+
+/* ---------- reading progress ---------- */
+.gc-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 1200;
+  pointer-events: none;
+}
+.gc-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0fb9b1, #5fe3da 60%, #e8c840);
+  will-change: transform;
+}
+
+/* ---------- cursor follower ---------- */
+.gc-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 3000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gc-cursor.is-visible {
+  opacity: 1;
+}
+.gc-cursor__pos {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.gc-cursor__ring {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 185, 177, 0.75);
+  display: grid;
+  place-items: center;
+  transition:
+    scale 0.45s var(--gc-ease-out),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.gc-cursor.is-hover .gc-cursor__ring {
+  scale: 1.55;
+  background-color: rgba(15, 185, 177, 0.12);
+}
+.gc-cursor.is-label .gc-cursor__ring {
+  scale: 2.6;
+  background-color: #0fb9b1;
+  border-color: #0fb9b1;
+}
+.gc-cursor.is-down .gc-cursor__ring {
+  scale: 0.8;
+}
+.gc-cursor__label {
+  font: 600 5px/1 var(--font-plus-jakarta);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #05080c;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.gc-cursor.is-label .gc-cursor__label {
+  opacity: 1;
+}
+
+[data-magnetic] {
+  transition: translate 0.6s var(--gc-ease-out);
+}
+
+/* ---------- accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gc-js [data-reveal],
+  .gc-js [data-reveal] .w > span,
+  .gc-js [data-reveal] img {
+    opacity: 1 !important;
+    translate: none !important;
+    clip-path: none !important;
+    scale: none !important;
+    transition: none !important;
+  }
+  .gc-cursor,
+  .gc-progress {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .gc-cursor {
+    display: none;
+  }
+}
+
+/* ---------- spotlight on cards (vars set in Cursor.tsx; fine pointers only) ---------- */
+.gc-cursor-on :is(.pg-card, .pg-track__card, .pg-pair__card, .pg-mcards__item, .bl-tile__media, .sl-media) {
+  position: relative;
+}
+.gc-cursor-on :is(.pg-card, .pg-why__card, .pg-track__card, .pg-pair__card, .pg-mcards__item, .pg-ind__tile, .wk-card__media, .bl-tile__media, .sl-media)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(95, 227, 218, 0.16), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.gc-cursor-on :is(.pg-card, .pg-why__card, .pg-track__card, .pg-pair__card, .pg-mcards__item, .pg-ind__tile, .wk-card__media, .bl-tile__media, .sl-media):hover::before {
+  opacity: 1;
+}
+
+/* ---------- film grain over the themed pages: takes the flat digital edge off ---------- */
+body:has(.flow)::after {
+  content: '';
+  position: fixed;
+  inset: -120px;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.55  0 0 0 0 0.6  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: gc-grain 1s steps(5) infinite;
+}
+@keyframes gc-grain {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-38px, 22px, 0); }
+  40% { transform: translate3d(26px, -40px, 0); }
+  60% { transform: translate3d(-18px, -14px, 0); }
+  80% { transform: translate3d(40px, 34px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.gc-lite body::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  body:has(.flow)::after { animation: none; }
+}

@@ -16,6 +16,14 @@ const serviceLinks = [
   { name: 'Accounting', slug: 'accounting' },
 ];
 
+const MAP_SRC =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d222.5025393089399!2d75.76394306045302!3d26.838660024305852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db51bd1cf3183%3A0xa513eaa0701b81ec!2sGATECODE%20TECHNOLOGIES%20PVT.%20LTD.!5e0!3m2!1sen!2sin!4v1791019481229!5m2!1sen!2sin';
+
+const DIRECTIONS_URL =
+  'https://www.google.com/maps/search/?api=1&query=GATECODE%20TECHNOLOGIES%20PVT.%20LTD.%20Mansarovar%20Jaipur';
+
+const WORDMARK = 'GATECODE'.split('');
+
 const expertiseLinks = [
   { name: 'Web Developers', slug: 'web-developers' },
   { name: 'App Developers', slug: 'app-developers' },
@@ -52,6 +60,7 @@ export default function Footer() {
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/engagement-process">Engagement Process</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
+              <li><Link href="/locations">Locations</Link></li>
             </ul>
           </div>
           <div className="ft-col">
@@ -100,6 +109,33 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <div className="ft-visit">
+        <div className="ft-visit-inner">
+          <div className="ft-visit-copy" data-reveal>
+            <p className="ft-visit-kicker">Visit us</p>
+            <p className="ft-visit-title">Gatecode Technologies Pvt. Ltd.</p>
+            <p className="ft-visit-address">P.NO 412, SUMER NAGAR, Kalyanpura, Mansarovar, Jaipur, Rajasthan 302020</p>
+            <div className="ft-visit-actions">
+              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="ft-visit-link">
+                Get directions <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="tel:+918502888838" className="ft-visit-link">
+                Call us <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+          <div className="ft-map" data-reveal="clip">
+            <iframe
+              src={MAP_SRC}
+              title="GATECODE TECHNOLOGIES PVT. LTD. Location"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </div>
+
       <div className="ft-info">
         <div className="ft-info-inner">
           <p>
@@ -109,6 +145,16 @@ export default function Footer() {
             to streamline operations, improve efficiency, and drive sustainable business growth.
           </p>
         </div>
+      </div>
+
+      <div className="ft-wordmark" aria-hidden="true" data-reveal="words">
+        <span className="w-row">
+          {WORDMARK.map((ch, i) => (
+            <span className="w" key={i}>
+              <span style={{ '--i': i } as React.CSSProperties}>{ch}</span>
+            </span>
+          ))}
+        </span>
       </div>
 
       <div className="ft-bottom">

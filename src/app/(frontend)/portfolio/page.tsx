@@ -1,10 +1,11 @@
 // @ts-nocheck
 
 import type { Metadata } from 'next';
-import PortfolioHero from '@/components/frontend/PortfolioHero/PortfolioHero';
-import PortfolioSlider from '@/components/frontend/Portfolio/Portfolio';
-import PortfolioClient from './PortfolioClient';
-import ProjectBanner from '@/components/frontend/ProjectBanner/ProjectBanner';
+import WorkIndex from '@/components/frontend/Flow/data/WorkIndex';
+import FlowContact from '@/components/frontend/Flow/FlowContact';
+import { Faq, PageHero } from '@/components/frontend/Flow/page/kit';
+import { JsonLd, breadcrumbLd } from '@/components/frontend/Flow/page/seo';
+import Shell from '@/components/frontend/Flow/page/Shell';
 import connectDB from '@/lib/db';
 import PortfolioSliderModel from '@/models/PortfolioSlider';
 import PortfolioCategory from '@/models/PortfolioCategory';
@@ -57,17 +58,42 @@ function plain(data: any) {
   return JSON.parse(JSON.stringify(data));
 }
 
-export default async function Portfolio() {
-  await connectDB();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Portfolio', href: '/portfolio' },
+];
 
-  const [slides, categories, projects] = await Promise.all([
-    PortfolioSliderModel.find({ isActive: true }).sort({ order: 1 }).lean(),
-    PortfolioCategory.find({ isActive: true }).sort({ order: 1 }).lean(),
-    PortfolioProject.find({ isActive: true })
-      .populate('categoryId', 'name slug')
-      .sort({ order: 1 })
-      .lean(),
-  ]);
+const faqs = [
+  {
+    question: 'What types of projects are included in the Gatecode Technologies portfolio?',
+    answer:
+      'Our portfolio features custom software development, Next.js web applications, mobile apps (iOS & Android), e-commerce stores, UI/UX design systems, and digital marketing projects.',
+  },
+  {
+    question: 'Can Gatecode Technologies build custom web or mobile applications similar to portfolio projects?',
+    answer:
+      'Yes! We customize solutions based on your business requirements, offering full-stack development, UI/UX prototyping, and ongoing maintenance.',
+  },
+];
+
+export default async function Portfolio() {
+  // If the database is unreachable, still render the page (with an empty grid) instead of an error.
+  let slides = [];
+  let categories = [];
+  let projects = [];
+  try {
+    await connectDB();
+    [slides, categories, projects] = await Promise.all([
+      PortfolioSliderModel.find({ isActive: true }).sort({ order: 1 }).lean(),
+      PortfolioCategory.find({ isActive: true }).sort({ order: 1 }).lean(),
+      PortfolioProject.find({ isActive: true })
+        .populate('categoryId', 'name slug')
+        .sort({ order: 1 })
+        .lean(),
+    ]);
+  } catch (error) {
+    console.error('portfolio: database unavailable', error);
+  }
 
   const itemListSchema = {
     '@context': 'https://schema.org',
@@ -82,28 +108,6 @@ export default async function Portfolio() {
     })),
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What types of projects are included in the Gatecode Technologies portfolio?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our portfolio features custom software development, Next.js web applications, mobile apps (iOS & Android), e-commerce stores, UI/UX design systems, and digital marketing projects.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can Gatecode Technologies build custom web or mobile applications similar to portfolio projects?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! We customize solutions based on your business requirements, offering full-stack development, UI/UX prototyping, and ongoing maintenance.',
-        },
-      },
-    ],
-  };
 
   return (
     <>
@@ -111,17 +115,30 @@ export default async function Portfolio() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <PortfolioHero />
-      <PortfolioSlider slides={plain(slides)} isLoading={false} />
-      <PortfolioClient
-        categories={plain(categories)}
-        projects={plain(projects)}
-      />
-      <ProjectBanner />
+      <JsonLd data={breadcrumbLd(crumbs)} />
+      <Shell
+        chapter="Portfolio"
+        hero={
+          <PageHero
+            variant="center"
+            shape="grid"
+            crumbs={crumbs}
+            eyebrow="Portfolio · selected work"
+            title="Our portfolio"
+            lead="Websites, apps, software and design work we have delivered for businesses in India and abroad."
+            primary={{ label: 'Start a project', href: '/get-started' }}
+            secondary={{ label: 'Read case studies', href: '/case-study' }}
+          />
+        }
+        after={
+          <>
+            <Faq id="faq" index="02" tone="ink" chapter="FAQ" eyebrow="Questions, answered" title="About our portfolio" items={faqs} />
+            <FlowContact index="03" title="Like what you see?" />
+          </>
+        }
+      >
+        <WorkIndex slides={plain(slides)} categories={plain(categories)} projects={plain(projects)} />
+      </Shell>
     </>
   );
 }

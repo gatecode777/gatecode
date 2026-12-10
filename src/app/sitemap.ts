@@ -3,6 +3,7 @@ import connectDB from '@/lib/db';
 import BlogPost from '@/models/BlogPost';
 import BlogCategory from '@/models/BlogCategory';
 import CaseStudyModel from '@/models/CaseStudy';
+import { PLACES } from '@/content/places';
 
 // Built from MongoDB on request, so posts/categories/case studies published in
 // the admin appear without a redeploy.
@@ -57,6 +58,10 @@ const SOLUTIONS = [
 
 const LEGAL = ['/privacy-policy', '/terms-and-conditions', '/cookie-policy'];
 
+// City pages (content/locations.ts). Added 2026-12-10.
+const LOCATIONS = ['/locations', ...PLACES.map((p) => `/locations/${p.slug}`)];
+const LOCATIONS_LAST_MODIFIED = new Date('2026-12-10T00:00:00Z');
+
 function staticEntries(): MetadataRoute.Sitemap {
   return [
     entry('/', 1.0, 'weekly'),
@@ -68,6 +73,7 @@ function staticEntries(): MetadataRoute.Sitemap {
     ]),
     ...EXPERTISE.map(slug => entry(`/expertise/${slug}`, 0.8, 'monthly')),
     ...SOLUTIONS.map(p => entry(p, 0.8, 'monthly')),
+    ...LOCATIONS.map(p => entry(p, 0.8, 'monthly', LOCATIONS_LAST_MODIFIED)),
     ...LEGAL.map(p => entry(p, 0.3, 'yearly')),
   ];
 }

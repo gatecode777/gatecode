@@ -94,8 +94,9 @@ export default function ProjectInquiryModal({
               maxWidth: '520px',
               maxHeight: '90vh',
               borderRadius: '16px',
-              backgroundColor: '#ffffff',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+              backgroundColor: '#0a1322',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              boxShadow: '0 30px 80px rgba(0, 0, 0, 0.55)',
               overflow: 'hidden',
               display: 'flex',
               flexDirection: 'column',
@@ -114,9 +115,9 @@ export default function ProjectInquiryModal({
                 width: '38px',
                 height: '38px',
                 borderRadius: '50%',
-                backgroundColor: '#f1f5f9',
-                border: '1px solid #cbd5e1',
-                color: '#334155',
+                backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                color: '#eaf2fb',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -126,13 +127,13 @@ export default function ProjectInquiryModal({
                 boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#e2e8f0';
-                e.currentTarget.style.color = '#0f172a';
+                e.currentTarget.style.backgroundColor = 'rgba(15, 185, 177, 0.18)';
+                e.currentTarget.style.color = '#0fb9b1';
                 e.currentTarget.style.transform = 'scale(1.08)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#f1f5f9';
-                e.currentTarget.style.color = '#334155';
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
+                e.currentTarget.style.color = '#eaf2fb';
                 e.currentTarget.style.transform = 'scale(1)';
               }}
             >
@@ -146,7 +147,7 @@ export default function ProjectInquiryModal({
                 maxHeight: '90vh',
                 padding: '0',
                 borderRadius: '16px',
-                background: '#ffffff',
+                background: '#0a1322',
               }}
             >
               <ProjectInquiryForm buttonBg={buttonBg} />
