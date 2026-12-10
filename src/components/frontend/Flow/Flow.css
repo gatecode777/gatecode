@@ -2452,7 +2452,7 @@ html:not(.gc-js) .fl-caps__viewport,
 }
 
 /* ---------- page transition: burn from the click point (PageTransition.tsx) ---------- */
-.pt-burn {
+.pt-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -2461,8 +2461,8 @@ html:not(.gc-js) .fl-caps__viewport,
   pointer-events: none;
   display: none;
 }
-.pt-burn[data-on='true'] { display: block; pointer-events: auto; }
-/* reduced motion: a short fade instead of the fire */
+.pt-canvas[data-on='true'] { display: block; pointer-events: auto; }
+/* reduced motion: a short fade instead of the particles */
 .pt-fade {
   position: fixed;
   inset: 0;
