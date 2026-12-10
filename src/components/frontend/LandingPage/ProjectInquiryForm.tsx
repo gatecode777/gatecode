@@ -9,8 +9,8 @@ interface ProjectInquiryFormProps {
 
 // ─── Inline style objects for layout-critical rules ───────────────────────────
 const cardStyle: React.CSSProperties = {
-  background: '#ffffff',
-  border: '1px solid #e2e8f0',
+  background: 'rgba(255, 255, 255, 0.03)',
+  border: '1px solid rgba(255, 255, 255, 0.1)',
   borderRadius: '12px',
   padding: '36px 32px',
   boxShadow: '0 8px 24px rgba(15, 185, 177, 0.12)',
@@ -25,7 +25,7 @@ const cardStyle: React.CSSProperties = {
 const titleStyle: React.CSSProperties = {
   fontSize: '24px',
   fontWeight: 800,
-  color: '#0f172a',
+  color: '#eaf2fb',
   marginBottom: '8px',
   lineHeight: 1.3,
   letterSpacing: '-0.01em',
@@ -33,7 +33,7 @@ const titleStyle: React.CSSProperties = {
 
 const subtitleStyle: React.CSSProperties = {
   fontSize: '15px',
-  color: '#475569',
+  color: 'rgba(234, 242, 251, 0.6)',
   marginBottom: '24px',
   lineHeight: 1.5,
 };
@@ -66,7 +66,7 @@ const labelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: '13px',
   fontWeight: 600,
-  color: '#0f172a',
+  color: '#eaf2fb',
   lineHeight: 1.4,
   letterSpacing: '0.01em',
 };
@@ -76,12 +76,12 @@ const inputStyle: React.CSSProperties = {
   width: '100%',
   height: '46px',
   padding: '0 14px',
-  border: '1.5px solid #cbd5e1',
+  border: '1.5px solid rgba(255, 255, 255, 0.14)',
   borderRadius: '8px',
   fontSize: '14px',
   fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif",
-  color: '#0f172a',
-  backgroundColor: '#f8fafc',
+  color: '#eaf2fb',
+  backgroundColor: 'rgba(255, 255, 255, 0.04)',
   outline: 'none',
   transition: 'all 0.2s ease',
   boxSizing: 'border-box',
@@ -204,13 +204,13 @@ export default function ProjectInquiryForm({
         ? '1.5px solid #ef4444'
         : isFocused
         ? '1.5px solid #0fb9b1'
-        : '1.5px solid #cbd5e1',
+        : '1.5px solid rgba(255, 255, 255, 0.14)',
       boxShadow: hasError
         ? '0 0 0 3px rgba(239, 68, 68, 0.12)'
         : isFocused
         ? '0 0 0 3px rgba(15, 185, 177, 0.15)'
         : 'none',
-      backgroundColor: isFocused ? '#ffffff' : '#f8fafc',
+      backgroundColor: isFocused ? 'rgba(15, 185, 177, 0.06)' : 'rgba(255, 255, 255, 0.04)',
     };
   };
 
@@ -223,13 +223,13 @@ export default function ProjectInquiryForm({
         ? '1.5px solid #ef4444'
         : isFocused
         ? '1.5px solid #0fb9b1'
-        : '1.5px solid #cbd5e1',
+        : '1.5px solid rgba(255, 255, 255, 0.14)',
       boxShadow: hasError
         ? '0 0 0 3px rgba(239, 68, 68, 0.12)'
         : isFocused
         ? '0 0 0 3px rgba(15, 185, 177, 0.15)'
         : 'none',
-      backgroundColor: isFocused ? '#ffffff' : '#f8fafc',
+      backgroundColor: isFocused ? 'rgba(15, 185, 177, 0.06)' : 'rgba(255, 255, 255, 0.04)',
     };
   };
 

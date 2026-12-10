@@ -1872,3 +1872,55 @@ a.pg-contact__card:hover {
 .nm--mobile.simple-dropdown.nm--wide { width: auto; max-width: none; }
 .nm--mobile .nm-group--popular { padding-left: 0; border-left: 0; }
 .nm--mobile .nm-item__arrow { opacity: 0.6; transform: none; }
+
+/* ---------- footer in the flow theme (overrides Footer/Footer.css) ---------- */
+.ft,
+.ft-bottom { background: #071120; }
+.ft { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.ft-bottom { background: #050c18; }
+.ft-main,
+.ft-visit { border-bottom-color: rgba(255, 255, 255, 0.07); }
+.ft-address { color: rgba(234, 242, 251, 0.62); }
+.ft-col h2 {
+  font: 500 11px/1.2 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0fb9b1;
+}
+.ft-col ul { list-style: none; padding-left: 0; }
+.ft-col ul li { color: rgba(234, 242, 251, 0.62); }
+.ft-col ul li::marker { content: ''; }
+.ft-col ul li a { color: rgba(234, 242, 251, 0.66); transition: color 0.25s ease; }
+.ft-col ul li a:hover { color: #0fb9b1; }
+.ft-social {
+  background: transparent;
+  color: #eaf2fb;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.ft-social:hover { background: #0fb9b1; border-color: #0fb9b1; color: #041014; }
+.ft-contact-icon--phone,
+.ft-contact-icon--email,
+.ft-contact-icon--address { background: rgba(15, 185, 177, 0.12); color: #0fb9b1; }
+.ft-contact-icon--email:hover { background: #0fb9b1; border-color: #0fb9b1; color: #041014; }
+.ft-contact-text,
+.ft-contact-email-link,
+.ft-contact-emails span { color: #eaf2fb; }
+.ft-contact-text.ft-contact-text--address { color: rgba(234, 242, 251, 0.75); }
+.ft-contact-text:hover,
+.ft-contact-email-link:hover,
+.ft-bottom p a:hover { color: #0fb9b1; }
+.ft-visit-title { color: #eaf2fb; }
+.ft-map iframe { border-radius: 14px; filter: grayscale(1) invert(0.92) hue-rotate(180deg) contrast(0.9) brightness(0.9); }
+/* the white description band becomes a quiet dark row */
+.ft-info { background: transparent; border-top: 1px solid rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.ft-info-inner p { color: rgba(234, 242, 251, 0.55); }
+.ft-bottom p,
+.ft-bottom p a { color: rgba(234, 242, 251, 0.45); }
+
+/* ---------- database pages (blog, case studies, portfolio) inside the flow shell ---------- */
+.pg-legacy :where(h1, h2, h3, h4) { font-family: var(--display); letter-spacing: -0.01em; color: var(--fg); }
+.pg-legacy :where(p, li) { color: var(--fg-mute); }
+.pg-legacy :where(a) { color: inherit; }
+.pg-legacy :where(img) { border-radius: 14px; }
+

@@ -14,13 +14,20 @@ import BlogBlockFaq from '@/components/frontend/Blog/BlogBlockFaq';
 
 export const dynamic = 'force-dynamic';
 
+// No database configured (e.g. a local preview): show the 404 page instead of crashing.
+// A real outage still errors, so search engines retry rather than drop the page.
+function dbMissing(error: unknown): never {
+  if (!process.env.MONGODB_URI) notFound();
+  throw error;
+}
+
 function plain(data) {
   return JSON.parse(JSON.stringify(data));
 }
 
 export async function generateMetadata({ params }): Promise<Metadata> {
   const { slug } = await params;
-  await connectDB();
+  await connectDB().catch(dbMissing);
   const post = await BlogPost.findOne({ slug, status: 'published', isActive: true }).lean();
 
   if (!post) {
@@ -272,7 +279,7 @@ function renderBlock(block, i) {
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
 
-  await connectDB();
+  await connectDB().catch(dbMissing);
 
   const post = await BlogPost.findOneAndUpdate(
     { slug, status: 'published', isActive: true },

@@ -5,9 +5,6 @@ dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 const MONGODB_URI = process.env.MONGODB_URI;
 
-if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
-}
 
 let cached = (global as any).mongoose;
 
@@ -16,6 +13,10 @@ if (!cached) {
 }
 
 export default async function connectDB() {
+  // Checked here (not at import) so pages can catch it and render without data.
+  if (!MONGODB_URI) {
+    throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
+  }
   if (cached.conn) {
     return cached.conn;
   }

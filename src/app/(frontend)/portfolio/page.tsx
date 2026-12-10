@@ -78,16 +78,23 @@ const faqs = [
 ];
 
 export default async function Portfolio() {
-  await connectDB();
-
-  const [slides, categories, projects] = await Promise.all([
-    PortfolioSliderModel.find({ isActive: true }).sort({ order: 1 }).lean(),
-    PortfolioCategory.find({ isActive: true }).sort({ order: 1 }).lean(),
-    PortfolioProject.find({ isActive: true })
-      .populate('categoryId', 'name slug')
-      .sort({ order: 1 })
-      .lean(),
-  ]);
+  // If the database is unreachable, still render the page (with an empty grid) instead of an error.
+  let slides = [];
+  let categories = [];
+  let projects = [];
+  try {
+    await connectDB();
+    [slides, categories, projects] = await Promise.all([
+      PortfolioSliderModel.find({ isActive: true }).sort({ order: 1 }).lean(),
+      PortfolioCategory.find({ isActive: true }).sort({ order: 1 }).lean(),
+      PortfolioProject.find({ isActive: true })
+        .populate('categoryId', 'name slug')
+        .sort({ order: 1 })
+        .lean(),
+    ]);
+  } catch (error) {
+    console.error('portfolio: database unavailable', error);
+  }
 
   const itemListSchema = {
     '@context': 'https://schema.org',

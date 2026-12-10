@@ -15,13 +15,20 @@ import CaseStudyModel from '@/models/CaseStudy';
 
 export const dynamic = 'force-dynamic';
 
+// No database configured (e.g. a local preview): show the 404 page instead of crashing.
+// A real outage still errors, so search engines retry rather than drop the page.
+function dbMissing(error: unknown): never {
+  if (!process.env.MONGODB_URI) notFound();
+  throw error;
+}
+
 function plain(data: any) {
   return JSON.parse(JSON.stringify(data));
 }
 
 export async function generateMetadata({ params }): Promise<Metadata> {
   const { slug } = await params;
-  await connectDB();
+  await connectDB().catch(dbMissing);
   const study = await CaseStudyModel.findOne({ slug, isActive: true }).lean();
 
   if (!study) {
@@ -345,7 +352,7 @@ function renderBlocks(blocks, study) {
 export default async function CaseStudyDetailPage({ params }) {
   const { slug } = await params;
 
-  await connectDB();
+  await connectDB().catch(dbMissing);
 
   const study = await CaseStudyModel.findOne({ slug, isActive: true }).lean();
 

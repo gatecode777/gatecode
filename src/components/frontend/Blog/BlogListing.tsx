@@ -110,7 +110,11 @@ function CategorySidebar({ categories, activeCategory }) {
  * Every variant gets a unique title and a self-referencing canonical.
  */
 export async function getBlogListingMetadata({ categorySlug = 'all', page = 1 }): Promise<Metadata> {
-  await connectDB();
+  try {
+    await connectDB();
+  } catch {
+    return { title: DEFAULT_TITLE, description: DEFAULT_DESC, alternates: { canonical: `${SITE_URL}${blogHref(page, categorySlug)}` } };
+  }
 
   let title = DEFAULT_TITLE;
   let description = DEFAULT_DESC;
@@ -150,25 +154,35 @@ export async function getBlogListingMetadata({ categorySlug = 'all', page = 1 })
 }
 
 export default async function BlogListing({ categorySlug = 'all', currentPage = 1 }) {
-  await connectDB();
-
-  const categories = await getBlogCategories();
+  // If the database is unreachable, still render /blog (with no posts) instead of an error.
+  let categories;
+  let offline = false;
+  try {
+    await connectDB();
+    categories = await getBlogCategories();
+  } catch (error) {
+    console.error('blog: database unavailable', error);
+    offline = true;
+    categories = [{ _id: 'all', name: 'All', slug: 'all', count: 0 }];
+  }
   const activeCat = categories.find(cat => cat.slug === categorySlug);
   if (!activeCat) notFound();
 
   const filter = { status: 'published', isActive: true };
   if (activeCat._id !== 'all') filter.categoryId = activeCat._id;
 
-  const [posts, totalPosts] = await Promise.all([
-    BlogPost.find(filter)
-      .populate('categoryId', 'name slug')
-      .sort({ publishedAt: -1, createdAt: -1 })
-      .skip((currentPage - 1) * postsPerPage)
-      .limit(postsPerPage)
-      .select('-contentBlocks')
-      .lean(),
-    BlogPost.countDocuments(filter),
-  ]);
+  const [posts, totalPosts] = offline
+    ? [[], 0]
+    : await Promise.all([
+        BlogPost.find(filter)
+          .populate('categoryId', 'name slug')
+          .sort({ publishedAt: -1, createdAt: -1 })
+          .skip((currentPage - 1) * postsPerPage)
+          .limit(postsPerPage)
+          .select('-contentBlocks')
+          .lean(),
+        BlogPost.countDocuments(filter),
+      ]);
 
   const totalPages = Math.max(1, Math.ceil(totalPosts / postsPerPage));
   // Out-of-range pages are real 404s, not soft-404 empty lists

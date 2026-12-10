@@ -80,11 +80,14 @@ const faqs = [
 ];
 
 export default async function CaseStudyPage() {
-  await connectDB();
-
-  const studies = await CaseStudyModel.find({ isActive: true })
-    .sort({ order: 1 })
-    .lean();
+  // If the database is unreachable, still render the page (with no studies) instead of an error.
+  let studies = [];
+  try {
+    await connectDB();
+    studies = await CaseStudyModel.find({ isActive: true }).sort({ order: 1 }).lean();
+  } catch (error) {
+    console.error('case studies: database unavailable', error);
+  }
 
   const itemListSchema = {
     '@context': 'https://schema.org',
