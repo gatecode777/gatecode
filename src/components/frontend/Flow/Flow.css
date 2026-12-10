@@ -825,6 +825,11 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
   max-width: 62%;
   max-height: 84%;
 }
+/* icon-only marks that would otherwise fill the card */
+.fl-logo__img--compact {
+  max-width: 46%;
+  max-height: 54%;
+}
 .fl-logo:hover {
   transform: translate3d(0, -4px, 0);
   box-shadow: 0 20px 40px -22px rgba(11, 17, 23, 0.35);
@@ -1589,7 +1594,7 @@ html:not(.gc-js) .fl-caps__viewport,
 }
 .fl-partners__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: clamp(14px, 1.6vw, 24px);
   margin-top: clamp(40px, 6vw, 86px);
 }

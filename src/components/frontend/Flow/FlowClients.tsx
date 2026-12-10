@@ -11,6 +11,12 @@ const logos = [
   { src: '/images/client-logo-6.webp', w: 290, h: 290, alt: 'The Damru Dynamo Pratapnagar Client Logo - Gatecode Technologies', href: 'https://damrurestro.com/' },
   { src: '/images/client-logo-2.webp', w: 1320, h: 731, alt: 'Valued Enterprise Client Logo - Gatecode Technologies', href: null },
   { src: '/images/client-logo-3.webp', w: 588, h: 177, alt: 'Partner Business Client Logo - Gatecode Technologies', href: null },
+  { src: '/images/clients/valnqix.webp', w: 640, h: 487, alt: 'Valnqix logo', href: 'https://www.valnqix.com/', compact: true },
+  { src: '/images/clients/finoxis.webp', w: 640, h: 155, alt: 'Finoxis logo', href: 'https://www.finoxis.org/' },
+  { src: '/images/clients/kortyapay.webp', w: 640, h: 190, alt: 'Kortya Pay logo', href: 'https://kortyapay.com/' },
+  { src: '/images/clients/yubitpay.svg', w: 100, h: 47, alt: 'Yubit Pay logo', href: 'https://www.yubitpay.com/', svg: true },
+  { src: '/images/clients/vedvet.webp', w: 640, h: 238, alt: 'Vedvet logo', href: 'https://www.vedvet.com/' },
+  { src: '/images/clients/vipul-stone-suppliers.webp', w: 640, h: 555, alt: 'Vipul Stone Suppliers logo', href: null },
 ];
 
 const ticker = ['IT Services', 'BPO Services', 'Data Management', 'Business Solutions', 'Accounting', 'Digital Marketing'];
@@ -28,7 +34,13 @@ function LogoRow({ copy }: { copy: number }) {
             height={l.h}
             sizes="240px"
             unoptimized={l.svg}
-            className={l.w / l.h < 1.6 ? 'fl-logo__img fl-logo__img--square' : 'fl-logo__img'}
+            className={
+              l.compact
+                ? 'fl-logo__img fl-logo__img--compact'
+                : l.w / l.h < 1.6
+                  ? 'fl-logo__img fl-logo__img--square'
+                  : 'fl-logo__img'
+            }
           />
         );
         return (
@@ -69,8 +81,9 @@ export default function FlowClients() {
           <Words text="Businesses that run on Gatecode." accent={[4]} />
         </h2>
         <p className="fl-clients__lead" data-reveal style={{ '--d': 120 } as CSSVars}>
-          From restaurants and consumer brands to environmental services in Dubai and enterprise partners like
-          CARS24. Teams trust us with the work that keeps them moving.
+          From restaurants and consumer brands to B2B marketplaces, payments companies, a natural stone supplier
+          and environmental services in Dubai, plus enterprise partners like CARS24. Teams trust us with the work
+          that keeps them moving.
         </p>
       </div>
 
