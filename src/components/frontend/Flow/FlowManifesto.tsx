@@ -3,8 +3,8 @@ import { Arrow, Eyebrow, type CSSVars } from './parts';
 import SmokeField from './SmokeField';
 
 const statement =
-  'Discover what sets Gatecode Technologies apart in product engineering: technology, expertise and innovation working as one to simplify operations, improve efficiency and drive sustainable growth.';
-const accent = new Set(['product', 'engineering', 'sustainable', 'growth.']);
+  'Most businesses juggle a developer, a BPO vendor, an accountant and a marketing agency. With Gatecode it is one team, one plan and one person to call.';
+const accent = new Set(['one', 'team,', 'plan', 'person', 'to', 'call.']);
 
 /** Scroll-filled statement: each word brightens as the pinned stage is scrolled. */
 export default function FlowManifesto() {
@@ -33,8 +33,8 @@ export default function FlowManifesto() {
         </h2>
         <div className="fl-manifesto__foot">
           <p>
-            A reliable partner for businesses seeking end-to-end solutions across IT services, BPO, data entry,
-            digital marketing, consultancy, and accounting.
+            Software development, IT services, BPO, data entry, digital marketing, consultancy and accounting. Pick
+            one service or hand us the lot.
           </p>
           <Link href="/about" className="fl-link" data-magnetic="0.18">
             <span>About Gatecode</span>

@@ -16,7 +16,11 @@ declare global {
  * smooth wheel scrolling, scroll scenes, reveal-on-view, nav hide on scroll,
  * reading progress, in-page anchor smoothing and the cursor follower.
  */
-/** Decode-style reveal for a short mono label: random glyphs settle left to right. */
+/**
+ * Decode-style reveal for a short mono label: random glyphs settle left to right.
+ * The real text is never touched (screen readers and search engines always read it);
+ * it is only made transparent while an aria-hidden copy on top does the scrambling.
+ */
 function scramble(el: HTMLElement) {
   const node = Array.from(el.childNodes)
     .reverse()
@@ -24,6 +28,25 @@ function scramble(el: HTMLElement) {
   if (!node || el.dataset.scrambled === '1') return;
   el.dataset.scrambled = '1';
   const final = node.textContent || '';
+  const range = document.createRange();
+  range.selectNodeContents(node);
+  const text = range.getBoundingClientRect();
+  const box = el.getBoundingClientRect();
+  if (!text.width) return;
+
+  const cs = getComputedStyle(el);
+  const fake = document.createElement('span');
+  fake.setAttribute('aria-hidden', 'true');
+  fake.className = 'gc-scr';
+  fake.style.left = `${text.left - box.left}px`;
+  fake.style.top = `${text.top - box.top}px`;
+  fake.style.width = `${box.right - text.left + 2}px`;
+  fake.style.color = cs.color;
+  const wasStatic = cs.position === 'static';
+  if (wasStatic) el.style.position = 'relative';
+  el.appendChild(fake);
+  el.classList.add('gc-scr-on');
+
   const glyphs = '<>/[]{}=+*#%0123456789ABCDEFXZ';
   const start = performance.now();
   const dur = 900;
@@ -35,9 +58,11 @@ function scramble(el: HTMLElement) {
       const c = final[i];
       out += i < settled || c === ' ' || c === '·' ? c : glyphs[(Math.random() * glyphs.length) | 0];
     }
-    node.textContent = out;
-    if (t < 1) requestAnimationFrame(step);
-    else node.textContent = final;
+    fake.textContent = out;
+    if (t < 1) return void requestAnimationFrame(step);
+    fake.remove();
+    el.classList.remove('gc-scr-on');
+    if (wasStatic) el.style.position = '';
   };
   requestAnimationFrame(step);
 }

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Arrow, type CSSVars } from './parts';
 import SmokeField from './SmokeField';
 
-const rotating = ['technology.', 'IT services.', 'BPO teams.', 'data.', 'accounting.', 'marketing.'];
+const rotating = ['software.', 'IT support.', 'BPO work.', 'data entry.', 'accounting.', 'marketing.'];
 
 /**
  * Opening scene. The stage is pinned while an image rises from below and
@@ -24,10 +24,10 @@ export default function FlowHero() {
 
           <h1 className="fl-hero__title">
             <span className="fl-line">
-              <span className="fl-load-up" style={{ '--i': 1 } as CSSVars}>Helping</span>
+              <span className="fl-load-up" style={{ '--i': 1 } as CSSVars}>One team</span>
             </span>{' '}
             <span className="fl-line">
-              <span className="fl-load-up" style={{ '--i': 2 } as CSSVars}>businesses with smart</span>
+              <span className="fl-load-up" style={{ '--i': 2 } as CSSVars}>for your</span>
             </span>{' '}
             <span className="fl-line fl-line--accent" aria-hidden="true">
               <span className="fl-load-up" style={{ '--i': 3 } as CSSVars}>
@@ -48,7 +48,8 @@ export default function FlowHero() {
 
           <div className="fl-hero__foot">
             <p className="fl-hero__lead fl-load" style={{ '--i': 6 } as CSSVars}>
-              Reduce operational costs and scale faster with our expert IT, BPO, and data management services.
+              Websites, apps and business software, plus BPO, data entry, accounting and digital marketing. One team in
+              Jaipur, working for businesses across India and abroad.
             </p>
             <div className="fl-hero__ctas fl-load" style={{ '--i': 7 } as CSSVars}>
               <Link href="/get-started" className="fl-btn fl-btn--solid" data-magnetic="0.22" aria-label="Get Free Consultations with Gatecode Technologies">
@@ -80,7 +81,7 @@ export default function FlowHero() {
         <div className="fl-hero__overlay">
           <p className="fl-hero__overlay-kicker">One partner, every operation</p>
           <p className="fl-hero__overlay-title">
-            Software, support and growth, engineered under one roof.
+            Your software, back office and marketing, handled by one team.
           </p>
         </div>
 

@@ -26,9 +26,9 @@ function LogoRow({ copy }: { copy: number }) {
             alt={hidden ? '' : l.alt}
             width={l.w}
             height={l.h}
-            sizes="160px"
+            sizes="240px"
             unoptimized={l.svg}
-            className="fl-logo__img"
+            className={l.w / l.h < 1.6 ? 'fl-logo__img fl-logo__img--square' : 'fl-logo__img'}
           />
         );
         return (

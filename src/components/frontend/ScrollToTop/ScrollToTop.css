@@ -167,3 +167,11 @@
     font-size: 17px;
   }
 }
+/* Phones: the chat button is the only floating control. Two stacked circles
+   covered body text, and a flick or a tap on the status bar already scrolls up. */
+@media (max-width: 768px) {
+  .scroll-to-top,
+  .scroll-to-top.visible {
+    display: none !important;
+  }
+}
