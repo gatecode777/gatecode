@@ -13,8 +13,8 @@ const studies = [
     title: 'Damru By Namo',
     sector: 'Restaurant & hospitality',
     scope: 'Website · Online ordering',
-    lead: 'Transforming a restaurant business with a seamless online ordering platform.',
-    body: 'Damru By Namo is a modern restaurant aiming to build a strong digital presence and provide customers with a seamless online food ordering experience.',
+    lead: 'Transforming a restaurant business with a smooth online ordering platform.',
+    body: 'Damru By Namo is a modern restaurant aiming to build a strong digital presence and provide customers with a smooth online food ordering experience.',
     url: 'https://damrurestro.com/',
     domain: 'damrurestro.com',
     shot: '/images/work/damru-site.png',
@@ -116,7 +116,7 @@ export default function FlowWork() {
           </h2>
         </div>
         <div className="fl-work__aside" data-reveal style={{ '--d': 120 } as CSSVars}>
-          <p>Websites, ordering and e-commerce we designed and built — live today, serving real customers.</p>
+          <p>Websites, ordering and e-commerce we designed and built, live today, serving real customers.</p>
           <Link href="/case-study" className="fl-link" data-magnetic="0.18">
             <span>All case studies</span>
             <Arrow />

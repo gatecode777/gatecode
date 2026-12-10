@@ -19,12 +19,12 @@ export default function FlowHero() {
         <div className="fl-hero__copy">
           <p className="fl-hero__eyebrow fl-load" style={{ '--i': 0 } as CSSVars}>
             <span className="fl-pulse" aria-hidden="true" />
-            Gatecode Technologies Pvt. Ltd. — Jaipur, India
+            Gatecode Technologies Pvt. Ltd. · Jaipur, India
           </p>
 
           <h1 className="fl-hero__title">
             <span className="fl-line">
-              <span className="fl-load-up" style={{ '--i': 1 } as CSSVars}>Empowering</span>
+              <span className="fl-load-up" style={{ '--i': 1 } as CSSVars}>Helping</span>
             </span>{' '}
             <span className="fl-line">
               <span className="fl-load-up" style={{ '--i': 2 } as CSSVars}>businesses with smart</span>
@@ -78,7 +78,7 @@ export default function FlowHero() {
         </div>
 
         <div className="fl-hero__overlay">
-          <p className="fl-hero__overlay-kicker">One partner — every operation</p>
+          <p className="fl-hero__overlay-kicker">One partner, every operation</p>
           <p className="fl-hero__overlay-title">
             Software, support and growth, engineered under one roof.
           </p>

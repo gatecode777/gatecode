@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import BlogSidebar from '@/components/frontend/Blog/BlogSidebar';
 
-export default function BlogDetailSidebarClient({ categories, activeCategory, slug }) {
+export default function BlogDetailSidebarClient({ categories, activeCategory, slug, hideCategories = false }) {
   const router = useRouter();
   const [quoteForm, setQuoteForm] = useState({ fullName: '', companyName: '', mobileNumber: '', email: '', additionalDetail: '' });
   const [errors, setErrors] = useState({});
@@ -90,6 +90,7 @@ export default function BlogDetailSidebarClient({ categories, activeCategory, sl
 
   return (
     <aside className="blog-detail-sidebar">
+{!hideCategories && (
       <BlogSidebar
         categories={categories}
         activeCategory={activeCategory}
@@ -98,6 +99,7 @@ export default function BlogDetailSidebarClient({ categories, activeCategory, sl
           router.push(found?.slug && found.slug !== 'all' ? `/blog/category/${found.slug}` : '/blog');
         }}
       />
+      )}
 
       <div className="form-box">
         <h2 className="sidebar-titlee">Request a Quote</h2>

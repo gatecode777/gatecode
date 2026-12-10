@@ -70,7 +70,7 @@ export default function FlowClients() {
         </h2>
         <p className="fl-clients__lead" data-reveal style={{ '--d': 120 } as CSSVars}>
           From restaurants and consumer brands to environmental services in Dubai and enterprise partners like
-          CARS24 — teams trust us with the work that keeps them moving.
+          CARS24. Teams trust us with the work that keeps them moving.
         </p>
       </div>
 

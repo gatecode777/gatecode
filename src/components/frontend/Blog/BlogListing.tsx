@@ -6,7 +6,7 @@ import { PageHero } from '@/components/frontend/Flow/page/kit';
 import Shell from '@/components/frontend/Flow/page/Shell';
 import { notFound } from 'next/navigation';
 import './Blog.css';
-import BlogCard from './BlogCard';
+import PostTile from '@/components/frontend/Flow/data/PostTile';
 import connectDB from '@/lib/db';
 import BlogPost from '@/models/BlogPost';
 import BlogCategory from '@/models/BlogCategory';
@@ -77,32 +77,6 @@ function getPageNumbers(currentPage, totalPages) {
   pages.push(totalPages);
 
   return pages;
-}
-
-function CategorySidebar({ categories, activeCategory }) {
-  return (
-    <aside className="blog-sidebar">
-      <div className="sidebar-card">
-        <div className="sidebar-header">
-          <h2 className="sidebar-title">Categories</h2>
-        </div>
-        <ul className="category-list">
-          {categories.map(cat => (
-            <li key={cat._id}>
-              <Link
-                href={blogHref(1, cat.slug)}
-                className={`category-item ${activeCategory === cat.name ? 'active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                <span className="cat-name">{cat.name}</span>
-                <span className="cat-count">{cat.count ?? 0}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </aside>
-  );
 }
 
 /**
@@ -248,62 +222,57 @@ export default async function BlogListing({ categorySlug = 'all', currentPage = 
       }
       after={<FlowContact index="02" title="Have a project in mind?" />}
     >
-    <div className="blog-page">
+    <div className="bl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
 
-      <div className="blog-container">
-        <CategorySidebar categories={sidebarCats} activeCategory={activeCat.name} />
+      <nav className="bl-rail" aria-label="Blog categories">
+        {sidebarCats.map(cat => (
+          <Link key={cat._id} href={blogHref(1, cat.slug)} aria-current={activeCat.slug === cat.slug ? 'page' : undefined}>
+            {cat.name}
+            <sup>{cat.count ?? 0}</sup>
+          </Link>
+        ))}
+      </nav>
 
-        <main className="blog-content">
-          <div className="blog-section-header">
-            <h2 className="blog-section-title">{isCategory ? `${activeCat.name} Articles` : 'Latest Articles'}</h2>
-          </div>
-
-          {visiblePosts.length === 0 ? (
-            <div style={{ padding: '60px 20px', textAlign: 'center', color: '#888' }}>
-              <p style={{ fontSize: 18, marginBottom: 8 }}>No posts found</p>
-              <p style={{ fontSize: 14 }}>Check back soon for new content in this category.</p>
-            </div>
-          ) : (
-            <div className="blog-grid">
-              {visiblePosts.map(post => <BlogCard key={post._id} post={post} />)}
-            </div>
-          )}
-
-          {totalPages > 1 && (
-            <div className="pagination">
-              <div className="pagination-wrapper">
-                {currentPage === 1 ? (
-                  <span className="page-item arrow disabled">&#8592;</span>
-                ) : (
-                  <Link className="page-item arrow" href={blogHref(currentPage - 1, activeCat.slug)}>&#8592;</Link>
-                )}
-
-                {pageNumbers.map((page, idx) =>
-                  page === '...' ? (
-                    <span key={`e-${idx}`} className="page-item ellipsis">&hellip;</span>
-                  ) : (
-                    <Link
-                      key={page}
-                      className={`page-item ${currentPage === page ? 'active' : ''}`}
-                      href={blogHref(page, activeCat.slug)}
-                    >
-                      {page}
-                    </Link>
-                  )
-                )}
-
-                {currentPage === totalPages ? (
-                  <span className="page-item arrow disabled">&#8594;</span>
-                ) : (
-                  <Link className="page-item arrow" href={blogHref(currentPage + 1, activeCat.slug)}>&#8594;</Link>
-                )}
-              </div>
-            </div>
-          )}
-        </main>
+      <div className="bl-head">
+        <h2>{isCategory ? `${activeCat.name} articles` : 'Latest articles'}</h2>
+        <p>{totalPosts} {totalPosts === 1 ? 'article' : 'articles'}</p>
       </div>
+
+      {visiblePosts.length === 0 ? (
+        <p className="wk-empty">No articles here yet. New posts are on the way.</p>
+      ) : (
+        <div className="bl-grid">
+          {visiblePosts.map((post, i) => (
+            <PostTile key={post._id} post={post} lead={i === 0 && currentPage === 1} />
+          ))}
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <nav className="bl-pages" aria-label="Blog pages">
+          {currentPage === 1 ? (
+            <span aria-disabled="true">&#8592;</span>
+          ) : (
+            <Link href={blogHref(currentPage - 1, activeCat.slug)} rel="prev" aria-label="Previous page">&#8592;</Link>
+          )}
+          {pageNumbers.map((page, idx) =>
+            page === '...' ? (
+              <span key={`e-${idx}`} className="bl-gap">&hellip;</span>
+            ) : (
+              <Link key={page} href={blogHref(page, activeCat.slug)} aria-current={currentPage === page ? 'page' : undefined}>
+                {page}
+              </Link>
+            )
+          )}
+          {currentPage === totalPages ? (
+            <span aria-disabled="true">&#8594;</span>
+          ) : (
+            <Link href={blogHref(currentPage + 1, activeCat.slug)} rel="next" aria-label="Next page">&#8594;</Link>
+          )}
+        </nav>
+      )}
     </div>
     </Shell>
   );

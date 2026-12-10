@@ -2,10 +2,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { PageHero } from '@/components/frontend/Flow/page/kit';
 import FlowContact from '@/components/frontend/Flow/FlowContact';
 import Shell from '@/components/frontend/Flow/page/Shell';
 import '@/components/frontend/Blog/BlogDetail.css';
 import '@/components/frontend/Blog/Blog.css';
+import '@/components/frontend/Flow/data/Article.css';
 import connectDB from '@/lib/db';
 import BlogPost from '@/models/BlogPost';
 import BlogCategory from '@/models/BlogCategory';
@@ -302,44 +304,91 @@ export default async function BlogDetailPage({ params }) {
   const authorRole = blogPost.authorRole || 'Content Writer';
   const coverImg = blogPost.coverImage || '';
 
+  const words = collectText(blocks).split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(2, Math.round(words / 220));
+  const date = blogPost.publishedAt
+    ? new Date(blogPost.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
+  const catSlug = blogPost.categoryId?.slug || '';
+
   return (
-    <Shell chapter={catName || 'Article'} after={<FlowContact index="01" title="Have a project in mind?" />}>
-    <div className="blog-detail-page">
-      <div className="blog-detail-container">
-        <BlogDetailSidebarClient
-          categories={sidebarCats}
-          activeCategory={catName}
-          slug={slug}
+    <Shell
+      tone="ink"
+      chapter={catName || 'Article'}
+      hero={
+        <PageHero
+          variant="center"
+          shape="doc"
+          chapter="Article"
+          crumbs={[
+            { name: 'Home', href: '/' },
+            { name: 'Blog', href: '/blog' },
+            ...(catName && catSlug ? [{ name: catName, href: `/blog/category/${catSlug}` }] : []),
+          ]}
+          eyebrow={[catName, date, `${minutes} min read`].filter(Boolean).join(' · ')}
+          title={blogPost.title}
+          lead={blogPost.subtitle || blogPost.metaDescription || ''}
         />
-
-        <main className="blog-detail-content">
-          <header className="article-header">
-            <h1 className="article-title">{blogPost.title}</h1>
-            {blogPost.subtitle && <h2 className="article-subtitle">{blogPost.subtitle}</h2>}
-          </header>
-
-          {coverImg && (
-            <div className="article-banner">
-              <img src={coverImg} alt={blogPost.coverImageAlt || blogPost.title} />
-            </div>
-          )}
-
-          <div className="article-body">
+      }
+      after={<FlowContact index="02" title="Have a project in mind?" />}
+    >
+      <div className="ar">
+        {coverImg && (
+          <figure className="ar-cover" data-reveal="clip">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={coverImg} alt={blogPost.coverImageAlt || blogPost.title} width={1200} height={630} />
+          </figure>
+        )}
+        <div className="ar-grid">
+          <article className="ar-body article-body">
             {blocks.map((block, i) => renderBlock(block, i))}
 
             {authorName && (
-              <div className="author-card">
-                <img src={authorImg} alt={authorName} className="author-avatar" />
-                <div className="author-details">
-                  <span className="author-name">{authorName}</span>
-                  <span className="author-role">{authorRole}</span>
+              <div className="ar-author">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={authorImg} alt="" width={56} height={56} loading="lazy" />
+                <div>
+                  <span className="ar-author__name">{authorName}</span>
+                  <span className="ar-author__role">{authorRole}</span>
                 </div>
               </div>
             )}
-          </div>
-        </main>
+          </article>
+
+          <aside className="ar-side">
+            <nav className="ar-cats" aria-label="Blog categories">
+              <p className="ar-side__label">Browse topics</p>
+              <ul>
+                {sidebarCats.map((cat) => (
+                  <li key={cat._id}>
+                    <Link
+                      href={cat.slug && cat.slug !== 'all' ? `/blog/category/${cat.slug}` : '/blog'}
+                      aria-current={cat.name === catName ? 'page' : undefined}
+                    >
+                      <span>{cat.name}</span>
+                      <sup>{cat.count ?? 0}</sup>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <BlogDetailSidebarClient categories={sidebarCats} activeCategory={catName} slug={slug} hideCategories />
+          </aside>
+        </div>
       </div>
-    </div>
     </Shell>
   );
+}
+
+/** All readable text in the post's blocks (for the reading-time estimate). */
+function collectText(value) {
+  if (typeof value === 'string') return value.replace(/<[^>]+>/g, ' ');
+  if (Array.isArray(value)) return value.map(collectText).join(' ');
+  if (value && typeof value === 'object') {
+    return Object.entries(value)
+      .filter(([k]) => !/^(_id|type|order|isVisible|url|src|image|icon|style|level)$/i.test(k))
+      .map(([, v]) => collectText(v))
+      .join(' ');
+  }
+  return '';
 }

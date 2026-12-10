@@ -31,11 +31,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "chart",
   "hero": {
    "title": "Accounting Services",
-   "lead": "Reliable, accurate, and compliant corporate accounting solutions that streamline bookkeeping, optimize tax compliance, and protect long-term financial health.",
+   "lead": "Reliable, accurate, and compliant corporate accounting solutions that simplify bookkeeping, optimize tax compliance, and protect long-term financial health.",
    "image": "/images/accounting.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we provide end-to-end accounting and financial compliance services tailored for startups, SMEs, and growing enterprises. Navigating modern fiscal regulations requires meticulous ledger maintenance, timely statutory filings, structured internal controls, and strategic cash flow planning. Our team of certified accountants and tax professionals manages your daily double-entry bookkeeping, accounts payable and receivable, payroll disbursement, GST reconciliation, and annual corporate taxation with uncompromising accuracy. By integrating modern cloud accounting platforms like Tally Prime, QuickBooks, and Zoho Books with stringent audit standards, we eliminate fiscal discrepancies, prevent non-compliance penalties, and provide executive leadership with real-time financial transparency for strategic decision-making."
+   "At Gatecode Technologies Pvt. Ltd., we provide end-to-end accounting and financial compliance services built for startups, SMEs, and growing enterprises. Navigating modern fiscal regulations requires meticulous ledger maintenance, timely statutory filings, structured internal controls, and strategic cash flow planning. Our team of certified accountants and tax professionals manages your daily double-entry bookkeeping, accounts payable and receivable, payroll disbursement, GST reconciliation, and annual corporate taxation with uncompromising accuracy. By integrating modern cloud accounting platforms like Tally Prime, QuickBooks, and Zoho Books with stringent audit standards, we eliminate fiscal discrepancies, prevent non-compliance penalties, and provide executive leadership with real-time financial transparency for strategic decision-making."
   ],
   "offer": {
    "title": "Our Accounting Services",
@@ -70,20 +70,20 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Statutory Audit & Compliance Support",
-     "desc": "Comprehensive audit readiness reviews, ledger verification, internal control audits, and liaison support for regulatory compliance."
+     "desc": "Complete audit readiness reviews, ledger verification, internal control audits, and liaison support for regulatory compliance."
     }
    ]
   },
   "why": {
    "title": "Why Choose Our Accounting Services",
    "paras": [
-    "We combine qualified financial expertise with cutting-edge cloud accounting tools to keep your business fully compliant, financially organized, and audit-ready. Our proactive oversight minimizes tax liabilities, eliminates bookkeeping backlogs, and gives you clear insights to guide profitable commercial operations."
+    "We combine qualified financial expertise with modern cloud accounting tools to keep your business fully compliant, financially organized, and audit-ready. Our proactive oversight minimizes tax liabilities, eliminates bookkeeping backlogs, and gives you clear insights to guide profitable commercial operations."
    ],
    "listTitle": "Key Benefits",
    "list": [
     "Flawless ledger reconciliation and error-free books",
     "100% on-time statutory GST and corporate tax compliance",
-    "Streamlined payroll processing and accurate tax deductions",
+    "Simpler payroll processing and accurate tax deductions",
     "Real-time cash flow visibility and management reports",
     "Bank-grade confidentiality backed by non-disclosure agreements",
     "Scalable accounting infrastructure that grows with your business"
@@ -170,7 +170,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/accounting.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we provide comprehensive audit readiness and compliance support services designed to protect corporate integrity and mitigate regulatory liabilities. Complex fiscal environments demand systematic internal audits, stringent transaction verification, transparent documentation standards, and continuous alignment with statutory guidelines. Our experienced financial audit professionals review internal workflows, examine general ledgers, evaluate standard operating procedures (SOPs), and test internal control frameworks to identify vulnerabilities before external statutory scrutiny occurs. By establishing structured compliance protocols and maintaining audit-ready documentation, we help businesses safeguard operational reputation, avoid severe non-compliance penalties, and instill total stakeholder confidence."
+   "At Gatecode Technologies Pvt. Ltd., we provide complete audit readiness and compliance support services designed to protect corporate integrity and mitigate regulatory liabilities. Complex fiscal environments demand systematic internal audits, stringent transaction verification, transparent documentation standards, and continuous alignment with statutory guidelines. Our experienced financial audit professionals review internal workflows, examine general ledgers, evaluate standard operating procedures (SOPs), and test internal control frameworks to identify vulnerabilities before external statutory scrutiny occurs. By establishing structured compliance protocols and maintaining audit-ready documentation, we help businesses safeguard operational reputation, avoid severe non-compliance penalties, and instill total stakeholder confidence."
   ],
   "offer": {
    "title": "What our audit & compliance services include",
@@ -193,7 +193,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Risk Assessment & Internal Controls",
-     "desc": "Identification of operational and financial risks with implementation of robust fraud prevention and internal control checks."
+     "desc": "Identification of operational and financial risks with implementation of solid fraud prevention and internal control checks."
     },
     {
      "title": "Regulatory Filing & Submissions",
@@ -218,7 +218,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "list": [
     "Proactive identification and elimination of financial discrepancies",
     "100% adherence to evolving statutory regulations and corporate laws",
-    "Seamless preparation and accelerated external statutory audits",
+    "Smooth preparation and accelerated external statutory audits",
     "Reinforced internal controls and minimized fraud exposure",
     "Transparent, audit-ready documentation and standardized ledgers",
     "Protection against costly non-compliance fines and legal notices"
@@ -305,7 +305,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/accounting.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver comprehensive financial management and advisory services designed to give businesses total mastery over their fiscal operations. Sustainable profitability requires more than retrospective bookkeeping; it demands disciplined cash flow forecasting, active working capital management, variance tracking, and strategic cost rationalization. Our financial controllers and management accountants partner with business leaders to structure rigorous budgeting processes, monitor operational expenditures, manage vendor credit terms, and build comprehensive management information systems (MIS). By translating complex financial figures into actionable strategic directives, we help enterprises protect liquid reserves, improve operating margins, and confidently execute expansion initiatives."
+   "At Gatecode Technologies Pvt. Ltd., we deliver complete financial management and advisory services designed to give businesses total mastery over their fiscal operations. Sustainable profitability requires more than retrospective bookkeeping; it demands disciplined cash flow forecasting, active working capital management, variance tracking, and strategic cost rationalization. Our financial controllers and management accountants partner with business leaders to structure rigorous budgeting processes, monitor operational expenditures, manage vendor credit terms, and build complete management information systems (MIS). By translating complex financial figures into actionable strategic directives, we help enterprises protect liquid reserves, improve operating margins, and confidently execute expansion initiatives."
   ],
   "offer": {
    "title": "What our financial management services include",
@@ -440,7 +440,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/accounting.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we provide advanced strategic financial advisory and CFO-level consulting designed to help businesses scale sustainably. High-growth enterprises require sophisticated financial frameworks that go far beyond transactional bookkeeping. Our senior financial consultants collaborate directly with founders, corporate executives, and board directors to design robust financial models, optimize unit economics, evaluate capital allocation options, and develop scenario-based revenue forecasts. Whether you are navigating venture fundraising, debt structuring, pricing model restructuring, or cost rationalization across regional divisions, our strategic financial solutions provide the quantitative clarity and commercial insight required to unlock enterprise valuation."
+   "At Gatecode Technologies Pvt. Ltd., we provide advanced strategic financial advisory and CFO-level consulting designed to help businesses scale sustainably. High-growth enterprises require sophisticated financial frameworks that go far beyond transactional bookkeeping. Our senior financial consultants collaborate directly with founders, corporate executives, and board directors to design solid financial models, optimize unit economics, evaluate capital allocation options, and develop scenario-based revenue forecasts. Whether you are navigating venture fundraising, debt structuring, pricing model restructuring, or cost rationalization across regional divisions, our strategic financial solutions provide the quantitative clarity and commercial insight required to open up enterprise valuation."
   ],
   "offer": {
    "title": "What our financial solutions services include",
@@ -489,9 +489,9 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Institutional-grade financial models and scenario planning",
     "Deep clarity on unit economics, gross margins, and customer LTV",
     "Strategic capital allocation that extends operating cash runway",
-    "Robust preparation for investor due diligence and funding rounds",
+    "Solid preparation for investor due diligence and funding rounds",
     "Continuous cost rationalization without sacrificing product quality",
-    "CFO-level advisory tailored for ambitious founders and executives"
+    "CFO-level advisory built for ambitious founders and executives"
    ],
    "image": {
     "src": "/images/path.webp",
@@ -575,7 +575,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/accounting.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver comprehensive corporate taxation and statutory compliance support services designed to keep businesses legally sound and financially efficient. Managing corporate taxes requires proactive planning, precision filing, and continuous alignment with rapidly changing fiscal regulations. Our experienced tax advisors and chartered accountants manage every aspect of direct and indirect taxation, including monthly GST return filings, input tax credit (ITC) reconciliation, tax deducted at source (TDS) calculations, quarterly advance tax estimations, and annual corporate income tax returns. By applying legal deductions, maintaining verifiable documentation trails, and conducting proactive compliance checkups, we protect your organization against costly notices, late fees, and regulatory audits while optimizing legitimate tax benefits."
+   "At Gatecode Technologies Pvt. Ltd., we deliver complete corporate taxation and statutory compliance support services designed to keep businesses legally sound and financially efficient. Managing corporate taxes requires proactive planning, precision filing, and continuous alignment with rapidly changing fiscal regulations. Our experienced tax advisors and chartered accountants manage every aspect of direct and indirect taxation, including monthly GST return filings, input tax credit (ITC) reconciliation, tax deducted at source (TDS) calculations, quarterly advance tax estimations, and annual corporate income tax returns. By applying legal deductions, maintaining verifiable documentation trails, and conducting proactive compliance checkups, we protect your organization against costly notices, late fees, and regulatory audits while optimizing legitimate tax benefits."
   ],
   "offer": {
    "title": "What our taxation & compliance services include",
@@ -706,11 +706,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "hub",
   "hero": {
    "title": "BPO Services",
-   "lead": "Scalable, efficient, and round-the-clock business process outsourcing solutions designed to elevate customer satisfaction and optimize operational overhead.",
+   "lead": "Scalable, efficient, and round-the-clock business process outsourcing solutions designed to lift customer satisfaction and optimize operational overhead.",
    "image": "/images/Rectangle 228 (17).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver comprehensive business process outsourcing (BPO) solutions that empower growing organizations to scale operations without taking on heavy internal payroll overhead. Managing non-core administrative workflows, multi-channel customer inquiries, technical troubleshooting, and data-intensive back-office tasks in-house often strains company leadership and distracts teams from core product innovation. Our offshore and nearshore BPO services provide dedicated, bilingual support agents, multi-tier technical helpdesks, structured outbound sales outreach, and meticulous transaction processing teams. Operating under strict service-level agreements (SLAs), ISO-aligned quality standards, and robust data security protocols, we ensure high first-contact resolution (FCR), elevated customer satisfaction scores (CSAT), and sustainable operating margins."
+   "At Gatecode Technologies Pvt. Ltd., we deliver complete business process outsourcing (BPO) solutions that help growing organizations to scale operations without taking on heavy internal payroll overhead. Managing non-core administrative workflows, multi-channel customer inquiries, technical troubleshooting, and data-intensive back-office tasks in-house often strains company leadership and distracts teams from core product innovation. Our offshore and nearshore BPO services provide dedicated, bilingual support agents, multi-tier technical helpdesks, structured outbound sales outreach, and meticulous transaction processing teams. Operating under strict service-level agreements (SLAs), ISO-aligned quality standards, and solid data security protocols, we ensure high first-contact resolution (FCR), better customer satisfaction scores (CSAT), and sustainable operating margins."
   ],
   "offer": {
    "title": "Our BPO Services",
@@ -752,15 +752,15 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Our BPO Services",
    "paras": [
-    "We combine rigorously trained communication professionals with modern omnichannel helpdesk technology. Our dedicated support units act as a seamless extension of your brand, upholding your quality standards and resolving customer inquiries with speed, empathy, and technical competence."
+    "We combine rigorously trained communication professionals with modern omnichannel helpdesk technology. Our dedicated support units act as a natural extension of your brand, upholding your quality standards and resolving customer inquiries with speed, empathy, and technical competence."
    ],
    "listTitle": "Key Benefits",
    "list": [
     "24/7/365 coverage across global time zones via multi-shift teams",
     "Significant operational cost reduction compared to domestic in-house hiring",
-    "Rapid team scaling capable of handling seasonal volume spikes seamlessly",
+    "Rapid team scaling capable of handling seasonal volume spikes smoothly",
     "Rigorous quality assurance and continuous CSAT and NPS tracking",
-    "State-of-the-art telecom infrastructure with zero dropped-call redundancy",
+    "Modern telecom infrastructure with zero dropped-call redundancy",
     "Strict data confidentiality backed by non-disclosure agreements and ISO standards"
    ],
    "image": {
@@ -793,7 +793,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Monthly SLA Reviews & Optimization",
-     "desc": "Deliver comprehensive executive reports reviewing first-response times, resolution rates, and efficiency."
+     "desc": "Deliver complete executive reports reviewing first-response times, resolution rates, and efficiency."
     }
    ]
   },
@@ -841,11 +841,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "layers",
   "hero": {
    "title": "Back Office Services",
-   "lead": "Streamline business operations, eliminate administrative backlogs, and reduce operating costs with accurate, scalable back-office outsourcing solutions.",
+   "lead": "Simplify business operations, eliminate administrative backlogs, and reduce operating costs with accurate, scalable back-office outsourcing solutions.",
    "image": "/images/Rectangle 228 (17).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we provide reliable, secure, and cost-effective back-office outsourcing solutions designed to liberate your core leadership from repetitive administrative burdens. High-volume clerical operations—including invoice verification, billing reconciliations, document indexing, order fulfillment tracking, claims assessment, and database maintenance—require meticulous attention to detail and rigorous quality controls. Managing these workflows in-house often leads to staffing overheads, process bottlenecks, and operational distractions. Our dedicated back-office processing units operate as a natural operational extension of your enterprise, combining trained domain specialists with automated workflow tools and strict multi-tier quality audits to ensure complete accuracy, total data confidentiality, and rapid turnaround times."
+   "At Gatecode Technologies Pvt. Ltd., we provide reliable, secure, and cost-effective back-office outsourcing solutions designed to liberate your core leadership from repetitive administrative burdens. High-volume clerical operations (including invoice verification, billing reconciliations, document indexing, order fulfillment tracking, claims assessment, and database maintenance) require meticulous attention to detail and rigorous quality controls. Managing these workflows in-house often leads to staffing overheads, process bottlenecks, and operational distractions. Our dedicated back-office processing units operate as a natural operational extension of your enterprise, combining trained domain specialists with automated workflow tools and strict multi-tier quality audits to ensure complete accuracy, total data confidentiality, and rapid turnaround times."
   ],
   "offer": {
    "title": "What our back office services include",
@@ -896,7 +896,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Substantial reduction in internal staffing overhead and physical office costs",
     "Scalable processing teams ready to expand during seasonal transaction surges",
     "Guaranteed data security with non-disclosure compliance and encrypted storage",
-    "Customized workflows tailored directly to your ERP and operational software"
+    "Customized workflows matched directly to your ERP and operational software"
    ],
    "image": {
     "src": "/images/path.webp",
@@ -1007,7 +1007,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Welcome Calls & Account Onboarding",
-     "desc": "Welcoming newly registered users, guiding them through product setups, and ensuring seamless adoption during initial customer onboarding."
+     "desc": "Welcoming newly registered users, guiding them through product setups, and ensuring smooth adoption during initial customer onboarding."
     },
     {
      "title": "Subscription Renewal & Retention",
@@ -1022,7 +1022,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Our Call Center Services",
    "paras": [
-    "We combine empathetic, highly articulate voice talent with cutting-edge cloud telephony. Our continuous quality assurance, call scoring benchmarks, and deep CRM integration ensure that every customer conversation is handled with professionalism and brand authenticity."
+    "We combine empathetic, highly articulate voice talent with modern cloud telephony. Our continuous quality assurance, call scoring benchmarks, and deep CRM integration ensure that every customer conversation is handled with professionalism and brand authenticity."
    ],
    "listTitle": "Key Benefits",
    "list": [
@@ -1043,7 +1043,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "steps": [
     {
      "title": "Call Flow & Script Architecture",
-     "desc": "Design comprehensive conversation flows, call escalation paths, FAQ rebuttals, and objection scripts."
+     "desc": "Design complete conversation flows, call escalation paths, FAQ rebuttals, and objection scripts."
     },
     {
      "title": "Agent Onboarding & Product Training",
@@ -1111,11 +1111,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "chat",
   "hero": {
    "title": "Custom Support Services",
-   "lead": "Tailored, dedicated, and brand-aligned customer service teams engineered to handle unique business workflows and exceed customer expectations.",
+   "lead": "Custom, dedicated, and brand-aligned customer service teams engineered to handle unique business workflows and exceed customer expectations.",
    "image": "/images/Rectangle 228 (17).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we understand that off-the-shelf customer service models fail to address specialized operational requirements, niche industry compliance, and unique customer expectations. Our custom support services are designed from the ground up to match your exact business processes, customer journey touchpoints, and brand personality. Whether you require dedicated full-time support specialists embedded into your Slack channels, multi-tiered escalation desks handling complex SaaS user queries, or round-the-clock weekend coverage across voice, live chat, and email ticketing platforms (Zendesk, Freshdesk, Intercom, Gorgias), we tailor every workflow to your needs. With customized training regimens, bespoke SLA guarantees, and direct platform integration, we deliver a white-glove customer experience that scales seamlessly with your business."
+   "At Gatecode Technologies Pvt. Ltd., we understand that off-the-shelf customer service models fail to address specialized operational requirements, niche industry compliance, and unique customer expectations. Our custom support services are designed from the ground up to match your exact business processes, customer journey touchpoints, and brand personality. Whether you require dedicated full-time support specialists embedded into your Slack channels, multi-tiered escalation desks handling complex SaaS user queries, or round-the-clock weekend coverage across voice, live chat, and email ticketing platforms (Zendesk, Freshdesk, Intercom, Gorgias), we tailor every workflow to your needs. With customized training regimens, bespoke SLA guarantees, and direct platform integration, we deliver a white-glove customer experience that scales smoothly with your business."
   ],
   "offer": {
    "title": "What our custom support services include",
@@ -1146,7 +1146,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Knowledge Base & Macro Curation",
-     "desc": "Writing, organizing, and maintaining comprehensive self-service help center articles, internal SOP manuals, and canned response templates."
+     "desc": "Writing, organizing, and maintaining complete self-service help center articles, internal SOP manuals, and canned response templates."
     },
     {
      "title": "After-Hours & Weekend Coverage",
@@ -1166,7 +1166,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Dramatically faster first-response times (FRT) and higher CSAT scores",
     "Transparent performance dashboards with weekly ticket quality audits",
     "Flexible staffing arrangements from single dedicated agents to full teams",
-    "Seamless integration into your internal Slack, Teams, and CRM channels"
+    "Clean integration into your internal Slack, Teams, and CRM channels"
    ],
    "image": {
     "src": "/images/path.webp",
@@ -1299,7 +1299,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Guaranteed SLA response times under 15 minutes for critical incidents",
     "Certified technical engineers across Windows, Linux, cloud, and SaaS environments",
     "24/7/365 continuous monitoring that catches system faults before users do",
-    "Seamless ticket escalation bridging support agents with engineering teams",
+    "Smooth ticket escalation bridging support agents with engineering teams",
     "Significant cost savings compared to maintaining full in-house IT staff",
     "Strict security protocols with encrypted remote access and credential protection"
    ],
@@ -1385,7 +1385,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we treat data as the core strategic foundation of modern commercial operations. Disorganized records, duplicate entries, fragmented databases, and manual processing backlogs create severe operational bottlenecks and lead to poor executive decisions. Our enterprise data management services deliver complete end-to-end support—spanning high-speed double-verified data entry, automated ETL processing, rigorous data cleansing, document digitization, CRM database optimization, and actionable BI reporting. Backed by strict non-disclosure protocols, ISO-aligned data privacy frameworks, and modern automation pipelines, we help global organizations maintain pristine data hygiene, streamline operational workflows, and unlock reliable intelligence for confident growth."
+   "At Gatecode Technologies Pvt. Ltd., we treat data as the core strategic foundation of modern commercial operations. Disorganized records, duplicate entries, fragmented databases, and manual processing backlogs create severe operational bottlenecks and lead to poor executive decisions. Our enterprise data management services deliver complete end-to-end support, spanning high-speed double-verified data entry, automated ETL processing, rigorous data cleansing, document digitization, CRM database optimization, and actionable BI reporting. Backed by strict non-disclosure protocols, ISO-aligned data privacy frameworks, and modern automation pipelines, we help global organizations maintain pristine data hygiene, simplify operational workflows, and open up reliable intelligence for confident growth."
   ],
   "offer": {
    "title": "Our Data Management Services",
@@ -1435,7 +1435,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Strict data security with NDA compliance and 256-bit encryption",
     "Scalable processing capacity that easily accommodates volume spikes",
     "Elimination of operational backlogs through fast turnarounds",
-    "Seamless compatibility across modern CRMs, ERPs, and cloud storage",
+    "Smooth compatibility across modern CRMs, ERPs, and cloud storage",
     "Measurable operational cost reduction compared to in-house data teams"
    ],
    "image": {
@@ -1520,7 +1520,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver comprehensive CRM data management and database optimization services designed to keep your sales and marketing engines running at peak efficiency. Customer Relationship Management platforms like Salesforce, HubSpot, Zoho, and Microsoft Dynamics are only as effective as the accuracy of the underlying contact and deal data. Over time, incomplete web forms, manual sales rep entries, and disparate imports result in duplicate contacts, missing phone numbers, outdated job titles, and unassigned leads that stall revenue generation. Our CRM data specialists execute rigorous database audits, deduplication merges, custom field standardization, firmographic data enrichment, and automated workflow validation. By establishing pristine CRM hygiene, we empower sales teams to close deals faster and enable marketers to run hyper-targeted campaigns."
+   "At Gatecode Technologies Pvt. Ltd., we deliver complete CRM data management and database optimization services designed to keep your sales and marketing engines running at peak efficiency. Customer Relationship Management platforms like Salesforce, HubSpot, Zoho, and Microsoft Dynamics are only as effective as the accuracy of the underlying contact and deal data. Over time, incomplete web forms, manual sales rep entries, and disparate imports result in duplicate contacts, missing phone numbers, outdated job titles, and unassigned leads that stall revenue generation. Our CRM data specialists execute rigorous database audits, deduplication merges, custom field standardization, firmographic data enrichment, and automated workflow validation. By establishing pristine CRM hygiene, we help sales teams to close deals faster and enable marketers to run hyper-targeted campaigns."
   ],
   "offer": {
    "title": "What our CRM data management services include",
@@ -1551,7 +1551,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Platform Migration & Data Onboarding",
-     "desc": "Seamlessly transferring historical contact histories, notes, and deal pipelines between Salesforce, HubSpot, Zoho, and Dynamics."
+     "desc": "Smoothly transferring historical contact histories, notes, and deal pipelines between Salesforce, HubSpot, Zoho, and Dynamics."
     },
     {
      "title": "Ongoing CRM Quality Governance",
@@ -1655,7 +1655,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver advanced data analysis, visual dashboarding, and business intelligence (BI) reporting services that empower leaders to make confident, data-backed decisions. Most organizations capture vast quantities of transactional data but struggle to extract actionable insights buried beneath disconnected spreadsheets and isolated software tools. Our data analysts and business intelligence specialists connect directly to your database feeds, clean and aggregate operational metrics, model historical trends, and construct intuitive visual dashboards using Power BI, Tableau, and custom analytics portals. By identifying hidden operational inefficiencies, forecasting revenue patterns, and tracking core performance indicators (KPIs) in real time, we turn dormant data into a high-leverage commercial advantage."
+   "At Gatecode Technologies Pvt. Ltd., we deliver advanced data analysis, visual dashboarding, and business intelligence (BI) reporting services that help leaders to make confident, data-backed decisions. Most organizations capture vast quantities of transactional data but struggle to extract actionable insights buried beneath disconnected spreadsheets and isolated software tools. Our data analysts and business intelligence specialists connect directly to your database feeds, clean and aggregate operational metrics, model historical trends, and construct intuitive visual dashboards using Power BI, Tableau, and custom analytics portals. By identifying hidden operational inefficiencies, forecasting revenue patterns, and tracking core performance indicators (KPIs) in real time, we turn dormant data into a high-use commercial advantage."
   ],
   "offer": {
    "title": "What our data analysis & reporting services include",
@@ -1705,8 +1705,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Identification of high-margin revenue drivers and growth opportunities",
     "Automated reporting workflows that eliminate manual spreadsheet compilation",
     "Objective, data-backed insights replacing subjective guesswork in leadership",
-    "Custom visualizations tailored to the exact KPIs of your business model",
-    "Bank-grade confidentiality backed by comprehensive non-disclosure protocols"
+    "Custom visualizations built around the exact KPIs of your business model",
+    "Bank-grade confidentiality backed by complete non-disclosure protocols"
    ],
    "image": {
     "src": "/images/path.webp",
@@ -1790,7 +1790,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we provide comprehensive data cleansing, scrubbing, and validation services designed to eliminate database decay and restore total confidence in your corporate information. Over time, customer records, vendor registries, and product databases accumulate duplicate entries, invalid email addresses, deprecated phone numbers, and inconsistent naming conventions. These data flaws lead to wasted marketing budgets, missed sales opportunities, and inaccurate analytics. Our data quality specialists utilize advanced fuzzy-matching algorithms, regex syntax validation, third-party data enrichment, and address normalization standards to purge redundant records and rectify data anomalies. By restoring pristine data health across your CRM and enterprise systems, we ensure higher deliverability, improved customer outreach, and reliable executive reporting."
+   "At Gatecode Technologies Pvt. Ltd., we provide complete data cleansing, scrubbing, and validation services designed to eliminate database decay and restore total confidence in your corporate information. Over time, customer records, vendor registries, and product databases accumulate duplicate entries, invalid email addresses, deprecated phone numbers, and inconsistent naming conventions. These data flaws lead to wasted marketing budgets, missed sales opportunities, and inaccurate analytics. Our data quality specialists utilize advanced fuzzy-matching algorithms, regex syntax validation, third-party data enrichment, and address normalization standards to purge redundant records and rectify data anomalies. By restoring pristine data health across your CRM and enterprise systems, we ensure higher deliverability, improved customer outreach, and reliable executive reporting."
   ],
   "offer": {
    "title": "What our data cleansing services include",
@@ -1817,7 +1817,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "CRM Database Scrubbing",
-     "desc": "Auditing and deep-cleaning Salesforce, HubSpot, and Zoho databases to restore pipeline hygiene and streamline sales rep workflows."
+     "desc": "Auditing and deep-cleaning Salesforce, HubSpot, and Zoho databases to restore pipeline hygiene and simplify sales rep workflows."
     },
     {
      "title": "Relational Integrity & Anomaly Checks",
@@ -1832,7 +1832,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Our Data Cleansing & Validation Services",
    "paras": [
-    "We combine cutting-edge algorithmic data scrubbing with human analytical review to eliminate data decay without accidental data loss. Our structured cleansing protocols ensure that your customer and corporate records are enriched, standardized, and immediately ready to support high-converting business operations."
+    "We combine modern algorithmic data scrubbing with human analytical review to eliminate data decay without accidental data loss. Our structured cleansing protocols ensure that your customer and corporate records are enriched, standardized, and immediately ready to support high-converting business operations."
    ],
    "listTitle": "Key Benefits",
    "list": [
@@ -1956,7 +1956,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Database Data Entry & Indexing",
-     "desc": "Entering, categorizing, and indexing corporate database records for rapid searchability and streamlined querying across departments."
+     "desc": "Entering, categorizing, and indexing corporate database records for rapid searchability and simpler querying across departments."
     },
     {
      "title": "Mailing List & CRM Data Entry",
@@ -2060,7 +2060,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we provide end-to-end data migration and system transition services designed to move mission-critical business records safely between platforms, databases, and cloud infrastructures. Migrating legacy datasets to modern architectures introduces significant operational risk—including schema mismatches, truncated fields, data corruption, and prolonged system downtime. Our migration engineers follow a battle-tested methodology: conducting thorough pre-migration data audits, structuring bidirectional field mapping, sanitizing legacy records before transfer, executing parallel test cutovers, and implementing comprehensive rollback contingencies. Whether migrating between SQL and NoSQL databases, transitioning on-premise servers to AWS/Azure/GCP, or onboarding into new enterprise ERP/CRM platforms, we guarantee complete data integrity and minimal operational interruption."
+   "At Gatecode Technologies Pvt. Ltd., we provide end-to-end data migration and system transition services designed to move mission-critical business records safely between platforms, databases, and cloud infrastructures. Migrating legacy datasets to modern architectures introduces significant operational risk, including schema mismatches, truncated fields, data corruption, and prolonged system downtime. Our migration engineers follow a battle-tested methodology: conducting thorough pre-migration data audits, structuring bidirectional field mapping, sanitizing legacy records before transfer, executing parallel test cutovers, and implementing complete rollback contingencies. Whether migrating between SQL and NoSQL databases, transitioning on-premise servers to AWS/Azure/GCP, or onboarding into new enterprise ERP/CRM platforms, we guarantee complete data integrity and minimal operational interruption."
   ],
   "offer": {
    "title": "What our data migration services include",
@@ -2087,11 +2087,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Automated ETL & Data Translation",
-     "desc": "Engineering high-throughput automated ETL pipelines that translate disparate data types, character encodings, and legacy schemas seamlessly."
+     "desc": "Engineering high-throughput automated ETL pipelines that translate disparate data types, character encodings, and legacy schemas smoothly."
     },
     {
      "title": "Validation & Reconciliation Testing",
-     "desc": "Performing comprehensive row-by-row checksum validations, schema sanity tests, and functional user testing to guarantee 100% data fidelity."
+     "desc": "Performing complete row-by-row checksum validations, schema sanity tests, and functional user testing to guarantee 100% data fidelity."
     },
     {
      "title": "Post-Cutover Support & Audits",
@@ -2102,13 +2102,13 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Our Data Migration Services",
    "paras": [
-    "We combine proven database engineering protocols with meticulous cutover planning. Our team tests every schema transformation in staging environments before initiating production migrations, ensuring a seamless, stress-free transition for your users and operations."
+    "We combine proven database engineering protocols with meticulous cutover planning. Our team tests every schema transformation in staging environments before initiating production migrations, ensuring a smooth, stress-free transition for your users and operations."
    ],
    "listTitle": "Key Benefits",
    "list": [
     "Zero data loss guarantee backed by automated checksum validation",
     "Minimal system downtime planned during low-traffic off-peak windows",
-    "Robust rollback contingencies ensuring zero operational business disruption",
+    "Solid rollback contingencies ensuring zero operational business disruption",
     "Thorough pre-migration data sanitation eliminating legacy corrupt records",
     "Bank-grade encrypted data transit compliant with strict privacy regulations",
     "Post-cutover hypercare and rapid resolution of operational edge cases"
@@ -2195,7 +2195,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver comprehensive data processing and transformation solutions that turn chaotic raw datasets into structured, consistent, and actionable corporate information. Modern enterprises ingest disparate streams of information from survey platforms, web forms, transaction logs, third-party APIs, and legacy spreadsheets. Without systematic extraction, transformation, and loading (ETL), this data becomes fragmented, inconsistent, and unusable for analytics. Our data specialists apply automated validation scripts, schema standardization, format conversion, and data deduplication to ensure your databases remain pristine. By structuring your datasets for seamless integration into modern analytics engines, business intelligence tools, and enterprise databases, we empower decision-makers with dependable operational visibility."
+   "At Gatecode Technologies Pvt. Ltd., we deliver complete data processing and transformation solutions that turn chaotic raw datasets into structured, consistent, and actionable corporate information. Modern enterprises ingest disparate streams of information from survey platforms, web forms, transaction logs, third-party APIs, and legacy spreadsheets. Without systematic extraction, transformation, and loading (ETL), this data becomes fragmented, inconsistent, and unusable for analytics. Our data specialists apply automated validation scripts, schema standardization, format conversion, and data deduplication to ensure your databases remain pristine. By structuring your datasets for clean integration into modern analytics engines, business intelligence tools, and enterprise databases, we help decision-makers with dependable operational visibility."
   ],
   "offer": {
    "title": "What our data processing services include",
@@ -2244,7 +2244,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "End-to-end automated pipelines that eliminate manual processing delays",
     "Rigorous data standardization that ensures flawless system interoperability",
     "Elimination of duplicate records and corrupt values before analytics ingestion",
-    "High-throughput capability capable of processing millions of rows seamlessly",
+    "High-throughput capability capable of processing millions of rows smoothly",
     "Total data privacy with bank-grade encryption and strict confidentiality agreements",
     "Customized output structures formatted specifically for your BI platforms"
    ],
@@ -2330,7 +2330,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we provide professional document digitization, scanning, and optical character recognition (OCR) services that enable organizations to transition seamlessly from paper-cluttered file cabinets to organized, searchable digital repositories. Physical paper records deteriorate over time, consume valuable commercial real estate, and expose organizations to catastrophic loss from fire, water damage, or misplacement. Our digitization specialists employ high-speed industrial scanners, multi-lingual OCR extraction engines, automated metadata tagging, and strict quality inspection workflows to convert historical archives, legal contracts, medical charts, engineering drawings, and financial ledgers into encrypted, searchable PDF/A and cloud database formats. We protect corporate intellectual property while making critical documents instantly retrievable across distributed teams."
+   "At Gatecode Technologies Pvt. Ltd., we provide professional document digitization, scanning, and optical character recognition (OCR) services that enable organizations to transition smoothly from paper-cluttered file cabinets to organized, searchable digital repositories. Physical paper records deteriorate over time, consume valuable commercial real estate, and expose organizations to catastrophic loss from fire, water damage, or misplacement. Our digitization specialists employ high-speed industrial scanners, multi-lingual OCR extraction engines, automated metadata tagging, and strict quality inspection workflows to convert historical archives, legal contracts, medical charts, engineering drawings, and financial ledgers into encrypted, searchable PDF/A and cloud database formats. We protect corporate intellectual property while making critical documents instantly retrievable across distributed teams."
   ],
   "offer": {
    "title": "What our document digitization services include",
@@ -2372,7 +2372,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Our Document Digitization Services",
    "paras": [
-    "We combine industrial document handling protocols with state-of-the-art optical recognition technology. Our meticulous document preparation, de-skewing, image enhancement, and multi-field indexing ensure that your digitized collections are razor-sharp, text-searchable, and fully compliant with corporate records governance."
+    "We combine industrial document handling protocols with modern optical recognition technology. Our meticulous document preparation, de-skewing, image enhancement, and multi-field indexing ensure that your digitized collections are razor-sharp, text-searchable, and fully compliant with corporate records governance."
    ],
    "listTitle": "Key Benefits",
    "list": [
@@ -2380,7 +2380,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Drastic reduction in physical archive storage and warehouse costs",
     "Permanent preservation against degradation, moisture, and fire damage",
     "Enterprise-grade security with encrypted cloud storage and access controls",
-    "Seamless integration into corporate Document Management Systems (DMS)",
+    "Clean integration into corporate Document Management Systems (DMS)",
     "Strict non-disclosure compliance and confidential on-site/off-site scanning"
    ],
    "image": {
@@ -2461,18 +2461,18 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "layers",
   "hero": {
    "title": "Excel & Spreadsheet Management Services",
-   "lead": "Automate manual workbook tasks, build robust formula architectures, and design executive dashboards with advanced spreadsheet management solutions.",
+   "lead": "Automate manual workbook tasks, build solid formula architectures, and design executive dashboards with advanced spreadsheet management solutions.",
    "image": "/images/data-management.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver advanced Microsoft Excel and Google Sheets data management services engineered to streamline business operations and eliminate manual calculation errors. While spreadsheets remain the operational backbone of modern commerce, unorganized workbooks filled with broken formula references, slow-loading macros, and inconsistent data formatting create serious operational vulnerabilities. Our spreadsheet specialists construct automated Power Query pipelines, dynamic formula models (utilizing modern XLOOKUP, INDEX/MATCH, and dynamic array logic), custom VBA macros, and interactive executive reporting dashboards. We transform cluttered, error-prone workbooks into stable, automated, and secure operational tools that save hundreds of staff hours and deliver accurate business visibility."
+   "At Gatecode Technologies Pvt. Ltd., we deliver advanced Microsoft Excel and Google Sheets data management services engineered to simplify business operations and eliminate manual calculation errors. While spreadsheets remain the operational backbone of modern commerce, unorganized workbooks filled with broken formula references, slow-loading macros, and inconsistent data formatting create serious operational vulnerabilities. Our spreadsheet specialists construct automated Power Query pipelines, dynamic formula models (utilizing modern XLOOKUP, INDEX/MATCH, and dynamic array logic), custom VBA macros, and interactive executive reporting dashboards. We transform cluttered, error-prone workbooks into stable, automated, and secure operational tools that save hundreds of staff hours and deliver accurate business visibility."
   ],
   "offer": {
    "title": "What our Excel & spreadsheet management services include",
    "items": [
     {
      "title": "Advanced Formula Architecture",
-     "desc": "Constructing robust, error-free formula structures using dynamic arrays, XLOOKUP, INDEX/MATCH, and nested conditional logic."
+     "desc": "Constructing solid, error-free formula structures using dynamic arrays, XLOOKUP, INDEX/MATCH, and nested conditional logic."
     },
     {
      "title": "VBA Macro & Process Automation",
@@ -2596,7 +2596,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "growth",
   "hero": {
    "title": "Best Digital Marketing Company",
-   "lead": "Welcome to Gatecode Technologies, a premier full-service digital marketing agency based in India. We specialize in delivering data-driven marketing services and high-ROI campaigns designed to accelerate online growth for brands worldwide. Whether you need specialized B2B marketing strategies or scalable white-label solutions, our team crafts customized plans tailored to your exact business goals.",
+   "lead": "Welcome to Gatecode Technologies, a premier full-service digital marketing agency based in India. We specialize in delivering data-driven marketing services and high-ROI campaigns designed to accelerate online growth for brands worldwide. Whether you need specialized B2B marketing strategies or scalable white-label solutions, our team crafts customized plans built around your exact business goals.",
    "image": "/images/digitalbg1.webp"
   },
   "about": [
@@ -2642,7 +2642,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Our Digital Marketing Services",
    "paras": [
-    "We focus on creating innovative and result-oriented marketing strategies tailored to your business goals. Our approach combines creativity, audience targeting, and performance analysis to improve brand visibility, generate leads, and maximize digital growth."
+    "We focus on creating innovative and result-oriented marketing strategies built around your business goals. Our approach combines creativity, audience targeting, and performance analysis to improve brand visibility, generate leads, and maximize digital growth."
    ],
    "listTitle": "Key Benefits",
    "list": [
@@ -2735,7 +2735,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (16).webp"
   },
   "about": [
-   "A strong brand is far more than a memorable logo or an attractive color palette — it is the total perception your customers form about your reliability, expertise, and value. In crowded markets where functional features are quickly imitated, distinctive brand strategy creates the enduring emotional connection that commands premium loyalty.",
+   "A strong brand is far more than a memorable logo or an attractive color palette. It is the total perception your customers form about your reliability, expertise, and value. In crowded markets where functional features are quickly imitated, distinctive brand strategy creates the enduring emotional connection that commands premium loyalty.",
    "At Gatecode Technologies Pvt. Ltd., we ground brand strategy in competitive research and real customer psychology. We work alongside founders, executives, and marketing leaders to uncover what genuinely differentiates your company, crafting unified brand architectures, core value propositions, and cohesive messaging frameworks that resonate across every channel.",
    "From full corporate rebranding and visual guidelines to product launch campaigns and digital brand promotion, our team ensures your brand speaks with one clear, confident voice. We help you bridge the gap between internal vision and external market perception, creating sustainable brand equity that accelerates long-term commercial growth."
   ],
@@ -2779,7 +2779,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Gatecode Technologies for Brand Strategy & Promotion?",
    "paras": [
-    "Building a memorable brand requires an intentional blend of analytical positioning and creative inspiration. We don’t just deliver static style guides — we build practical, deployable systems that empower your team to communicate with authority across every customer touchpoint.",
+    "Building a memorable brand requires an intentional blend of analytical positioning and creative inspiration. We don’t just deliver static style guides. We build practical, deployable systems that help your team to communicate with authority across every customer touchpoint.",
     "At Gatecode Technologies, our brand strategists ensure your brand story connects authentically with real customer needs, creating immediate recognition and long-term brand equity that compounds over time."
    ],
    "listTitle": "Key Benefits",
@@ -2873,8 +2873,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (14).webp"
   },
   "about": [
-   "Effective content marketing is about answering the real questions your prospective buyers ask before they make a purchasing decision. By publishing thoughtful, solution-oriented content that educates and empowers your audience, your business builds trust long before a sales conversation begins.",
-   "At Gatecode Technologies Pvt. Ltd., we treat content as an appreciating business asset. We do not produce generic, superficial articles; instead, our team develops comprehensive topic clusters, actionable guides, case studies, and industry resources that earn organic backlinks and rank consistently on search engines.",
+   "Effective content marketing is about answering the real questions your prospective buyers ask before they make a purchasing decision. By publishing thoughtful, solution-oriented content that educates and helps your audience, your business builds trust long before a sales conversation begins.",
+   "At Gatecode Technologies Pvt. Ltd., we treat content as an appreciating business asset. We do not produce generic, superficial articles; instead, our team develops complete topic clusters, actionable guides, case studies, and industry resources that earn organic backlinks and rank consistently on search engines.",
    "Whether you need to explain complex technical solutions, capture top-of-funnel search queries, or provide downloadable resources that capture qualified leads, our specialists manage the entire content lifecycle. From keyword research and content mapping to editorial production and syndication, we ensure your content delivers measurable commercial value."
   ],
   "offer": {
@@ -2886,7 +2886,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "SEO-Driven Blog & Article Hubs",
-     "desc": "We produce comprehensive, high-value articles organized into topic clusters that build topical domain authority."
+     "desc": "We produce complete, high-value articles organized into topic clusters that build topical domain authority."
     },
     {
      "title": "Lead Magnets & Downloadable Guides",
@@ -2917,12 +2917,12 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Gatecode Technologies for Content Marketing?",
    "paras": [
-    "Publishing content without a deliberate distribution and search strategy rarely produces results. We ensure every article, guide, and case study serves a distinct purpose — whether answering common customer objections or ranking for high-value search queries.",
+    "Publishing content without a deliberate distribution and search strategy rarely produces results. We ensure every article, guide, and case study serves a distinct purpose, whether answering common customer objections or ranking for high-value search queries.",
     "At Gatecode Technologies, we combine deep subject matter research with natural storytelling, ensuring your content stands out against generic AI summaries and genuinely resonates with your target buyers."
    ],
    "listTitle": "Key Benefits",
    "list": [
-    "Comprehensive content roadmaps based on audience pain points and commercial intent",
+    "Complete content roadmaps based on audience pain points and commercial intent",
     "High-authority articles and resources that build lasting credibility and trust",
     "Integrated distribution strategies amplifying your reach across search and social",
     "High-value lead magnets designed to capture and nurture qualified prospects",
@@ -3007,13 +3007,13 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "pen",
   "hero": {
    "title": "Professional Content Writing Services That Articulate Value & Inspire Action",
-   "lead": "At Gatecode Technologies Pvt. Ltd., we craft clear, compelling, and human-first written content tailored to your brand voice. Our content writing services cover website copy, industry articles, SEO blog posts, product descriptions, and promotional collateral designed to inform readers and drive engagement.",
+   "lead": "At Gatecode Technologies Pvt. Ltd., we craft clear, compelling, and human-first written content built around your brand voice. Our content writing services cover website copy, industry articles, SEO blog posts, product descriptions, and promotional collateral designed to inform readers and drive engagement.",
    "image": "/images/Rectangle 228 (15).webp"
   },
   "about": [
    "Well-crafted words have the power to define your brand, explain complicated value propositions simply, and convince prospective clients to choose your company over competitors. In a digital environment crowded with automated generic text, skilled human copywriting creates the authentic connection modern audiences crave.",
-   "At Gatecode Technologies Pvt. Ltd., our experienced copywriters understand the subtle balance between persuasive storytelling and search engine optimization. We write for human readers first, ensuring tone, voice, and flow remain natural, while seamlessly incorporating target search topics and structured hierarchy for optimal digital readability.",
-   "Whether you need comprehensive website page copy, technical B2B articles, engaging social media microcopy, or high-converting email newsletters, we adapt our tone to match your exact industry standard. We take the time to understand your products and services deeply, delivering polished, error-free content ready to publish."
+   "At Gatecode Technologies Pvt. Ltd., our experienced copywriters understand the subtle balance between persuasive storytelling and search engine optimization. We write for human readers first, ensuring tone, voice, and flow remain natural, while smoothly incorporating target search topics and structured hierarchy for optimal digital readability.",
+   "Whether you need complete website page copy, technical B2B articles, engaging social media microcopy, or high-converting email newsletters, we adapt our tone to match your exact industry standard. We take the time to understand your products and services deeply, delivering polished, error-free content ready to publish."
   ],
   "offer": {
    "title": "Our Content Writing Services",
@@ -3150,7 +3150,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   },
   "about": [
    "Email marketing remains one of the most cost-effective, high-return communication channels available today. Unlike third-party social algorithms where reach is rented and unpredictable, your email list is an owned asset that enables direct, personalized engagement with prospects and existing customers.",
-   "At Gatecode Technologies Pvt. Ltd., we move beyond generic email blasts. We build intelligent, behavior-triggered automated workflows that deliver relevant messages at the right stage of the buyer journey — from warm welcome series and educational drip sequences to abandoned cart reminders and re-engagement campaigns.",
+   "At Gatecode Technologies Pvt. Ltd., we move beyond generic email blasts. We build intelligent, behavior-triggered automated workflows that deliver relevant messages at the right stage of the buyer journey, from warm welcome series and educational drip sequences to abandoned cart reminders and re-engagement campaigns.",
    "Whether you manage an e-commerce platform, a B2B enterprise, or a growing service business, our team designs mobile-responsive templates, monitors deliverability protocols, and conducts continuous A/B testing. We focus on inbox placement, meaningful open rates, and measurable revenue generation that supports long-term customer lifetime value."
   ],
   "offer": {
@@ -3186,7 +3186,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "A/B Testing & Revenue Analytics",
-     "desc": "We test send times, layouts, and headlines, providing comprehensive reporting on open rates, click rates, and conversions."
+     "desc": "We test send times, layouts, and headlines, providing complete reporting on open rates, click rates, and conversions."
     }
    ]
   },
@@ -3198,7 +3198,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    ],
    "listTitle": "Key Benefits",
    "list": [
-    "Tailored email strategies focused on subscriber lifetime value and repeat sales",
+    "Custom email strategies focused on subscriber lifetime value and repeat sales",
     "Automated onboarding, nurture, and abandoned-cart sequences that work 24/7",
     "Clean responsive email templates optimized for both desktop and mobile email clients",
     "Advanced list segmentation based on subscriber activity, interests, and purchase history",
@@ -3219,7 +3219,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "2. Customer Journey Architecture",
-     "desc": "We map out key subscriber touchpoints and design targeted automated sequences tailored to customer behaviors."
+     "desc": "We map out key subscriber touchpoints and design targeted automated sequences built around customer behaviors."
     },
     {
      "title": "3. Template Design & Copywriting",
@@ -3287,7 +3287,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (9).webp"
   },
   "about": [
-   "Finding potential customers is not enough — businesses need the right leads that have genuine interest in their products or services.",
+   "Finding potential customers is not enough. Businesses need the right leads that have genuine interest in their products or services.",
    "At Gatecode Technologies Pvt. Ltd., we provide professional lead generation services designed to connect businesses with targeted audiences. Our team uses a combination of digital marketing expertise, customer research, campaign optimization, and conversion strategies to build a consistent lead pipeline.",
    "Whether you are a startup, small business, or established company, our customized lead generation approach helps you attract qualified prospects, improve customer engagement, and increase growth opportunities."
   ],
@@ -3469,7 +3469,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Gatecode Technologies for Search Engine Marketing?",
    "paras": [
-    "Running profitable paid search campaigns requires deep analytical discipline and continuous testing. We do not set up campaigns and leave them unattended — we manage bids, test ad creatives, and optimize search terms daily to keep your acquisition costs competitive.",
+    "Running profitable paid search campaigns requires deep analytical discipline and continuous testing. We do not set up campaigns and leave them unattended. We manage bids, test ad creatives, and optimize search terms daily to keep your acquisition costs competitive.",
     "At Gatecode Technologies, our certified Google Ads team aligns paid traffic directly with dedicated conversion funnels, ensuring your advertising spend generates verified business leads and measurable return on investment."
    ],
    "listTitle": "Key Benefits",
@@ -3563,7 +3563,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (8).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we don't just chase vanity rankings; we focus on connecting your business with the right audience. True SEO requires a perfect blend of technical performance, seamless user experience, and high-quality content. By strictly following modern search engine guidelines, our customized strategies are designed to build lasting digital authority, survive algorithm updates, and deliver measurable business growth."
+   "At Gatecode Technologies Pvt. Ltd., we don't just chase vanity rankings; we focus on connecting your business with the right audience. True SEO requires a perfect blend of technical performance, smooth user experience, and high-quality content. By strictly following modern search engine guidelines, our customized strategies are designed to build lasting digital authority, survive algorithm updates, and deliver measurable business growth."
   ],
   "offer": {
    "title": "Our SEO Services",
@@ -3698,7 +3698,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (10).webp"
   },
   "about": [
-   "Social media is no longer just a place to broadcast occasional updates — it is where prospective customers discover your brand, evaluate your credibility, and decide whether they trust your business. Building a sustainable presence requires clear positioning, relatable visual storytelling, and ongoing interaction with your audience.",
+   "Social media is no longer just a place to broadcast occasional updates. It is where prospective customers discover your brand, evaluate your credibility, and decide whether they trust your business. Building a sustainable presence requires clear positioning, relatable visual storytelling, and ongoing interaction with your audience.",
    "At Gatecode Technologies Pvt. Ltd., we provide professional social media marketing services designed around your specific commercial goals. Rather than spreading efforts thin across every platform, we help you identify where your target audience spends their time, crafting high-quality content and structured campaigns that generate meaningful conversations.",
    "Whether you are an emerging startup, an expanding local company, or an established enterprise, our team balances organic community development with targeted paid social advertising. We focus on genuine engagement, higher brand recall, and consistent referral traffic that turns social touchpoints into real business opportunities."
   ],
@@ -3707,11 +3707,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "items": [
     {
      "title": "Social Media Strategy & Planning",
-     "desc": "We develop comprehensive social roadmaps aligning your brand goals, target demographics, and content pillars for long-term consistency."
+     "desc": "We develop complete social roadmaps aligning your brand goals, target demographics, and content pillars for long-term consistency."
     },
     {
      "title": "Content Creation & Creative Design",
-     "desc": "We design high-impact graphics, short-form reels, informative carousels, and persuasive captions tailored to each platform’s audience."
+     "desc": "We design high-impact graphics, short-form reels, informative carousels, and persuasive captions built around each platform’s audience."
     },
     {
      "title": "Full-Service Social Media Management",
@@ -3747,7 +3747,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    ],
    "listTitle": "Key Benefits",
    "list": [
-    "Customized social strategies tailored specifically to your industry and audience",
+    "Customized social strategies built specifically for your industry and audience",
     "High-impact visual content, reels, and persuasive copy designed for engagement",
     "Multi-channel paid campaigns with precise demographic and interest targeting",
     "Active profile management and responsive community interactions",
@@ -3889,7 +3889,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Enhanced discoverability across in-app search bars through native keyword integration",
     "Consistent aesthetic and tone of voice that builds immediate brand recognition",
     "Improved organic post reach through platform-specific formatting and hashtag frameworks",
-    "Seamless user pathways connecting social followers directly to your website landing pages",
+    "Smooth user pathways connecting social followers directly to your website landing pages",
     "Regular performance audits to adapt to platform algorithm updates and user trends"
    ],
    "image": {
@@ -3914,7 +3914,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "4. Asset & Post Standardization",
-     "desc": "We establish visual templates, aspect ratio rules, and caption guidelines tailored to each platform’s recommendation engine."
+     "desc": "We establish visual templates, aspect ratio rules, and caption guidelines built around each platform’s recommendation engine."
     },
     {
      "title": "5. Community Interaction Setup",
@@ -3970,13 +3970,13 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "pen",
   "hero": {
    "title": "Creative Graphic Design Services That Communicate Value & Strengthen Brand Identity",
-   "lead": "At Gatecode Technologies Pvt. Ltd., we craft visually compelling design assets that define your brand and captivate your audience. Our graphic design services span custom logos, brand identity systems, social media creatives, marketing collateral, packaging, and digital visuals tailored for both print and online applications.",
+   "lead": "At Gatecode Technologies Pvt. Ltd., we craft visually compelling design assets that define your brand and captivate your audience. Our graphic design services span custom logos, brand identity systems, social media creatives, marketing collateral, packaging, and digital visuals built for both print and online applications.",
    "image": "/images/graphic.webp"
   },
   "about": [
    "Visual communication is often the very first touchpoint a prospective customer has with your business. Before reading your copy or evaluating your pricing, audiences form an immediate impression based on the quality, coherence, and professional polish of your visual design.",
    "At Gatecode Technologies Pvt. Ltd., our creative design team blends artistic creativity with practical brand strategy. We focus on solving communication challenges through thoughtful typography, balanced color theory, and structured layout design, ensuring your marketing collateral stands out in crowded digital feeds and physical environments.",
-   "Whether you are launching a new startup, updating established corporate branding, or needing ongoing design support for multi-channel marketing campaigns, we provide versatile graphic design solutions. Every asset is delivered in high-resolution vector and print-ready formats, tailored to resonate with your target market and foster lasting customer trust."
+   "Whether you are launching a new startup, updating established corporate branding, or needing ongoing design support for multi-channel marketing campaigns, we provide versatile graphic design solutions. Every asset is delivered in high-resolution vector and print-ready formats, made to resonate with your target market and foster lasting customer trust."
   ],
   "offer": {
    "title": "Our Graphic Design Services",
@@ -3987,7 +3987,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Logo Design & Brand Identity",
-     "desc": "We craft unique vector logos, typography palettes, and comprehensive brand style guides that establish a memorable business presence."
+     "desc": "We craft unique vector logos, typography palettes, and complete brand style guides that establish a memorable business presence."
     },
     {
      "title": "Banner & Poster Design",
@@ -4018,12 +4018,12 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Gatecode Technologies for Graphic Design Services?",
    "paras": [
-    "Great graphic design requires more than aesthetic software skills. It demands an understanding of your target customers, brand positioning, and the functional requirements of different display environments — from compact smartphone screens to large-format exhibition banners.",
+    "Great graphic design requires more than aesthetic software skills. It demands an understanding of your target customers, brand positioning, and the functional requirements of different display environments, from compact smartphone screens to large-format exhibition banners.",
     "At Gatecode Technologies, our visual designers combine thoughtful conceptualization with meticulous production standards, ensuring your brand presents a cohesive, professional image that inspires customer confidence."
    ],
    "listTitle": "Key Benefits",
    "list": [
-    "Original, custom-crafted visual assets tailored specifically to your brand identity",
+    "Original, custom-crafted visual assets built specifically for your brand identity",
     "Complete cross-channel design consistency spanning digital, social, and print media",
     "High-resolution vector source files, CMYK print packages, and web-ready exports",
     "Strategic layout hierarchy designed for fast comprehension and higher conversion",
@@ -4156,7 +4156,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Gatecode Technologies for Banner & Poster Design?",
    "paras": [
-    "An overcrowded poster with conflicting fonts dilutes your promotional impact. Our design team focuses on clean visual storytelling, ensuring every element — from headline size and supporting details to contact links — works cohesively to deliver your message.",
+    "An overcrowded poster with conflicting fonts dilutes your promotional impact. Our design team focuses on clean visual storytelling, ensuring every element (from headline size and supporting details to contact links) works cohesively to deliver your message.",
     "At Gatecode Technologies, we combine technical pre-press expertise with creative design, ensuring your graphics print crisply at 10 feet wide or display sharply on a mobile device without blurriness or distortion."
    ],
    "listTitle": "Key Benefits",
@@ -4246,11 +4246,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "core",
   "hero": {
    "title": "Comprehensive Brand Identity Design Services That Build Instant Recognition",
-   "lead": "At Gatecode Technologies Pvt. Ltd., we develop cohesive, enduring brand identity systems that set your business apart. Our brand identity services include custom logos, typography standards, color palettes, graphic motifs, stationery design, and comprehensive style guides that ensure complete consistency across every medium.",
+   "lead": "At Gatecode Technologies Pvt. Ltd., we develop cohesive, enduring brand identity systems that set your business apart. Our brand identity services include custom logos, typography standards, color palettes, graphic motifs, stationery design, and complete style guides that ensure complete consistency across every medium.",
    "image": "/images/graphic.webp"
   },
   "about": [
-   "Brand identity is the visual foundation of how the world experiences your company. It goes beyond an isolated logo mark to encompass the entire visual language — the specific fonts, color relationships, spacing rules, and imagery styles that make your brand immediately recognizable, even without a logo present.",
+   "Brand identity is the visual foundation of how the world experiences your company. It goes beyond an isolated logo mark to encompass the entire visual language: the specific fonts, color relationships, spacing rules, and imagery styles that make your brand immediately recognizable, even without a logo present.",
    "At Gatecode Technologies Pvt. Ltd., we approach identity design with strategic rigor. We analyze your commercial positioning, audience expectations, and competitive landscape to build visual systems that project authority and authenticity. Every design decision is rooted in purpose, giving your business a coherent identity that builds trust over time.",
    "Whether you are launching a new enterprise or harmonizing fragmented visuals into a unified corporate brand, we provide complete brand guidelines. We equip your team with practical rules and ready-to-use digital assets, ensuring that every website, presentation, business card, and marketing campaign speaks with unified professionalism."
   ],
@@ -4259,11 +4259,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "items": [
     {
      "title": "Complete Visual Identity Systems",
-     "desc": "We architect comprehensive brand design systems that establish visual harmony across all digital, print, and physical touchpoints."
+     "desc": "We architect complete brand design systems that establish visual harmony across all digital, print, and physical touchpoints."
     },
     {
      "title": "Brand Color Palette & Harmony",
-     "desc": "We curate tailored primary, secondary, and accent color palettes tested for web contrast, accessibility, and CMYK print fidelity."
+     "desc": "We curate custom primary, secondary, and accent color palettes tested for web contrast, accessibility, and CMYK print fidelity."
     },
     {
      "title": "Typography Selection & Hierarchy",
@@ -4279,7 +4279,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Brand Style Guide & Standards Book",
-     "desc": "We compile comprehensive brand guidelines detailing logo usage, clear space, color values, and misuse examples for your team."
+     "desc": "We compile complete brand guidelines detailing logo usage, clear space, color values, and misuse examples for your team."
     },
     {
      "title": "Digital Presentation & Pitch Decks",
@@ -4295,11 +4295,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "title": "Why Choose Gatecode Technologies for Brand Identity Design?",
    "paras": [
     "A disjointed visual presence creates hesitation in prospective buyers. Establishing an organized, cohesive brand identity gives your company instant authority and ensures every interaction leaves a memorable, professional impression.",
-    "At Gatecode Technologies, our identity designers build practical, scalable brand toolkits. We don’t just create artwork — we establish clear rules and assets that empower your business to look polished across every customer touchpoint."
+    "At Gatecode Technologies, our identity designers build practical, scalable brand toolkits. We don’t just create artwork. We establish clear rules and assets that help your business to look polished across every customer touchpoint."
    ],
    "listTitle": "Key Benefits",
    "list": [
-    "Distinctive visual systems tailored to your market positioning and audience values",
+    "Distinctive visual systems built around your market positioning and audience values",
     "Unified typography, color formulas, and graphic assets for consistent cross-channel use",
     "Clear brand manuals that eliminate guesswork for internal marketing and design teams",
     "Tested color standards ensuring exact color matching across web and physical print",
@@ -4332,7 +4332,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "5. Style Guide Documentation",
-     "desc": "We write a comprehensive brand standards book covering clear space, size minimums, color codes (RGB/CMYK/HEX/Pantone), and rules."
+     "desc": "We write a complete brand standards book covering clear space, size minimums, color codes (RGB/CMYK/HEX/Pantone), and rules."
     },
     {
      "title": "6. Master Asset Handover",
@@ -4384,12 +4384,12 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "portal",
   "hero": {
    "title": "Custom Logo Design & Branding Services That Make an Enduring Impression",
-   "lead": "At Gatecode Technologies Pvt. Ltd., we craft unique, timeless vector logos and foundational branding assets that define your company's identity. Our custom logo design services combine brand research, typographic artistry, versatile mark creation, and comprehensive style guidelines to help you build instant brand recognition.",
+   "lead": "At Gatecode Technologies Pvt. Ltd., we craft unique, timeless vector logos and foundational branding assets that define your company's identity. Our custom logo design services combine brand research, typographic artistry, versatile mark creation, and complete style guidelines to help you build instant brand recognition.",
    "image": "/images/graphic.webp"
   },
   "about": [
-   "Your logo is the visual cornerstone of your brand identity. It appears on your website header, email signatures, mobile apps, packaging, and commercial signage. A great logo is simple, memorable, and enduring — communicating what your company stands for without unnecessary visual clutter.",
-   "At Gatecode Technologies Pvt. Ltd., we do not rely on generic clip art or automated logo generators. Every mark we design is custom-built from the ground up, tailored to your commercial positioning, target audience expectations, and functional scaling requirements across physical and digital mediums.",
+   "Your logo is the visual cornerstone of your brand identity. It appears on your website header, email signatures, mobile apps, packaging, and commercial signage. A great logo is simple, memorable, and enduring, communicating what your company stands for without unnecessary visual clutter.",
+   "At Gatecode Technologies Pvt. Ltd., we do not rely on generic clip art or automated logo generators. Every mark we design is custom-built from the ground up, built around your commercial positioning, target audience expectations, and functional scaling requirements across physical and digital mediums.",
    "Whether you need an elegant wordmark, a modern abstract emblem, or a complete corporate branding kit, our identity designers deliver full vector source files (AI, EPS, SVG, PDF) and clear brand guidelines. We ensure your logo looks sharp and balanced whether rendered as a tiny 16px browser favicon or a 10-foot outdoor office sign."
   ],
   "offer": {
@@ -4397,7 +4397,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "items": [
     {
      "title": "Custom Vector Logo Design",
-     "desc": "We craft original, scalable vector logos tailored to your brand values, market positioning, and target demographics."
+     "desc": "We craft original, scalable vector logos built around your brand values, market positioning, and target demographics."
     },
     {
      "title": "Wordmark & Monogram Design",
@@ -4440,7 +4440,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "100% original, custom vector artwork designed from scratch with full copyright ownership",
     "Versatile responsive logo marks engineered to scale perfectly from favicons to billboards",
     "Tested color formulas (Pantone, CMYK, RGB, HEX) ensuring accurate real-world reproduction",
-    "Comprehensive logo usage manuals preventing distortion or incorrect implementation",
+    "Complete logo usage manuals preventing distortion or incorrect implementation",
     "Structured concept exploration with multiple creative directions and collaborative revisions",
     "Complete master vector source files delivered upon final project sign-off"
    ],
@@ -4522,13 +4522,13 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "vortex",
   "hero": {
    "title": "Dynamic Motion Graphics & Creative Visuals That Bring Ideas to Life",
-   "lead": "At Gatecode Technologies Pvt. Ltd., we create captivating motion graphics, 2D explainer animations, animated social assets, and promotional video visuals. Our motion design services combine narrative pacing, kinetic typography, and fluid visual effects to elevate viewer retention and brand recognition.",
+   "lead": "At Gatecode Technologies Pvt. Ltd., we create captivating motion graphics, 2D explainer animations, animated social assets, and promotional video visuals. Our motion design services combine narrative pacing, kinetic typography, and fluid visual effects to lift viewer retention and brand recognition.",
    "image": "/images/graphic.webp"
   },
   "about": [
    "Motion is one of the most powerful tools in digital visual communication. In fast-scrolling environments where static images are easily overlooked, purposeful animation catches the eye, clarifies complex technical workflows, and conveys brand personality within seconds.",
-   "At Gatecode Technologies Pvt. Ltd., our motion graphic artists focus on clarity, pacing, and visual storytelling. Rather than creating movement for its own sake, we design motion graphics that support your commercial message — guiding viewer focus toward key product benefits, explainer points, or calls to action.",
-   "From short-form animated social reels and logo stings to comprehensive product walkthroughs and corporate presentation motion design, we produce video assets optimized for all digital channels. We ensure seamless rendering across resolutions, delivering compelling visuals that keep your audience engaged."
+   "At Gatecode Technologies Pvt. Ltd., our motion graphic artists focus on clarity, pacing, and visual storytelling. Rather than creating movement for its own sake, we design motion graphics that support your commercial message, guiding viewer focus toward key product benefits, explainer points, or calls to action.",
+   "From short-form animated social reels and logo stings to complete product walkthroughs and corporate presentation motion design, we produce video assets optimized for all digital channels. We ensure smooth rendering across resolutions, delivering compelling visuals that keep your audience engaged."
   ],
   "offer": {
    "title": "Our Motion Graphics Services",
@@ -4539,7 +4539,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Animated Social Media & Reel Assets",
-     "desc": "We produce short-form kinetic animations and vertical motion templates tailored to stop scrolling on Instagram and TikTok."
+     "desc": "We produce short-form kinetic animations and vertical motion templates made to stop scrolling on Instagram and TikTok."
     },
     {
      "title": "Logo Animation & Brand Stings",
@@ -4570,7 +4570,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Choose Gatecode Technologies for Motion Graphics?",
    "paras": [
-    "Producing effective motion design requires a fine balance of creative storytelling, animation timing, and message clarity. We don’t just create flashy animations — we craft focused visual narratives that help viewers quickly understand your value proposition.",
+    "Producing effective motion design requires a fine balance of creative storytelling, animation timing, and message clarity. We don’t just create flashy animations. We craft focused visual narratives that help viewers quickly understand your value proposition.",
     "At Gatecode Technologies, our motion artists manage every step of production, from initial scriptwriting and storyboards to final sound mixing and rendering, ensuring a cohesive and polished result."
    ],
    "listTitle": "Key Benefits",
@@ -4579,7 +4579,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Fluid, broadcast-grade animation using industry-standard motion design tools",
     "Multi-platform aspect ratios optimized for vertical reels, widescreen, and square feeds",
     "Clear sound design integration and audio-independent visual storytelling",
-    "Seamless brand alignment incorporating your typography, colors, and design guidelines",
+    "Smooth brand alignment incorporating your typography, colors, and design guidelines",
     "Reliable milestone-based delivery with structured feedback and revision checkpoints"
    ],
    "image": {
@@ -4660,7 +4660,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "cube",
   "hero": {
    "title": "Strategic Packaging Design Services That Captivate Buyers on Retail Shelves",
-   "lead": "At Gatecode Technologies Pvt. Ltd., we design eye-catching, commercially viable product packaging and custom labels that elevate shelf appeal. Our packaging design services blend structural dieline planning, consumer psychology, regulatory compliance, and print-ready production files to turn products into top sellers.",
+   "lead": "At Gatecode Technologies Pvt. Ltd., we design eye-catching, commercially viable product packaging and custom labels that lift shelf appeal. Our packaging design services blend structural dieline planning, consumer psychology, regulatory compliance, and print-ready production files to turn products into top sellers.",
    "image": "/images/graphic.webp"
   },
   "about": [
@@ -4750,7 +4750,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "6. Pre-Press & Print-Ready Handoff",
-     "desc": "We prepare color-separated CMYK/Pantone vector files with proper bleeds, ready for seamless commercial factory production."
+     "desc": "We prepare color-separated CMYK/Pantone vector files with proper bleeds, ready for smooth commercial factory production."
     }
    ]
   },
@@ -4798,12 +4798,12 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "chat",
   "hero": {
    "title": "Engaging Social Media Post Design Services That Stop Feeds & Build Loyalty",
-   "lead": "At Gatecode Technologies Pvt. Ltd., we craft scroll-stopping social media creatives tailored to your brand identity. Our social media post design services cover high-engagement Instagram carousels, promotional story templates, click-worthy YouTube thumbnails, and LinkedIn graphics designed to maximize social interaction.",
+   "lead": "At Gatecode Technologies Pvt. Ltd., we craft scroll-stopping social media creatives built around your brand identity. Our social media post design services cover high-engagement Instagram carousels, promotional story templates, click-worthy YouTube thumbnails, and LinkedIn graphics designed to maximize social interaction.",
    "image": "/images/graphic.webp"
   },
   "about": [
-   "In fast-scrolling social media feeds, your audience decides whether to pause or keep scrolling within a fraction of a second. High-quality graphic design is the decisive factor that elevates your brand above generic competitor posts, establishing visual authority and encouraging users to read your caption and engage.",
-   "At Gatecode Technologies Pvt. Ltd., we treat every post creative as a strategic asset. Our social designers blend bold typography with custom illustrations, clean white space, and brand colors to ensure immediate readability on mobile screens. We format content specifically for platform algorithms — creating save-worthy carousels, shareable infographics, and high-CTR ad creatives.",
+   "In fast-scrolling social media feeds, your audience decides whether to pause or keep scrolling within a fraction of a second. High-quality graphic design is the decisive factor that lifts your brand above generic competitor posts, establishing visual authority and encouraging users to read your caption and engage.",
+   "At Gatecode Technologies Pvt. Ltd., we treat every post creative as a strategic asset. Our social designers blend bold typography with custom illustrations, clean white space, and brand colors to ensure immediate readability on mobile screens. We format content specifically for platform algorithms, creating save-worthy carousels, shareable infographics, and high-CTR ad creatives.",
    "Whether you manage daily organic community posts on Instagram and LinkedIn or invest in paid advertising campaigns across Meta, we deliver scalable creative design packages. We ensure pixel-perfect asset delivery across all platform aspect ratios, helping your business build a vibrant, cohesive social media presence that converts followers into clients."
   ],
   "offer": {
@@ -4827,7 +4827,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "LinkedIn Corporate Carousels & Posts",
-     "desc": "We produce clean, authoritative PDF document carousels and infographics tailored to capture B2B decision-makers on LinkedIn."
+     "desc": "We produce clean, authoritative PDF document carousels and infographics made to capture B2B decision-makers on LinkedIn."
     },
     {
      "title": "Promotional Ad Visuals & Meta Creatives",
@@ -4835,7 +4835,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Custom Brand Template Systems",
-     "desc": "We build editable, reusable brand templates in Figma and Canva that empower your team to post consistently and quickly."
+     "desc": "We build editable, reusable brand templates in Figma and Canva that help your team to post consistently and quickly."
     },
     {
      "title": "Seasonal & Event Campaign Graphics",
@@ -4851,7 +4851,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    ],
    "listTitle": "Key Benefits",
    "list": [
-    "Scroll-stopping visual compositions tailored for mobile screen contrast and legibility",
+    "Scroll-stopping visual compositions built for mobile screen contrast and legibility",
     "Consistent typography and color palettes that make your posts instantly recognizable",
     "Platform-specific dimension optimization for Instagram, LinkedIn, Facebook, and X",
     "Content designed around algorithm retention triggers such as carousel swipes and saves",
@@ -4940,8 +4940,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (18).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., our mobile application engineering focuses on creating intuitive, resilient digital experiences tailored to real-world user behaviors. We thoroughly examine your business objectives, target audience demographics, device ecosystems, and operational workflows before determining whether a native (Kotlin/Swift) or cross-platform (Flutter/React Native) architecture best fits your long-term roadmap.",
-   "Our engineering standards emphasize battery efficiency, fluid 60fps animations, offline-first data caching, and enterprise-grade data encryption. From customer-facing e-commerce applications and SaaS mobile extensions to internal workflow tools and IoT interfaces, we build mobile applications designed to capture user engagement, earn five-star app store ratings, and scale seamlessly with your customer base."
+   "At Gatecode Technologies Pvt. Ltd., our mobile application engineering focuses on creating intuitive, resilient digital experiences built around real-world user behaviors. We thoroughly examine your business objectives, target audience demographics, device ecosystems, and operational workflows before determining whether a native (Kotlin/Swift) or cross-platform (Flutter/React Native) architecture best fits your long-term roadmap.",
+   "Our engineering standards emphasize battery efficiency, fluid 60fps animations, offline-first data caching, and enterprise-grade data encryption. From customer-facing e-commerce applications and SaaS mobile extensions to internal workflow tools and IoT interfaces, we build mobile applications designed to capture user engagement, earn five-star app store ratings, and scale smoothly with your customer base."
   ],
   "offer": {
    "title": "Our Mobile App Development Services",
@@ -4952,7 +4952,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Native iOS App Development",
-     "desc": "High-fidelity Swift and SwiftUI applications built for iPhones and iPads, offering fluid animations and seamless Apple ecosystem integration."
+     "desc": "High-fidelity Swift and SwiftUI applications built for iPhones and iPads, offering fluid animations and smooth Apple ecosystem integration."
     },
     {
      "title": "Cross-Platform App Engineering",
@@ -4984,14 +4984,14 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "title": "Why Choose Our Mobile App Development Services?",
    "paras": [
     "A mobile application is a direct extension of your brand into your customers' hands. Sluggish touch responses, confusing navigation, excessive battery drain, or unexpected crashes will quickly lead to uninstalls and damage your company's reputation.",
-    "At Gatecode Technologies, we take a disciplined engineering approach to mobile software. By combining user-centric interface design, strict memory profiling, comprehensive device lab testing, and secure cloud connectivity, we build mobile applications that delight users, protect sensitive data, and support long-term business retention."
+    "At Gatecode Technologies, we take a disciplined engineering approach to mobile software. By combining user-centric interface design, strict memory profiling, complete device lab testing, and secure cloud connectivity, we build mobile applications that delight users, protect sensitive data, and support long-term business retention."
    ],
    "listTitle": "Key Benefits",
    "list": [
     "Native-level performance with smooth 60fps animations.",
     "End-to-end data encryption with secure keychain storage.",
     "Offline-first architecture with automatic background data sync.",
-    "Fast time-to-market using streamlined CI/CD mobile pipelines.",
+    "Fast time-to-market using simpler CI/CD mobile pipelines.",
     "100% compliance with Google Play and Apple App Store guidelines.",
     "Ongoing crash monitoring and proactive operating system updates."
    ],
@@ -5009,7 +5009,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "UI/UX Wireframing & Prototyping",
-     "desc": "We design intuitive user journeys, gesture-driven wireframes, and interactive prototypes tailored to touch devices."
+     "desc": "We design intuitive user journeys, gesture-driven wireframes, and interactive prototypes built around touch devices."
     },
     {
      "title": "Native & Cross-Platform Development",
@@ -5126,10 +5126,10 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "listTitle": "Key Benefits We Deliver",
    "list": [
     "Native Kotlin execution ensuring fluid 60fps responsiveness.",
-    "Comprehensive compatibility across 10,000+ Android device models.",
+    "Complete compatibility across 10,000+ Android device models.",
     "Offline-first data caching with background sync capabilities.",
     "End-to-end encryption with Android Keystore security.",
-    "Streamlined Google Play Store approval with zero compliance rejection.",
+    "Simpler Google Play Store approval with zero compliance rejection.",
     "Proactive crash monitoring and regular OS compatibility updates."
    ],
    "image": {
@@ -5214,8 +5214,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (4).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we engineer software solutions around the way your organization actually functions. Before writing code or selecting frameworks, our technical consultants thoroughly analyze your operational bottlenecks, user roles, data flows, and commercial goals. This disciplined discovery process eliminates unnecessary feature bloat, delivering purposeful software that empowers your workforce and satisfies your users.",
-   "From custom enterprise software, workflow automation portals, and cloud-native systems to integrated CRM and ERP architectures, we build secure, maintainable software engineered for real-world resilience. Our development practices prioritize modular microservices, clean APIs, role-based security, and future-proof flexibility, ensuring your digital infrastructure scales seamlessly alongside your business expansion. Based in Jaipur, we work with clients in the city, across India and internationally."
+   "At Gatecode Technologies Pvt. Ltd., we engineer software solutions around the way your organization actually functions. Before writing code or selecting frameworks, our technical consultants thoroughly analyze your operational bottlenecks, user roles, data flows, and commercial goals. This disciplined discovery process eliminates unnecessary feature bloat, delivering purposeful software that helps your workforce and satisfies your users.",
+   "From custom enterprise software, workflow automation portals, and cloud-native systems to integrated CRM and ERP architectures, we build secure, maintainable software engineered for real-world resilience. Our development practices prioritize modular microservices, clean APIs, role-based security, and future-proof flexibility, ensuring your digital infrastructure scales smoothly alongside your business expansion. Based in Jaipur, we work with clients in the city, across India and internationally."
   ],
   "offer": {
    "title": "Our Software Development Services",
@@ -5230,7 +5230,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Enterprise Software Solutions",
-     "desc": "Robust software platforms designed to orchestrate departmental workflows, automate reporting, and boost enterprise productivity."
+     "desc": "Solid software platforms designed to orchestrate departmental workflows, automate reporting, and boost enterprise productivity."
     },
     {
      "title": "CRM & ERP Development",
@@ -5246,7 +5246,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "API & System Integration",
-     "desc": "Secure middleware and API connectors that seamlessly bridge legacy software, external SaaS tools, and payment platforms."
+     "desc": "Secure middleware and API connectors that smoothly bridge legacy software, external SaaS tools, and payment platforms."
     },
     {
      "title": "Software Maintenance & Support",
@@ -5258,12 +5258,12 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "title": "Why Choose Our Software Development Services?",
    "paras": [
     "Off-the-shelf software rarely fits your operational reality. It frequently imposes rigid workflows, exposes your business to recurring per-seat subscription costs, and struggles to integrate with legacy tools. When your operations require distinct logic or data segregation, commercial packages quickly create costly friction.",
-    "At Gatecode Technologies, we take an engineering-first approach. We build software assets that your organization owns entirely. By focusing on scalable database design, clean documentation, robust security protocols, and human-centric interfaces, we ensure your software simplifies daily tasks, delivers actionable visibility, and supports your long-term growth trajectory."
+    "At Gatecode Technologies, we take an engineering-first approach. We build software assets that your organization owns entirely. By focusing on scalable database design, clean documentation, solid security protocols, and human-centric interfaces, we ensure your software simplifies daily tasks, delivers actionable visibility, and supports your long-term growth trajectory."
    ],
    "listTitle": "Key Benefits",
    "list": [
     "Custom-engineered software built around your exact operational workflows.",
-    "Seamless enterprise integration with existing CRMs, ERPs, and APIs.",
+    "Smooth enterprise integration with existing CRMs, ERPs, and APIs.",
     "Scalable cloud architectures engineered to handle expanding user volumes.",
     "Intuitive UI/UX design ensuring effortless team adoption and productivity.",
     "Enterprise-grade security with data encryption and vulnerability audits.",
@@ -5299,7 +5299,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Deployment & SLA-Backed Support",
-     "desc": "We deploy the software into production, conduct comprehensive team onboarding, and deliver ongoing maintenance under SLA agreements."
+     "desc": "We deploy the software into production, conduct complete team onboarding, and deliver ongoing maintenance under SLA agreements."
     }
    ]
   },
@@ -5350,7 +5350,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (7).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., our responsibility to your enterprise extends far beyond initial project launch. Modern software applications exist in an environment of continuous change—operating systems update, third-party APIs evolve, and traffic patterns shift. Without disciplined technical maintenance, applications quickly accumulate technical debt and security risks.",
+   "At Gatecode Technologies Pvt. Ltd., our responsibility to your enterprise extends far beyond initial project launch. Modern software applications exist in an environment of continuous change: operating systems update, third-party APIs evolve, and traffic patterns shift. Without disciplined technical maintenance, applications quickly accumulate technical debt and security risks.",
    "We provide dedicated software stewardship, combining 24/7 uptime monitoring, rapid incident hotfixing, and routine performance tuning. Whether your application was engineered by our team or transferred from a previous agency, our full-stack engineers ensure your codebase remains clean, your database stays optimized, and your digital platform is primed for future technology integration."
   ],
   "offer": {
@@ -5374,7 +5374,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Modern Technology Upgrades",
-     "desc": "Seamless refactoring of outdated frameworks and deprecation migrations to keep codebases modern and future-ready."
+     "desc": "Smooth refactoring of outdated frameworks and deprecation migrations to keep codebases modern and future-ready."
     },
     {
      "title": "Automated Backup & Disaster Recovery",
@@ -5483,7 +5483,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "layers",
   "hero": {
    "title": "Best Business Software Solutions Service In Jaipur",
-   "lead": "We architect intelligent, high-availability software platforms built to handle expanding user loads, automate complex business workflows, and scale seamlessly with your enterprise.",
+   "lead": "We architect intelligent, high-availability software platforms built to handle expanding user loads, automate complex business workflows, and scale smoothly with your enterprise.",
    "image": "/images/Rectangle 228 (5).webp"
   },
   "about": [
@@ -5503,7 +5503,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Intelligent Workflow Automation",
-     "desc": "Custom algorithmic engines and event-driven triggers that streamline operations and eradicate repetitive manual labor."
+     "desc": "Custom algorithmic engines and event-driven triggers that simplify operations and eradicate repetitive manual labor."
     },
     {
      "title": "Elastic Cloud Data Pipelines",
@@ -5539,8 +5539,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "High-concurrency data processing delivering sub-second response times.",
     "Zero downtime during version releases and database migrations.",
     "Automated cloud resource provisioning to reduce infrastructure overhead.",
-    "Robust multi-tenant security layers protecting confidential user data.",
-    "Comprehensive API bridges connecting with legacy business systems."
+    "Solid multi-tenant security layers protecting confidential user data.",
+    "Complete API bridges connecting with legacy business systems."
    ],
    "image": {
     "src": "/images/path.webp",
@@ -5625,14 +5625,14 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   },
   "about": [
    "At Gatecode Technologies Pvt. Ltd., our custom development and system integration services help modern enterprises unify disparate software platforms into a cohesive, high-performing digital ecosystem. When applications operate in isolation, organizations suffer from data silos, manual entry mistakes, and sluggish communication between departments.",
-   "We engineer bespoke applications, middleware solutions, and secure API bridges that seamlessly connect your enterprise resource planning (ERP) platforms, customer relationship management (CRM) software, payment gateways, and proprietary legacy databases. Our solutions prioritize data integrity, bank-grade encryption, and real-time synchronization, allowing your teams to work faster and make better-informed decisions."
+   "We engineer bespoke applications, middleware solutions, and secure API bridges that smoothly connect your enterprise resource planning (ERP) platforms, customer relationship management (CRM) software, payment gateways, and proprietary legacy databases. Our solutions prioritize data integrity, bank-grade encryption, and real-time synchronization, allowing your teams to work faster and make better-informed decisions."
   ],
   "offer": {
    "title": "What our system integration services include",
    "items": [
     {
      "title": "Custom Enterprise Software Engineering",
-     "desc": "Tailor-made business applications designed to solve unique organizational challenges and streamline specialized workflows."
+     "desc": "Tailor-made business applications designed to solve unique organizational challenges and simplify specialized workflows."
     },
     {
      "title": "Enterprise API Design & Gateway Architecture",
@@ -5701,7 +5701,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Sandbox Simulation & Data Validation",
-     "desc": "We conduct comprehensive mock data transfers, load testing, and edge-case failure simulations in secure sandbox environments."
+     "desc": "We conduct complete mock data transfers, load testing, and edge-case failure simulations in secure sandbox environments."
     },
     {
      "title": "Phased Production Rollout",
@@ -5757,12 +5757,12 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "layers",
   "hero": {
    "title": "Best UI/UX Design Company In Jaipur",
-   "lead": "We craft intuitive, conversion-focused user interfaces and research-driven digital experiences that reduce friction, captivate users, and elevate brand loyalty.",
+   "lead": "We craft intuitive, conversion-focused user interfaces and research-driven digital experiences that reduce friction, captivate users, and lift brand loyalty.",
    "image": "/images/Rectangle 228.webp"
   },
   "about": [
    "At Gatecode Technologies Pvt. Ltd., we understand that superior digital product design is a balance of human behavioral psychology, visual elegance, and commercial strategy. A visually striking interface fails if users struggle to complete their tasks, while a functional system with poor aesthetics fails to inspire confidence. We bridge this gap by designing user-centric interfaces rooted in empirical research.",
-   "From enterprise dashboards, fintech portals, and mobile applications to high-converting consumer platforms, our multidisciplinary design team transforms complex operational workflows into natural, effortless interactions. We construct modular design systems, adhere to WCAG accessibility guidelines, and provide pixel-perfect Figma documentation, ensuring a seamless bridge between design and full-stack development."
+   "From enterprise dashboards, fintech portals, and mobile applications to high-converting consumer platforms, our multidisciplinary design team transforms complex operational workflows into natural, effortless interactions. We construct modular design systems, adhere to WCAG accessibility guidelines, and provide pixel-perfect Figma documentation, ensuring a smooth bridge between design and full-stack development."
   ],
   "offer": {
    "title": "Our UI/UX Design Services",
@@ -5810,7 +5810,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "listTitle": "Key Benefits We Deliver",
    "list": [
     "Intuitive user journeys designed to maximize conversion rates.",
-    "Comprehensive Figma design systems for rapid developer handoff.",
+    "Complete Figma design systems for rapid developer handoff.",
     "Strict adherence to WCAG 2.1 accessibility standards.",
     "Data-driven user research eliminating guesswork and friction.",
     "Flawless responsiveness across mobile, tablet, and desktop screens.",
@@ -5898,8 +5898,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., our user interface (UI) design services turn complex digital concepts into clean, visually captivating reality. A great user interface does far more than look appealing—it communicates brand values, establishes immediate user confidence, and guides visitors effortlessly through tasks with clear visual hierarchy.",
-   "Whether you are launching a SaaS web platform, a mobile application, or a consumer-facing website, our UI designers craft comprehensive design systems in Figma. We focus on mathematical grid alignment, WCAG-compliant color contrasts, accessible typography scales, and responsive layouts that look exceptional across smartphones, tablets, and desktop displays."
+   "At Gatecode Technologies Pvt. Ltd., our user interface (UI) design services turn complex digital concepts into clean, visually captivating reality. A great user interface does far more than look appealing. It communicates brand values, establishes immediate user confidence, and guides visitors effortlessly through tasks with clear visual hierarchy.",
+   "Whether you are launching a SaaS web platform, a mobile application, or a consumer-facing website, our UI designers craft complete design systems in Figma. We focus on mathematical grid alignment, WCAG-compliant color contrasts, accessible typography scales, and responsive layouts that look exceptional across smartphones, tablets, and desktop displays."
   ],
   "offer": {
    "title": "What our UI design services include",
@@ -5918,7 +5918,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Figma Design Systems & Tokens",
-     "desc": "Comprehensive, scalable design token systems establishing unified typography, color libraries, and reusable interactive components."
+     "desc": "Complete, scalable design token systems establishing unified typography, color libraries, and reusable interactive components."
     },
     {
      "title": "Interactive Micro-Animations & States",
@@ -5942,7 +5942,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "title": "Why Partner With Us for UI Design?",
    "paras": [
     "First impressions in digital spaces form in milliseconds. If an interface feels dated, visually disjointed, or difficult to scan, users immediately doubt the legitimacy of the product and leave for a competitor.",
-    "At Gatecode Technologies, our visual designers combine artistic mastery with ergonomic design principles. We create interfaces that captivate user attention while simplifying task completion, delivering polished visual assets and comprehensive component systems that make your developers' lives easier."
+    "At Gatecode Technologies, our visual designers combine artistic mastery with ergonomic design principles. We create interfaces that captivate user attention while simplifying task completion, delivering polished visual assets and complete component systems that make your developers' lives easier."
    ],
    "listTitle": "The Value We Bring to Your Project",
    "list": [
@@ -5950,7 +5950,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Pixel-perfect Figma design systems for rapid development.",
     "Strict compliance with WCAG color contrast standards.",
     "Responsive layouts optimized for all viewport dimensions.",
-    "Seamless collaboration between designers and frontend developers.",
+    "Smooth collaboration between designers and frontend developers.",
     "Clear visual hierarchy guiding users effortlessly to conversions."
    ],
    "image": {
@@ -5971,7 +5971,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Component Architecture",
-     "desc": "We construct core UI building blocks—buttons, input fields, cards, and modal dialogs—within structured auto-layout frames."
+     "desc": "We construct core UI building blocks (buttons, input fields, cards, and modal dialogs) within structured auto-layout frames."
     },
     {
      "title": "High-Fidelity Screen Design",
@@ -6035,7 +6035,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., we deliver comprehensive user research and behavioral analysis services that replace assumptions with validated human insight. Successful digital products are built on a thorough understanding of who your users are, the tasks they need to accomplish, and the roadblocks they encounter along the way. Our research team combines generative discovery methods—including structured 1-on-1 user interviews, field observation, and contextual inquiry—with evaluative testing, quantitative product analytics, heuristic assessments, and conversion funnel analysis. By translating raw behavioral data into actionable design priorities, customer journey maps, and evidence-backed product roadmaps, we empower engineering, design, and product teams to make confident decisions that measurably increase user adoption, customer satisfaction, and long-term retention."
+   "At Gatecode Technologies Pvt. Ltd., we deliver complete user research and behavioral analysis services that replace assumptions with validated human insight. Successful digital products are built on a thorough understanding of who your users are, the tasks they need to accomplish, and the roadblocks they encounter along the way. Our research team combines generative discovery methods (including structured 1-on-1 user interviews, field observation, and contextual inquiry) with evaluative testing, quantitative product analytics, heuristic assessments, and conversion funnel analysis. By translating raw behavioral data into actionable design priorities, customer journey maps, and evidence-backed product roadmaps, we help engineering, design, and product teams to make confident decisions that measurably increase user adoption, customer satisfaction, and long-term retention."
   ],
   "offer": {
    "title": "What our user research services include",
@@ -6170,8 +6170,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228.webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., our user experience (UX) design methodology is rooted in cognitive ergonomics, behavioral research, and commercial strategy. A truly successful digital product doesn't just look appealing—it feels completely effortless to navigate, guiding users to their goals with zero cognitive fatigue.",
-   "We dive deep into target user mental models, operational pain points, and task complexities. From structured user interviews and card sorting to comprehensive user journey mapping and iterative usability testing, we systematically eradicate friction points. The result is an intuitive digital architecture that drives higher task completion, builds customer trust, and elevates overall product retention."
+   "At Gatecode Technologies Pvt. Ltd., our user experience (UX) design methodology is rooted in cognitive ergonomics, behavioral research, and commercial strategy. A truly successful digital product doesn't just look appealing. It feels completely effortless to navigate, guiding users to their goals with zero cognitive fatigue.",
+   "We dive deep into target user mental models, operational pain points, and task complexities. From structured user interviews and card sorting to complete user journey mapping and iterative usability testing, we systematically eradicate friction points. The result is an intuitive digital architecture that drives higher task completion, builds customer trust, and lifts overall product retention."
   ],
   "offer": {
    "title": "What our UX design services include",
@@ -6213,8 +6213,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "why": {
    "title": "Why Partner With Us for UX Design?",
    "paras": [
-    "The most effective user experience is invisible—it empowers users to complete their objectives effortlessly without second-guessing where to click. When digital products rely on assumptions instead of research, users experience friction, abandon shopping carts, and leave negative feedback.",
-    "At Gatecode Technologies, we replace guesswork with empirical research. By combining behavioral psychology, ergonomic heuristics, and continuous usability testing, we design streamlined digital pathways that turn complex user requirements into delightful, intuitive experiences that drive sustained business growth."
+    "The most effective user experience is invisible. It helps users to complete their objectives effortlessly without second-guessing where to click. When digital products rely on assumptions instead of research, users experience friction, abandon shopping carts, and leave negative feedback.",
+    "At Gatecode Technologies, we replace guesswork with empirical research. By combining behavioral psychology, ergonomic heuristics, and continuous usability testing, we design simpler digital pathways that turn complex user requirements into delightful, intuitive experiences that drive sustained business growth."
    ],
    "listTitle": "The Real Value We Bring to Your Product",
    "list": [
@@ -6223,7 +6223,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Data-backed design decisions rooted in actual user testing.",
     "Intuitive information architecture that reduces customer support tickets.",
     "Universal accessibility adhering to international WCAG standards.",
-    "Comprehensive UX specifications ready for development execution."
+    "Complete UX specifications ready for development execution."
    ],
    "image": {
     "src": "/images/path.webp",
@@ -6255,7 +6255,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Iteration & Technical Specification",
-     "desc": "We refine workflows based on usability findings and provide comprehensive UX design documentation to engineering teams."
+     "desc": "We refine workflows based on usability findings and provide complete UX design documentation to engineering teams."
     }
    ]
   },
@@ -6359,7 +6359,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Significant reduction in costly development rework and scope creep.",
     "Interactive clickable models for investor and stakeholder alignment.",
     "Early identification of usability bottlenecks through rapid prototyping.",
-    "Responsive screen wireframes tailored for mobile, tablet, and desktop.",
+    "Responsive screen wireframes built for mobile, tablet, and desktop.",
     "Clean Figma specifications accelerating frontend engineering velocity."
    ],
    "image": {
@@ -6440,7 +6440,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "browser",
   "hero": {
    "title": "Web Development Services",
-   "lead": "We engineer high-performance, secure, and responsive web solutions tailored to your business goals, delivering intuitive digital experiences that engage audiences, making us the best website development company in Jaipur.",
+   "lead": "We engineer high-performance, secure, and responsive web solutions built around your business goals, delivering intuitive digital experiences that engage audiences, making us the best website development company in Jaipur.",
    "image": "/images/digitalbg1.webp"
   },
   "about": [
@@ -6454,7 +6454,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "items": [
     {
      "title": "Custom Website Development",
-     "desc": "Tailored web architectures built from scratch with clean, maintainable code matching your exact operational workflows and brand identity."
+     "desc": "Custom web architectures built from scratch with clean, maintainable code matching your exact operational workflows and brand identity."
     },
     {
      "title": "Responsive Web Design",
@@ -6462,7 +6462,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "E-Commerce Development",
-     "desc": "High-converting online storefronts with streamlined checkout flows, multi-gateway payment integrations, and robust inventory management."
+     "desc": "High-converting online storefronts with simpler checkout flows, multi-gateway payment integrations, and solid inventory management."
     },
     {
      "title": "CMS Development",
@@ -6478,7 +6478,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "API & System Integration",
-     "desc": "Seamless connections between your web platform and third-party tools, ERPs, CRM software, and payment infrastructure."
+     "desc": "Smooth connections between your web platform and third-party tools, ERPs, CRM software, and payment infrastructure."
     },
     {
      "title": "Website Maintenance & Support",
@@ -6490,15 +6490,15 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "title": "Why Choose the Best Website Development Company in Jaipur?",
    "paras": [
     "Off-the-shelf templates and rigid site builders often fall short when your business reaches scale. They introduce unnecessary code bloat, restrictive plugin dependencies, performance bottlenecks, and security vulnerabilities that hinder user experience and conversion rates.",
-    "At Gatecode Technologies, our position as the best website development company in Jaipur means our engineering methodology centers on precision, scalability, and business outcomes. Having engineered bespoke web solutions for enterprises across diverse sectors—including e-commerce, fintech, manufacturing, healthcare, and education—we construct custom architectures engineered for speed, search visibility, and seamless third-party integrations."
+    "At Gatecode Technologies, our position as the best website development company in Jaipur means our engineering methodology centers on precision, scalability, and business outcomes. Having engineered bespoke web solutions for enterprises across diverse sectors, including e-commerce, fintech, manufacturing, healthcare, and education, we construct custom architectures engineered for speed, search visibility, and smooth third-party integrations."
    ],
    "listTitle": "Key Benefits",
    "list": [
-    "Bespoke, clean-code architecture tailored to your business model.",
+    "Bespoke, clean-code architecture built around your business model.",
     "Lightning-fast loading speeds optimized for Core Web Vitals.",
     "Search-engine-friendly structure with semantic HTML and schema markup.",
     "Responsive, mobile-first design ensuring smooth usability on every screen.",
-    "Robust security protocols with SSL, data encryption, and vulnerability defense.",
+    "Solid security protocols with SSL, data encryption, and vulnerability defense.",
     "Scalable cloud infrastructure built to handle sustained traffic growth."
    ],
    "image": {
@@ -6527,7 +6527,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Full-Stack Engineering & Integration",
-     "desc": "Our developers write clean, modular frontend and backend code, seamlessly integrating APIs, databases, payment systems, and CMS controls."
+     "desc": "Our developers write clean, modular frontend and backend code, smoothly integrating APIs, databases, payment systems, and CMS controls."
     },
     {
      "title": "Rigorous QA & Performance Testing",
@@ -6583,11 +6583,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
   "shape": "layers",
   "hero": {
    "title": "Best WordPress Website Development Services In Jaipur",
-   "lead": "We build flexible, scalable, and intuitive CMS websites that empower marketing teams to publish dynamic content effortlessly while maintaining top-tier security and performance.",
+   "lead": "We build flexible, scalable, and intuitive CMS websites that help marketing teams to publish dynamic content effortlessly while maintaining top-tier security and performance.",
    "image": "/images/Rectangle 228 (21).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., our CMS website development services are engineered to give businesses complete control over their digital content without compromising site speed or architectural stability. Whether you require a high-speed headless CMS, an enterprise-grade WordPress setup, or a custom administrative portal, we build platforms tailored to your editorial workflows.",
+   "At Gatecode Technologies Pvt. Ltd., our CMS website development services are engineered to give businesses complete control over their digital content without compromising site speed or architectural stability. Whether you require a high-speed headless CMS, an enterprise-grade WordPress setup, or a custom administrative portal, we build platforms built around your editorial workflows.",
    "We eliminate reliance on bloated commercial page builders by engineering clean, modular themes and customized admin dashboards. Every CMS platform we deliver focuses on mobile responsiveness, swift database queries, structured metadata for search visibility, and granular role-based permissions, allowing marketing teams to create, edit, and publish content with total confidence."
   ],
   "offer": {
@@ -6607,7 +6607,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Dynamic E-Commerce CMS Integrations",
-     "desc": "Seamless CMS store configurations with WooCommerce, Shopify, or custom platforms for streamlined catalog and order management."
+     "desc": "Smooth CMS store configurations with WooCommerce, Shopify, or custom platforms for simpler catalog and order management."
     },
     {
      "title": "Custom Plugin & API Development",
@@ -6640,7 +6640,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     "Granular role-based user permissions and editorial approval workflows.",
     "High-speed page performance optimized for Core Web Vitals.",
     "Automated SEO metadata, structured data, and clean canonical URLs.",
-    "Robust security protocols with regular automated database backups."
+    "Solid security protocols with regular automated database backups."
    ],
    "image": {
     "src": "/images/path.webp",
@@ -6724,8 +6724,8 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "image": "/images/Rectangle 228 (20).webp"
   },
   "about": [
-   "At Gatecode Technologies Pvt. Ltd., our custom website development services focus on building digital solutions that mirror your exact operational requirements and brand identity. Rather than forcing your business into rigid off-the-shelf templates or generic page builders, we engineer tailored architectures from the ground up, ensuring every feature serves a distinct commercial purpose.",
-   "Our engineering approach unites intuitive UI/UX design with robust full-stack development, delivering fast load times, seamless responsiveness across devices, and airtight security. Whether you are creating a modern corporate platform, a customer portal, or an intricate web application, we build scalable digital assets designed to perform reliably and adapt to your future growth."
+   "At Gatecode Technologies Pvt. Ltd., our custom website development services focus on building digital solutions that mirror your exact operational requirements and brand identity. Rather than forcing your business into rigid off-the-shelf templates or generic page builders, we engineer custom architectures from the ground up, ensuring every feature serves a distinct commercial purpose.",
+   "Our engineering approach unites intuitive UI/UX design with solid full-stack development, delivering fast load times, smooth responsiveness across devices, and airtight security. Whether you are creating a modern corporate platform, a customer portal, or an intricate web application, we build scalable digital assets designed to perform reliably and adapt to your future growth."
   ],
   "offer": {
    "title": "What our custom website development services include",
@@ -6736,11 +6736,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Mobile-First Responsive Engineering",
-     "desc": "Fluid responsive layouts optimized for all viewport dimensions, ensuring intuitive navigation and seamless usability across all modern mobile and desktop devices."
+     "desc": "Fluid responsive layouts optimized for all viewport dimensions, ensuring intuitive navigation and smooth usability across all modern mobile and desktop devices."
     },
     {
      "title": "Modern Frontend Architecture",
-     "desc": "Fast, accessible interfaces built with cutting-edge frameworks like React and Next.js, ensuring instantaneous page loads and flawless interactions."
+     "desc": "Fast, accessible interfaces built with modern frameworks like React and Next.js, ensuring instantaneous page loads and flawless interactions."
     },
     {
      "title": "Robust Backend & Database Systems",
@@ -6752,11 +6752,11 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Enterprise Security & Data Protection",
-     "desc": "Robust security configurations including automated SSL, cross-site scripting prevention, secure authentication, and active vulnerability safeguards."
+     "desc": "Solid security configurations including automated SSL, cross-site scripting prevention, secure authentication, and active vulnerability safeguards."
     },
     {
      "title": "Custom API & System Integration",
-     "desc": "Seamless data connectivity linking your custom web platform with CRMs, ERP solutions, payment gateways, and third-party SaaS tools."
+     "desc": "Smooth data connectivity linking your custom web platform with CRMs, ERP solutions, payment gateways, and third-party SaaS tools."
     },
     {
      "title": "Lifecycle Maintenance & Support",
@@ -6768,16 +6768,16 @@ export const SERVICE_DOCS: ServiceDoc[] = [
    "title": "Why Choose Custom Website Development?",
    "paras": [
     "Generic templates and commercial theme packages often introduce unnecessary scripts, restrictive layouts, and severe performance bottlenecks that impede search visibility and frustrate visitors. When your business needs unique functionality or distinctive brand presentation, pre-packaged solutions quickly become a liability.",
-    "At Gatecode Technologies, we deliver custom web development that offers total technical freedom. Every module, interface component, and database interaction is engineered specifically for your operational ecosystem, delivering optimal efficiency, superior security, and seamless scalability as your traffic and customer base expand."
+    "At Gatecode Technologies, we deliver custom web development that offers total technical freedom. Every module, interface component, and database interaction is engineered specifically for your operational ecosystem, delivering optimal efficiency, superior security, and smooth scalability as your traffic and customer base expand."
    ],
    "listTitle": "Key Benefits",
    "list": [
     "100% custom codebase free from redundant plugins and template bloat.",
-    "Tailored UI/UX journeys designed to maximize user conversion rates.",
+    "Custom UI/UX journeys designed to maximize user conversion rates.",
     "Sub-second page load times optimized for Google Core Web Vitals.",
     "Granular security controls with encrypted data transmissions.",
     "Flexible modular architecture ready to scale with business growth.",
-    "Seamless integration with existing CRM, ERP, and payment platforms."
+    "Clean integration with existing CRM, ERP, and payment platforms."
    ],
    "image": {
     "src": "/images/path.webp",
@@ -6801,7 +6801,7 @@ export const SERVICE_DOCS: ServiceDoc[] = [
     },
     {
      "title": "Agile Full-Stack Development",
-     "desc": "Our engineering team builds modular, clean frontend and backend code, implementing robust database structures and secure API connections."
+     "desc": "Our engineering team builds modular, clean frontend and backend code, implementing solid database structures and secure API connections."
     },
     {
      "title": "Comprehensive Quality Assurance",

@@ -2462,6 +2462,16 @@ html:not(.gc-js) .fl-caps__viewport,
   display: none;
 }
 .pt-burn[data-on='true'] { display: block; pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) {
-  .pt-burn { display: none !important; }
+/* reduced motion: a short fade instead of the fire */
+.pt-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #071120;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.16s ease, visibility 0s linear 0.26s;
 }
+.pt-fade[data-on='in'] { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.16s ease; }
+.pt-fade[data-on='out'] { opacity: 0; visibility: visible; transition: opacity 0.22s ease; }

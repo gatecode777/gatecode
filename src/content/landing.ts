@@ -24,7 +24,7 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
     shape: 'browser',
     badge: 'Custom website development',
     title: 'Websites that turn visitors into paying customers',
-    lead: 'We design and build ultra-fast, high-converting custom websites engineered for growing businesses. No generic templates — pure performance, Google PageSpeed 95+, and revenue-focused UX design.',
+    lead: 'We design and build ultra-fast, high-converting custom websites engineered for growing businesses. No generic templates. Pure performance, Google PageSpeed 95+, and revenue-focused UX design.',
     whatsapp: wa('Hello Gatecode Team, I would like to discuss a new website development project.'),
     howLabel: 'How we build sites',
     services: {
@@ -33,7 +33,7 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
       sub: 'We specialize strictly in web design and development. From custom corporate sites to e-commerce, every page is built for speed, SEO ranking, and conversion.',
       items: [
         { title: 'Business Websites', desc: 'Bespoke corporate websites engineered to establish authority, present services clearly, and turn traffic into high-value client leads.' },
-        { title: 'E-Commerce Websites', desc: 'High-converting storefronts built with seamless inventory navigation, fast checkout flows, and frictionless payment processing.' },
+        { title: 'E-Commerce Websites', desc: 'High-converting storefronts built with smooth inventory navigation, fast checkout flows, and frictionless payment processing.' },
         { title: 'Website Redesign', desc: 'Transform slow, outdated sites into modern, high-speed growth engines with overhauled UX, zero SEO loss, and instant mobile responsiveness.' },
         { title: 'Landing Pages', desc: 'Single-purpose marketing pages built specifically for ad campaigns, product launches, and lead capture with distraction-free user flows.' },
         { title: 'SEO & Performance', desc: 'Lighthouse 95+ speed optimization, clean semantic HTML schema, asset compression, and technical SEO structure for top Google rankings.' },
@@ -43,12 +43,12 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
     process: {
       eyebrow: 'Our process',
       title: 'Our 4-step high-performance process',
-      sub: 'We follow a streamlined, outcome-driven process to design, code, and deploy websites that outperform your competition.',
+      sub: 'We follow a simpler, outcome-driven process to design, code, and deploy websites that outperform your competition.',
       steps: [
-        { title: 'Strategy & Funnel Mapping', desc: 'We analyze your target market, user search intent, and customer journey to build a site map tailored for high lead conversion.' },
+        { title: 'Strategy & Funnel Mapping', desc: 'We analyze your target market, user search intent, and customer journey to build a site map built for high lead conversion.' },
         { title: 'Custom UI/UX Prototyping', desc: 'Bespoke visual design built around your brand identity. Zero generic page builders or clunky pre-made themes.' },
         { title: 'Sub-Second Web Coding', desc: 'Hand-crafted code built on modern web standards (Next.js/HTML5) delivering lightning 0.4s load times and 98+ PageSpeed scores.' },
-        { title: 'SEO Schema & Launch', desc: 'Rigorous Core Web Vitals audit, full technical SEO tagging, mobile QA testing, and seamless cloud server deployment with zero downtime.' },
+        { title: 'SEO Schema & Launch', desc: 'Rigorous Core Web Vitals audit, full technical SEO tagging, mobile QA testing, and smooth cloud server deployment with zero downtime.' },
       ],
     },
     compare: {
@@ -85,7 +85,7 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
     services: {
       eyebrow: 'Mobile engineering services',
       title: 'Full-lifecycle app solutions',
-      sub: 'From initial product architecture to app store deployment, we build high-performing mobile apps tailored for iOS & Android.',
+      sub: 'From initial product architecture to app store deployment, we build high-performing mobile apps built for iOS & Android.',
       items: [
         { title: 'iOS Native Apps', desc: 'Swift & SwiftUI native iOS apps engineered for Apple ecosystem integration, Face ID, Apple Pay, and iPad optimization.' },
         { title: 'Android Native Apps', desc: 'Kotlin native Android applications optimized for hardware acceleration, background services, and diverse screen sizes.' },
@@ -133,15 +133,15 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
     shape: 'hub',
     badge: 'Custom CRM & enterprise software',
     title: 'Enterprise software built around your business workflow',
-    lead: 'We engineer custom CRM systems, ERP platforms, and bespoke enterprise software that replace generic SaaS tools. 100% tailored to your data, workflows, and team — zero bloat, full control.',
+    lead: 'We engineer custom CRM systems, ERP platforms, and bespoke enterprise software that replace generic SaaS tools. 100% built around your data, workflows, and team, with zero bloat and full control.',
     whatsapp: wa('Hello Gatecode Team, I would like to discuss a custom CRM / enterprise software project.'),
     howLabel: 'How we build software',
     services: {
       eyebrow: 'Enterprise software services',
       title: 'Custom systems built for operational efficiency',
-      sub: 'We build enterprise-grade software that replaces fragmented SaaS subscriptions with a single, unified system — tailored entirely to your business logic and data structure.',
+      sub: 'We build enterprise-grade software that replaces fragmented SaaS subscriptions with a single, unified system built entirely around your business logic and data structure.',
       items: [
-        { title: 'Custom CRM Systems', desc: 'Full-featured customer relationship management platforms with pipeline management, automated follow-ups, lead scoring, and territory assignment — designed around your sales cycle.' },
+        { title: 'Custom CRM Systems', desc: 'Full-featured customer relationship management platforms with pipeline management, automated follow-ups, lead scoring, and territory assignment, designed around your sales cycle.' },
         { title: 'ERP & Inventory Software', desc: 'Integrated enterprise resource planning with stock control, multi-location warehouse management, purchase order automation, and real-time financial tracking.' },
         { title: 'Business Process Automation', desc: 'Eliminate manual workflows with intelligent automation for approvals, notifications, document generation, task routing, and multi-step process triggers.' },
         { title: 'Analytics & BI Dashboards', desc: 'Interactive business intelligence dashboards with real-time KPI tracking, custom reports, revenue forecasting, and drill-down data visualization built for decision makers.' },
@@ -174,8 +174,8 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
     },
     contact: {
       title: 'Ready to build a custom software system?',
-      sub: 'Skip long inquiry forms. Talk directly with our senior software architect on WhatsApp or phone — get a free scope assessment.',
-      reach: 'From single-module CRM tools to full enterprise ERP platforms — we have built it all and can build yours.',
+      sub: 'Skip long inquiry forms. Talk directly with our senior software architect on WhatsApp or phone and get a free scope assessment.',
+      reach: 'From single-module CRM tools to full enterprise ERP platforms, we have built it all and can build yours.',
     },
     service: {
       name: 'Custom CRM & Enterprise Software Development',
@@ -188,7 +188,7 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
     shape: 'shield',
     badge: 'Technology & connected banking',
     title: 'Powering banks & NBFCs with next-gen tech infrastructure',
-    lead: 'We build custom core banking systems, digital lending platforms, payment gateway integrations, and connected financial APIs for banks, NBFCs, fintechs, and cooperative societies — RBI-compliant and secure.',
+    lead: 'We build custom core banking systems, digital lending platforms, payment gateway integrations, and connected financial APIs for banks, NBFCs, fintechs, and cooperative societies, RBI-compliant and secure.',
     whatsapp: wa('Hello Gatecode Team, I would like to discuss a technology / connected banking services project.'),
     howLabel: 'See how we build',
     segments: {
@@ -200,7 +200,7 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
       title: 'End-to-end financial technology solutions',
       sub: 'From core banking modernization to real-time connected APIs, we engineer secure financial technology infrastructure purpose-built for Indian banking regulations and high-volume transaction environments.',
       items: [
-        { title: 'Core Banking System', desc: 'Custom-built core banking platforms for cooperative banks, NBFCs, and microfinance institutions — covering account management, loan origination, GL ledger, and daily batch processing.' },
+        { title: 'Core Banking System', desc: 'Custom-built core banking platforms for cooperative banks, NBFCs, and microfinance institutions, covering account management, loan origination, GL ledger, and daily batch processing.' },
         { title: 'Connected Banking APIs', desc: 'NPCI-standard API integration for UPI, NACH, IMPS, NEFT, RTGS, and Aadhaar eKYC. Connect your banking stack to national payment infrastructure with real-time settlement handling.' },
         { title: 'Digital Lending Platform', desc: 'End-to-end digital loan origination systems with bureau integrations (CIBIL, Experian), automated credit scoring, e-sign via Aadhaar, and real-time disbursement workflows.' },
         { title: 'KYC & Compliance Tech', desc: 'Automated Aadhaar OTP eKYC, Video KYC (V-KYC), PAN validation, and AML/CFT monitoring dashboards, with RBI KYC Master Direction requirements built into your onboarding flow.' },
@@ -215,7 +215,7 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
         { title: 'RBI Guidelines', desc: 'IT Framework for Banks, IS Audit, Cybersecurity Policy' },
         { title: 'PCI-DSS', desc: 'Payment card industry data security standard compliance' },
         { title: 'KYC Master Direction', desc: 'Aadhaar eKYC, V-KYC, CERSAI, CKYCR integration' },
-        { title: 'Data Localisation', desc: 'All payment data stored in India — RBI data residency compliant' },
+        { title: 'Data Localisation', desc: 'All payment data stored in India, as RBI data residency rules require' },
       ],
     },
     process: {
@@ -235,7 +235,7 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
       them: 'Off-the-shelf CBS',
       rows: [
         ['Regulatory Customization', 'Generic modules, slow RBI updates', 'Built to your exact RBI circular'],
-        ['NPCI / UPI Integration', 'Expensive licensed middleware', 'Direct NPCI API — zero middleman'],
+        ['NPCI / UPI Integration', 'Expensive licensed middleware', 'Direct NPCI API, no middleman'],
         ['Licensing Cost', '₹20L–₹2Cr/year per module', 'One-time build, no recurring license'],
         ['Data Ownership', 'Vendor-hosted, data lock-in risk', 'Your servers, your 100% data control'],
         ['Custom Loan Products', 'Restricted to vendor product catalogue', 'Any product, any interest model'],
@@ -243,8 +243,8 @@ export const LANDING: Record<LandingDoc['key'], LandingDoc> = {
     },
     contact: {
       title: 'Ready to modernize your financial infrastructure?',
-      sub: 'Talk directly to our banking technology architect — get a free compliance gap assessment and project roadmap.',
-      reach: 'Whether you are an NBFC, cooperative bank, microfinance institution, or fintech startup — we deliver banking tech at every scale.',
+      sub: 'Talk directly to our banking technology architect and get a free compliance gap assessment and project roadmap.',
+      reach: 'Whether you are an NBFC, cooperative bank, microfinance institution, or fintech startup, we deliver banking tech at every scale.',
     },
     service: {
       name: 'Technology & Connected Banking Solutions',

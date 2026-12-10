@@ -10,7 +10,7 @@ export default function FlowIntro() {
         </div>
         <div className="fl-intro__meta">
           <span>Gatecode Technologies</span>
-          <span>Jaipur — India</span>
+          <span>Jaipur, India</span>
         </div>
       </div>
     </div>

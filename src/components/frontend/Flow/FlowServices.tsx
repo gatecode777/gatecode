@@ -9,7 +9,7 @@ const services = [
     link: '/services/web-development',
     image: '/images/pexels-mizunokozuki-12899156.webp',
     alt: 'Professional website development services and coding',
-    desc: 'Custom software, cloud infrastructure, web & app development tailored to your business.',
+    desc: 'Custom software, cloud infrastructure, web & app development built around your business.',
     tags: ['Websites', 'Web apps', 'Cloud'],
   },
   {
@@ -68,7 +68,7 @@ export default function FlowServices() {
             <Words text="Five service lines, one trusted partner." accent={[0, 1, 2]} />
           </h2>
           <p className="fl-services__sub" data-reveal style={{ '--d': 120 } as CSSVars}>
-            Choose what you need — or let us run it all.
+            Choose what you need, or let us run it all.
           </p>
         </header>
 

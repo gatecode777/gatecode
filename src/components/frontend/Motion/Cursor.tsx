@@ -34,6 +34,11 @@ export default function Cursor() {
     let mag: HTMLElement | null = null;
     let magRect: DOMRect | null = null;
 
+    // soft spotlight that follows the pointer across cards and images (see Motion.css)
+    const SPOT =
+      '.pg-card, .pg-why__card, .pg-track__card, .pg-pair__card, .pg-mcards__item, .pg-ind__tile, .wk-card__media, .bl-tile__media, .sl-media';
+    let spot: HTMLElement | null = null;
+
     const loop = (t: number) => {
       raf = 0;
       const dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60;
@@ -71,6 +76,12 @@ export default function Cursor() {
       }
       kick();
 
+      if (spot) {
+        const r = spot.getBoundingClientRect();
+        spot.style.setProperty('--mx', `${(mx - r.left).toFixed(0)}px`);
+        spot.style.setProperty('--my', `${(my - r.top).toFixed(0)}px`);
+      }
+
       if (mag && !magRect) magRect = mag.getBoundingClientRect();
       if (mag && magRect) {
         const cx = magRect.left + magRect.width / 2;
@@ -83,6 +94,7 @@ export default function Cursor() {
     const onOver = (e: PointerEvent) => {
       const t = e.target as Element | null;
       setHover(t);
+      spot = (t?.closest?.(SPOT) as HTMLElement | null) || null;
       const m = (t?.closest?.('[data-magnetic]') as HTMLElement | null) || null;
       if (m !== mag) {
         if (mag) mag.style.translate = '';

@@ -58,12 +58,12 @@ export const CITIES: CityDoc[] = [
     hero: {
       eyebrow: 'Jaipur · our home office',
       title: 'IT company in Jaipur for software, web & app development',
-      lead: 'Gatecode Technologies is based in Mansarovar, Jaipur. We build custom software, websites and mobile apps for Jaipur businesses — and you can walk into our office to talk it through.',
+      lead: 'Gatecode Technologies is based in Mansarovar, Jaipur. We build custom software, websites and mobile apps for Jaipur businesses, and you can walk into our office to talk it through.',
     },
     intro: {
       title: 'Built in Jaipur, for the way Jaipur does business.',
       paras: [
-        'Jaipur runs on businesses that mix tradition with trade: jewellers and gem exporters, heritage hotels, handicraft and textile houses, coaching institutes, real-estate developers and a fast-growing set of manufacturers around Sitapura and Mahindra World City. Most of them now sell, book and hire online — and most have outgrown spreadsheets, WhatsApp groups and template websites.',
+        'Jaipur runs on businesses that mix tradition with trade: jewellers and gem exporters, heritage hotels, handicraft and textile houses, coaching institutes, real-estate developers and a fast-growing set of manufacturers around Sitapura and Mahindra World City. Most of them now sell, book and hire online, and most have outgrown spreadsheets, WhatsApp groups and template websites.',
         'That is the work we do every day from our office at 412, Sumer Nagar, Mansarovar: [software that replaces manual processes](/services/software-development), [websites that bring in enquiries](/services/web-development), and [mobile apps](/services/mobile-app-development) your customers actually keep. Because we are local, we can sit with your team, see how orders, stock or bookings really move, and build around that.',
       ],
     },
@@ -74,7 +74,7 @@ export const CITIES: CityDoc[] = [
         {
           title: 'Custom software & ERP',
           href: SW,
-          desc: 'Order, stock, production and billing systems for Jaipur manufacturers, exporters and traders — GST-ready and built around how your team already works.',
+          desc: 'Order, stock, production and billing systems for Jaipur manufacturers, exporters and traders, GST-ready and built around how your team already works.',
           points: ['Inventory & order management', 'Export documentation workflows', 'CRM for real-estate and education leads', 'Tally / Zoho integration'],
         },
         {
@@ -99,7 +99,7 @@ export const CITIES: CityDoc[] = [
     },
     industries: {
       title: 'Industries we know in Jaipur',
-      sub: 'The businesses that make up the city — and the software each of them tends to need.',
+      sub: 'The businesses that make up the city, and the software each of them tends to need.',
       items: [
         { title: 'Gems & jewellery', desc: 'Catalogue sites, B2B ordering portals and stock tracking for showrooms and exporters.' },
         { title: 'Hotels & heritage tourism', desc: 'Direct-booking websites, tour packages and guest messaging that reduce OTA commissions.' },
@@ -112,8 +112,8 @@ export const CITIES: CityDoc[] = [
     meet: {
       title: 'Meet us at the office, or we come to you.',
       paras: [
-        'Our team works from Mansarovar. Drop in during office hours, or we visit you anywhere in the city — C-Scheme, Malviya Nagar, Vaishali Nagar, Jagatpura, Sitapura or Mahindra World City.',
-        'We also work with businesses across Rajasthan — Jodhpur, Udaipur, Kota, Ajmer and Bikaner — over video calls, with visits for kick-offs and handovers.',
+        'Our team works from Mansarovar. Drop in during office hours, or we visit you anywhere in the city: C-Scheme, Malviya Nagar, Vaishali Nagar, Jagatpura, Sitapura or Mahindra World City.',
+        'We also work with businesses across Rajasthan (Jodhpur, Udaipur, Kota, Ajmer and Bikaner) over video calls, with visits for kick-offs and handovers.',
       ],
       listTitle: 'Working with us in Jaipur',
       list: [
@@ -137,7 +137,7 @@ export const CITIES: CityDoc[] = [
     faqs: [
       {
         question: 'Where is Gatecode Technologies located in Jaipur?',
-        answer: 'Our office is at 412, Sumer Nagar, Mansarovar, Jaipur, Rajasthan 302020. You are welcome to visit during office hours — Monday to Friday 9 AM to 6 PM and Saturday 10 AM to 2 PM.',
+        answer: 'Our office is at 412, Sumer Nagar, Mansarovar, Jaipur, Rajasthan 302020. You are welcome to visit during office hours: Monday to Friday 9 AM to 6 PM and Saturday 10 AM to 2 PM.',
       },
       {
         question: 'Do you build websites and software for small businesses in Jaipur?',
@@ -180,7 +180,7 @@ export const CITIES: CityDoc[] = [
     hero: {
       eyebrow: 'Delhi · served from Jaipur',
       title: 'Software development for Delhi businesses',
-      lead: 'Custom software, websites and apps for Delhi companies — built by our team in Jaipur, about an hour away by air, with meetings in Delhi whenever you need them.',
+      lead: 'Custom software, websites and apps for Delhi companies, built by our team in Jaipur, about an hour away by air, with meetings in Delhi whenever you need them.',
     },
     intro: {
       title: 'Delhi trades, teaches and treats at scale. The software should keep up.',
@@ -196,7 +196,7 @@ export const CITIES: CityDoc[] = [
         {
           title: 'B2B ordering & distribution software',
           href: SW,
-          desc: 'Let retailers and dealers order online, see live stock and pay outstanding dues — instead of calling your counter.',
+          desc: 'Let retailers and dealers order online, see live stock and pay outstanding dues instead of calling your counter.',
           points: ['Dealer and retailer portals', 'Live stock and price lists', 'GST invoicing and e-way bills', 'Outstanding and credit tracking'],
         },
         {
@@ -214,7 +214,7 @@ export const CITIES: CityDoc[] = [
         {
           title: 'Performance marketing',
           href: DM,
-          desc: 'Search and social campaigns aimed at enquiries you can measure — with landing pages built to convert.',
+          desc: 'Search and social campaigns aimed at enquiries you can measure, with landing pages built to convert.',
           points: ['Google Ads and Meta ads', 'Landing pages', 'Local SEO across Delhi NCR', 'Monthly reporting'],
         },
       ],
@@ -235,7 +235,7 @@ export const CITIES: CityDoc[] = [
       title: 'A Jaipur team, a short trip from Delhi.',
       paras: [
         'We do not have a Delhi office, and we will not pretend to. What we do have is a team that works your hours, speaks your language, and is roughly an hour’s flight or a few hours’ drive along NH48 away.',
-        'Day to day, work runs on video calls, a shared project board and a demo every sprint. For kick-off workshops, important reviews and launch days, our project lead comes to you — Connaught Place, Nehru Place, Okhla or wherever your team sits. For longer engagements we can station team members on-site.',
+        'Day to day, work runs on video calls, a shared project board and a demo every sprint. For kick-off workshops, important reviews and launch days, our project lead comes to you: Connaught Place, Nehru Place, Okhla or wherever your team sits. For longer engagements we can station team members on-site.',
       ],
       listTitle: 'How we work with Delhi clients',
       list: [
@@ -271,7 +271,7 @@ export const CITIES: CityDoc[] = [
       },
       {
         question: 'Is it risky to hire a development team outside Delhi?',
-        answer: 'Not with the right process. You get a fixed scope, a demo every two weeks, access to the project board, an NDA on request and a single point of contact — so you always know where the project stands.',
+        answer: 'Not with the right process. You get a fixed scope, a demo every two weeks, access to the project board, an NDA on request and a single point of contact, so you always know where the project stands.',
       },
       {
         question: 'Can you help us rank in Delhi NCR searches?',
@@ -302,23 +302,23 @@ export const CITIES: CityDoc[] = [
     hero: {
       eyebrow: 'Gurugram · served from Jaipur',
       title: 'Software & app development for Gurugram teams',
-      lead: 'Product engineering, web platforms and mobile apps for Gurugram startups and enterprises — from a Jaipur team about four hours down NH48, on-site when it matters.',
+      lead: 'Product engineering, web platforms and mobile apps for Gurugram startups and enterprises, from a Jaipur team about four hours down NH48, on-site when it matters.',
     },
     intro: {
       title: 'Gurugram builds products. We help you ship them.',
       paras: [
         'From Cyber City and Golf Course Road to Udyog Vihar and the factories of Manesar, Gurugram is where a lot of India’s SaaS companies, fintechs, global capability centres and automotive suppliers sit. The work here is less about brochure websites and more about products: MVPs, dashboards, integrations and the internal tools teams rely on.',
-        'We work as an extension of your product team — taking a feature, a module or a whole [MVP](/services/software-development/scalable-solutions) from spec to release, or adding [dedicated developers](/expertise/web-developers) who join your stand-ups. Engineering happens in Jaipur, which keeps costs down; we come to Gurugram for workshops and milestones.',
+        'We work as an extension of your product team, taking a feature, a module or a whole [MVP](/services/software-development/scalable-solutions) from spec to release, or adding [dedicated developers](/expertise/web-developers) who join your stand-ups. Engineering happens in Jaipur, which keeps costs down; we come to Gurugram for workshops and milestones.',
       ],
     },
     services: {
       title: 'How Gurugram teams use us',
-      sub: 'Pick a delivery model — a fixed-scope project or developers who work inside your team.',
+      sub: 'Pick a delivery model: a fixed-scope project or developers who work inside your team.',
       items: [
         {
           title: 'MVP & product development',
           href: SW,
-          desc: 'Take a product idea to a working, tested release — web app, mobile app and admin panel — with a clear scope and a demo every sprint.',
+          desc: 'Take a product idea to a working, tested release (web app, mobile app and admin panel) with a clear scope and a demo every sprint.',
           points: ['Discovery and technical architecture', 'React / Next.js and Node.js', 'Cloud deployment and CI/CD', 'Analytics from day one'],
         },
         {
@@ -356,7 +356,7 @@ export const CITIES: CityDoc[] = [
     meet: {
       title: 'Remote by default, in the room when it counts.',
       paras: [
-        'Our engineers are in Jaipur — roughly four hours from Gurugram by road on NH48, or a short flight to Delhi. Day to day we join your stand-ups, work in your tools and keep a shared board you can check any time.',
+        'Our engineers are in Jaipur, roughly four hours from Gurugram by road on NH48, or a short flight to Delhi. Day to day we join your stand-ups, work in your tools and keep a shared board you can check any time.',
         'For discovery workshops, sprint reviews with stakeholders and launches, we come to your office in Gurugram. For longer engagements, team members can work on-site with you.',
       ],
       listTitle: 'What working together looks like',
@@ -372,7 +372,7 @@ export const CITIES: CityDoc[] = [
       title: 'How an engagement starts',
       items: [
         { title: 'Scoping call', desc: 'We go through your product, stack and timeline.' },
-        { title: 'Technical discovery', desc: 'Architecture, estimates and risks — in a workshop at your office if you prefer.' },
+        { title: 'Technical discovery', desc: 'Architecture, estimates and risks, in a workshop at your office if you prefer.' },
         { title: 'Team & plan', desc: 'A named team, sprint plan and fixed quote or monthly rate.' },
         { title: 'Sprints', desc: 'Two-week sprints with demos, code reviews and release notes.' },
         { title: 'Release & scale', desc: 'Launch, monitoring and a support or scaling plan.' },
@@ -424,13 +424,13 @@ export const CITIES: CityDoc[] = [
     hero: {
       eyebrow: 'Mumbai · served from Jaipur',
       title: 'Web, app & software development for Mumbai companies',
-      lead: 'Websites, apps and custom software for Mumbai businesses — engineered in Jaipur, under two hours away by air, with meetings in Mumbai by appointment.',
+      lead: 'Websites, apps and custom software for Mumbai businesses, engineered in Jaipur, under two hours away by air, with meetings in Mumbai by appointment.',
     },
     intro: {
       title: 'Mumbai moves money, media and freight. Software has to be fast and secure.',
       paras: [
         'Mumbai is India’s financial capital and much more: banks, NBFCs and brokers around BKC and Nariman Point; film, OTT and advertising houses in Andheri and Goregaon; shipping and logistics companies tied to JNPT; and a wave of D2C and fashion brands selling across the country.',
-        'These businesses need software that is secure, quick under load and easy for customers to trust. We build [fintech dashboards and onboarding flows](/technology-banking), [high-performance websites](/services/web-development), [e-commerce stores](/expertise/e-commerce-cms) and [mobile apps](/services/mobile-app-development) — with engineering in Jaipur, which keeps costs well below typical Mumbai agency rates.',
+        'These businesses need software that is secure, quick under load and easy for customers to trust. We build [fintech dashboards and onboarding flows](/technology-banking), [high-performance websites](/services/web-development), [e-commerce stores](/expertise/e-commerce-cms) and [mobile apps](/services/mobile-app-development), with engineering in Jaipur, which keeps costs well below typical Mumbai agency rates.',
       ],
     },
     services: {
@@ -478,7 +478,7 @@ export const CITIES: CityDoc[] = [
     meet: {
       title: 'Engineering in Jaipur, meetings in Mumbai.',
       paras: [
-        'We are honest about it: our office is in Jaipur, not Mumbai. Mumbai is under two hours away by direct flight, and we schedule visits for discovery workshops, stakeholder reviews and launches — at BKC, Lower Parel, Andheri or wherever you are.',
+        'We are honest about it: our office is in Jaipur, not Mumbai. Mumbai is under two hours away by direct flight, and we schedule visits for discovery workshops, stakeholder reviews and launches, at BKC, Lower Parel, Andheri or wherever you are.',
         'In between, you get the same visibility you would from a team down the road: a project board you can open any time, a demo every sprint and a lead who answers the phone. For longer engagements we can station team members in Mumbai.',
       ],
       listTitle: 'What Mumbai clients get',
@@ -494,7 +494,7 @@ export const CITIES: CityDoc[] = [
       title: 'How a Mumbai project runs',
       items: [
         { title: 'Call', desc: 'A first conversation about goals, timelines and constraints like compliance.' },
-        { title: 'Discovery', desc: 'Workshops — in Mumbai for larger projects — to agree scope and architecture.' },
+        { title: 'Discovery', desc: 'Workshops (in Mumbai for larger projects) to agree scope and architecture.' },
         { title: 'Proposal', desc: 'Written scope, security approach, timeline and fixed quote.' },
         { title: 'Build', desc: 'Sprints with demos, code reviews and testing on real devices.' },
         { title: 'Go-live', desc: 'Launch, monitoring and an ongoing support plan.' },
@@ -546,12 +546,12 @@ export const CITIES: CityDoc[] = [
     hero: {
       eyebrow: 'Pune · served from Jaipur',
       title: 'Software development & IT services for Pune businesses',
-      lead: 'Custom software, web and mobile apps for Pune companies — from our Jaipur team, a short flight away, with on-site visits when projects need them.',
+      lead: 'Custom software, web and mobile apps for Pune companies, from our Jaipur team, a short flight away, with on-site visits when projects need them.',
     },
     intro: {
       title: 'Pune makes things and teaches people. Both need better software.',
       paras: [
-        'Pune is two economies in one city. Around Chakan, Pimpri-Chinchwad, Ranjangaon and Talegaon sit automotive plants and hundreds of component and engineering suppliers. Around Hinjewadi, Kharadi and Magarpatta sit IT parks, startups and edtech companies — next to one of the largest student populations in the country.',
+        'Pune is two economies in one city. Around Chakan, Pimpri-Chinchwad, Ranjangaon and Talegaon sit automotive plants and hundreds of component and engineering suppliers. Around Hinjewadi, Kharadi and Magarpatta sit IT parks, startups and edtech companies, next to one of the largest student populations in the country.',
         'Manufacturers here need [dealer portals, service apps and production tracking](/services/software-development) that work on the shop floor. Education and startup teams need [web platforms](/services/web-development) and [apps](/services/mobile-app-development) that scale with their users. We build both, from Jaipur, and come to Pune for plant visits and workshops.',
       ],
     },
@@ -574,7 +574,7 @@ export const CITIES: CityDoc[] = [
         {
           title: 'Field & service apps',
           href: APP,
-          desc: 'Android and iOS apps for service engineers, sales teams and site staff — with offline mode for poor connectivity.',
+          desc: 'Android and iOS apps for service engineers, sales teams and site staff, with offline mode for poor connectivity.',
           points: ['Offline-first data sync', 'Photos, signatures and GPS', 'Job scheduling', 'Admin dashboards'],
         },
         {

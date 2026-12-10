@@ -16,6 +16,32 @@ declare global {
  * smooth wheel scrolling, scroll scenes, reveal-on-view, nav hide on scroll,
  * reading progress, in-page anchor smoothing and the cursor follower.
  */
+/** Decode-style reveal for a short mono label: random glyphs settle left to right. */
+function scramble(el: HTMLElement) {
+  const node = Array.from(el.childNodes)
+    .reverse()
+    .find((n) => n.nodeType === Node.TEXT_NODE && (n.textContent || '').trim()) as Text | undefined;
+  if (!node || el.dataset.scrambled === '1') return;
+  el.dataset.scrambled = '1';
+  const final = node.textContent || '';
+  const glyphs = '<>/[]{}=+*#%0123456789ABCDEFXZ';
+  const start = performance.now();
+  const dur = 900;
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / dur);
+    const settled = Math.floor(t * t * final.length);
+    let out = '';
+    for (let i = 0; i < final.length; i++) {
+      const c = final[i];
+      out += i < settled || c === ' ' || c === '·' ? c : glyphs[(Math.random() * glyphs.length) | 0];
+    }
+    node.textContent = out;
+    if (t < 1) requestAnimationFrame(step);
+    else node.textContent = final;
+  };
+  requestAnimationFrame(step);
+}
+
 export default function MotionRoot() {
   const pathname = usePathname();
   const barRef = useRef<HTMLDivElement>(null);
@@ -148,9 +174,12 @@ export default function MotionRoot() {
 
     const raf = requestAnimationFrame(prepare);
     const late = setTimeout(prepare, 600);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrambleTimer = reduced ? 0 : window.setTimeout(() => document.querySelectorAll<HTMLElement>('.pg-hero__eyebrow').forEach(scramble), 260);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(late);
+      clearTimeout(scrambleTimer);
     };
   }, [pathname]);
 

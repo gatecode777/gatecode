@@ -42,7 +42,7 @@ export default function FlowCapabilities() {
             </h2>
           </div>
           <p className="fl-caps__sub" data-reveal style={{ '--d': 120 } as CSSVars}>
-            We combine cutting-edge technology, process engineering, and a highly skilled team to elevate your
+            We combine modern technology, process engineering, and a highly skilled team to lift your
             business operations.
           </p>
         </div>

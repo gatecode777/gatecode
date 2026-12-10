@@ -5,12 +5,12 @@ const pillars = [
   {
     title: 'Vision',
     image: '/images/rectangle-71.webp',
-    text: 'We envision a future where businesses seamlessly scale and succeed through smart technology, streamlined operations, and data-driven decisions. Gatecode Technologies Pvt. Ltd. aims to lead this transformation by providing end-to-end business solutions that enhance productivity, reduce costs, and create long-term value for our clients worldwide.',
+    text: 'We envision a future where businesses smoothly scale and succeed through smart technology, simpler operations, and data-driven decisions. Gatecode Technologies Pvt. Ltd. aims to lead this transformation by providing end-to-end business solutions that enhance productivity, reduce costs, and create long-term value for our clients worldwide.',
   },
   {
     title: 'Mission',
     image: '/images/rectangle-72.webp',
-    text: 'At Gatecode Technologies Pvt. Ltd., our mission is to empower businesses with innovative, reliable, and cost-effective solutions by combining technology, expertise, and strategic insight. We are committed to delivering excellence across IT services, BPO operations, Back Office Services, consultancy, digital marketing, and accounting—ensuring accuracy, efficiency, scalability, and measurable results for every client.',
+    text: 'At Gatecode Technologies Pvt. Ltd., our mission is to help businesses with innovative, reliable, and cost-effective solutions by combining technology, expertise, and strategic insight. We are committed to delivering excellence across IT services, BPO operations, Back Office Services, consultancy, digital marketing, and accounting, ensuring accuracy, efficiency, scalability, and measurable results for every client.',
   },
 ];
 
@@ -50,7 +50,7 @@ export default function FlowAbout() {
               <h3>CARS24</h3>
               <p>
                 As a strategic business expansion partner for CARS24, we deliver enterprise business process
-                management and operational excellence—ensuring efficient, reliable, and scalable outcomes for modern
+                management and operational excellence, ensuring efficient, reliable, and scalable outcomes for modern
                 enterprises.
               </p>
             </article>

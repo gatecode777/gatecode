@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { Metadata } from 'next';
-import CaseStudyComponent from '@/components/frontend/CaseStudy/CaseStudy';
+import StudyList from '@/components/frontend/Flow/data/StudyList';
 import FlowContact from '@/components/frontend/Flow/FlowContact';
 import { Faq, PageHero } from '@/components/frontend/Flow/page/kit';
 import { JsonLd, breadcrumbLd } from '@/components/frontend/Flow/page/seo';
@@ -131,7 +131,7 @@ export default async function CaseStudyPage() {
           </>
         }
       >
-        <CaseStudyComponent studies={plain(studies)} hideHero />
+        <StudyList studies={plain(studies)} />
       </Shell>
     </>
   );

@@ -3,7 +3,7 @@ import { Arrow, Eyebrow, type CSSVars } from './parts';
 import SmokeField from './SmokeField';
 
 const statement =
-  'Discover what sets Gatecode Technologies apart in product engineering — technology, expertise and innovation working as one to streamline operations, improve efficiency and drive sustainable growth.';
+  'Discover what sets Gatecode Technologies apart in product engineering: technology, expertise and innovation working as one to simplify operations, improve efficiency and drive sustainable growth.';
 const accent = new Set(['product', 'engineering', 'sustainable', 'growth.']);
 
 /** Scroll-filled statement: each word brightens as the pinned stage is scrolled. */

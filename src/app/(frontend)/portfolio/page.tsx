@@ -1,8 +1,7 @@
 // @ts-nocheck
 
 import type { Metadata } from 'next';
-import PortfolioSlider from '@/components/frontend/Portfolio/Portfolio';
-import PortfolioClient from './PortfolioClient';
+import WorkIndex from '@/components/frontend/Flow/data/WorkIndex';
 import FlowContact from '@/components/frontend/Flow/FlowContact';
 import { Faq, PageHero } from '@/components/frontend/Flow/page/kit';
 import { JsonLd, breadcrumbLd } from '@/components/frontend/Flow/page/seo';
@@ -138,11 +137,7 @@ export default async function Portfolio() {
           </>
         }
       >
-        <PortfolioSlider slides={plain(slides)} isLoading={false} />
-        <PortfolioClient
-          categories={plain(categories)}
-          projects={plain(projects)}
-        />
+        <WorkIndex slides={plain(slides)} categories={plain(categories)} projects={plain(projects)} />
       </Shell>
     </>
   );

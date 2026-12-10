@@ -28,7 +28,7 @@ export const EXPERTISE: ExpertiseDoc[] = [
       "title": "Build powerful, scalable & high-performing websites",
       "lead": "We create modern, fast, and conversion-focused websites that help your business grow, attract customers, and stand out online."
     },
-    "intro": "At Gatecode Technologies Pvt. Ltd., we develop high-quality websites tailored to your business goals. Our focus is not just design, but performance, user experience, and conversions. Whether you need a business website, e-commerce platform, or custom web application, we deliver secure, scalable, and result-driven solutions that help you succeed in the digital world.",
+    "intro": "At Gatecode Technologies Pvt. Ltd., we develop high-quality websites built around your business goals. Our focus is not just design, but performance, user experience, and conversions. Whether you need a business website, e-commerce platform, or custom web application, we deliver secure, scalable, and result-driven solutions that help you succeed in the digital world.",
     "offer": [
       {
         "title": "Custom Website Development",
@@ -201,9 +201,9 @@ export const EXPERTISE: ExpertiseDoc[] = [
     "shape": "phone",
     "hero": {
       "title": "Build smart, scalable & high-performance mobile apps",
-      "lead": "We develop powerful mobile applications that deliver seamless user experience, boost engagement, and drive business growth."
+      "lead": "We develop powerful mobile applications that deliver smooth user experience, boost engagement, and drive business growth."
     },
-    "intro": "At Gatecode Technologies Pvt. Ltd., we create innovative and user-friendly mobile applications tailored to your business needs. Our focus is on performance, usability, and scalability to ensure your app stands out in the competitive market. Whether you need an Android app, iOS app, or cross-platform solution, we deliver secure and high-quality applications that help you connect with your audience effectively.",
+    "intro": "At Gatecode Technologies Pvt. Ltd., we create innovative and user-friendly mobile applications built around your business needs. Our focus is on performance, usability, and scalability to ensure your app stands out in the competitive market. Whether you need an Android app, iOS app, or cross-platform solution, we deliver secure and high-quality applications that help you connect with your audience effectively.",
     "offer": [
       {
         "title": "Android App Development",
@@ -215,7 +215,7 @@ export const EXPERTISE: ExpertiseDoc[] = [
       },
       {
         "title": "Cross-Platform App Development",
-        "desc": "Apps that work seamlessly on both Android and iOS using modern frameworks."
+        "desc": "Apps that work smoothly on both Android and iOS using modern frameworks."
       },
       {
         "title": "UI/UX Design for Apps",
@@ -231,7 +231,7 @@ export const EXPERTISE: ExpertiseDoc[] = [
       },
       {
         "title": "API Integration",
-        "desc": "Seamless integration with third-party services and tools."
+        "desc": "Clean integration with third-party services and tools."
       },
       {
         "title": "App Deployment",
@@ -371,15 +371,15 @@ export const EXPERTISE: ExpertiseDoc[] = [
       "title": "Hire expert JavaScript developers for scalable, dynamic web solutions",
       "lead": "Build fast, interactive, and high-performance web applications with our experienced JavaScript developers."
     },
-    "intro": "At Gatecode Technologies Pvt. Ltd., we provide skilled JavaScript developers who specialize in building modern, responsive, and scalable web applications. From dynamic websites to complex web platforms, our developers use the latest JavaScript technologies to deliver fast, secure, and user-friendly solutions tailored to your business needs.",
+    "intro": "At Gatecode Technologies Pvt. Ltd., we provide skilled JavaScript developers who specialize in building modern, responsive, and scalable web applications. From dynamic websites to complex web platforms, our developers use the latest JavaScript technologies to deliver fast, secure, and user-friendly solutions built around your business needs.",
     "offer": [
       {
         "title": "Custom JavaScript Development",
-        "desc": "Building tailored web solutions using JavaScript for unique business requirements."
+        "desc": "Building custom web solutions using JavaScript for unique business requirements."
       },
       {
         "title": "Frontend Development",
-        "desc": "Creating interactive and responsive user interfaces for seamless user experience."
+        "desc": "Creating interactive and responsive user interfaces for smooth user experience."
       },
       {
         "title": "Single Page Applications (SPA)",
@@ -535,7 +535,7 @@ export const EXPERTISE: ExpertiseDoc[] = [
       "title": "Design experiences that users love & businesses grow from",
       "lead": "Hire expert UI/UX designers to create intuitive, engaging, and conversion-focused digital experiences."
     },
-    "intro": "At Gatecode Technologies Pvt. Ltd., we design user-centric digital experiences that are visually appealing and highly functional. Our UI/UX designers focus on understanding user behavior, simplifying interactions, and creating designs that enhance engagement and drive results. From websites to mobile apps, we ensure every design delivers a seamless and meaningful user journey.",
+    "intro": "At Gatecode Technologies Pvt. Ltd., we design user-centric digital experiences that are visually appealing and highly functional. Our UI/UX designers focus on understanding user behavior, simplifying interactions, and creating designs that enhance engagement and drive results. From websites to mobile apps, we ensure every design delivers a smooth and meaningful user journey.",
     "offer": [
       {
         "title": "UI (User Interface) Design",
@@ -726,7 +726,7 @@ export const EXPERTISE: ExpertiseDoc[] = [
       }
     ],
     "why": {
-      "sub": "We don't just design visuals—we create designs that communicate, engage, and convert.",
+      "sub": "We don't just design visuals. We create designs that communicate, engage, and convert.",
       "items": [
         {
           "title": "Creative and Unique Design Concepts",
@@ -841,7 +841,7 @@ export const EXPERTISE: ExpertiseDoc[] = [
       "title": "Grow your business with result-driven digital marketing",
       "lead": "Boost your online presence, generate quality leads, and increase sales with our expert digital marketing strategies."
     },
-    "intro": "At Gatecode Technologies Pvt. Ltd., we provide comprehensive digital marketing services designed to help your business grow online. Our approach combines creativity, data analysis, and strategic planning to deliver measurable results. From increasing website traffic to improving conversions, we help you reach the right audience and achieve your business goals effectively.",
+    "intro": "At Gatecode Technologies Pvt. Ltd., we provide complete digital marketing services designed to help your business grow online. Our approach combines creativity, data analysis, and strategic planning to deliver measurable results. From increasing website traffic to improving conversions, we help you reach the right audience and achieve your business goals effectively.",
     "offer": [
       {
         "title": "Search Engine Optimization (SEO)",
@@ -967,7 +967,7 @@ export const EXPERTISE: ExpertiseDoc[] = [
     "faqs": [
       {
         "question": "Why should I choose Gatecode Technologies as my digital marketing company in India?",
-        "answer": "Gatecode Technologies is a top digital marketing agency in India providing comprehensive SEO services, PPC campaign management, social media marketing, and dedicated SEO specialists."
+        "answer": "Gatecode Technologies is a top digital marketing agency in India providing complete SEO services, PPC campaign management, social media marketing, and dedicated SEO specialists."
       },
       {
         "question": "Can I hire an SEO specialist or PPC manager individually?",
@@ -1004,11 +1004,11 @@ export const EXPERTISE: ExpertiseDoc[] = [
       "title": "Build powerful e-commerce stores & easy-to-manage CMS websites",
       "lead": "We create scalable online stores and user-friendly CMS platforms that help you sell smarter, manage content easily, and grow your business faster."
     },
-    "intro": "At Gatecode Technologies Pvt. Ltd., we specialize in building high-performance e-commerce websites and flexible CMS solutions tailored to your business needs. Whether you want to launch an online store or manage your website content without technical knowledge, we provide secure, scalable, and easy-to-use solutions that help you stay ahead in the digital market.",
+    "intro": "At Gatecode Technologies Pvt. Ltd., we specialize in building high-performance e-commerce websites and flexible CMS solutions built around your business needs. Whether you want to launch an online store or manage your website content without technical knowledge, we provide secure, scalable, and easy-to-use solutions that help you stay ahead in the digital market.",
     "offer": [
       {
         "title": "E-Commerce Website Development",
-        "desc": "Custom online stores designed for seamless shopping experiences and high conversions."
+        "desc": "Custom online stores designed for smooth shopping experiences and high conversions."
       },
       {
         "title": "CMS Website Development",

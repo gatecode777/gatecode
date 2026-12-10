@@ -78,7 +78,7 @@ function RiseWords({ text, accent = 2, start = 2 }: { text: string; accent?: num
     <>
       {words.map((w, i) => (
         <Fragment key={i}>
-          <span className="pg-w">
+          <span className={i === words.length - 1 ? 'pg-w pg-w--mark' : 'pg-w'}>
             <span
               className={`fl-load-up${i >= words.length - accent ? ' fl-accent' : ''}`}
               style={{ '--i': start + i * 0.45 } as CSSVars}
