@@ -1,15 +1,10 @@
-// @ts-nocheck
-
 import type { Metadata } from 'next';
-import WorkIndex from '@/components/frontend/Flow/data/WorkIndex';
+import WorkGrid from '@/components/frontend/Flow/work/WorkGrid';
 import FlowContact from '@/components/frontend/Flow/FlowContact';
 import { Faq, PageHero } from '@/components/frontend/Flow/page/kit';
 import { JsonLd, breadcrumbLd } from '@/components/frontend/Flow/page/seo';
 import Shell from '@/components/frontend/Flow/page/Shell';
-import connectDB from '@/lib/db';
-import PortfolioSliderModel from '@/models/PortfolioSlider';
-import PortfolioCategory from '@/models/PortfolioCategory';
-import PortfolioProject from '@/models/PortfolioProject';
+import { SERVICES, WORK } from '@/content/work';
 
 export const metadata: Metadata = {
   title: 'Web & Software Development Portfolio | Gatecode Tech',
@@ -51,13 +46,6 @@ export const metadata: Metadata = {
   },
 };
 
-export const dynamic = 'force-dynamic';
-
-
-function plain(data: any) {
-  return JSON.parse(JSON.stringify(data));
-}
-
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Portfolio', href: '/portfolio' },
@@ -76,35 +64,17 @@ const faqs = [
   },
 ];
 
-export default async function Portfolio() {
-  // If the database is unreachable, still render the page (with an empty grid) instead of an error.
-  let slides = [];
-  let categories = [];
-  let projects = [];
-  try {
-    await connectDB();
-    [slides, categories, projects] = await Promise.all([
-      PortfolioSliderModel.find({ isActive: true }).sort({ order: 1 }).lean(),
-      PortfolioCategory.find({ isActive: true }).sort({ order: 1 }).lean(),
-      PortfolioProject.find({ isActive: true })
-        .populate('categoryId', 'name slug')
-        .sort({ order: 1 })
-        .lean(),
-    ]);
-  } catch (error) {
-    console.error('portfolio: database unavailable', error);
-  }
-
+export default function Portfolio() {
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Gatecode Technologies Web & Software Development Portfolio',
     description: 'Showcase of web development, mobile apps, software engineering, and UI/UX design projects by Gatecode Technologies.',
-    itemListElement: (projects || []).map((project: any, index: number) => ({
+    itemListElement: WORK.map((work, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: project.title || `Project ${index + 1}`,
-      url: `https://www.gatecode.in/portfolio`,
+      name: work.name,
+      url: work.story ? `https://www.gatecode.in/case-study/${work.slug}` : 'https://www.gatecode.in/portfolio',
     })),
   };
 
@@ -137,7 +107,7 @@ export default async function Portfolio() {
           </>
         }
       >
-        <WorkIndex slides={plain(slides)} categories={plain(categories)} projects={plain(projects)} />
+        <WorkGrid work={WORK} services={SERVICES} />
       </Shell>
     </>
   );

@@ -1,14 +1,10 @@
-// @ts-nocheck
 import type { Metadata } from 'next';
-import StudyList from '@/components/frontend/Flow/data/StudyList';
+import CaseIndex from '@/components/frontend/Flow/work/CaseIndex';
 import FlowContact from '@/components/frontend/Flow/FlowContact';
 import { Faq, PageHero } from '@/components/frontend/Flow/page/kit';
 import { JsonLd, breadcrumbLd } from '@/components/frontend/Flow/page/seo';
 import Shell from '@/components/frontend/Flow/page/Shell';
-import connectDB from '@/lib/db';
-import CaseStudyModel from '@/models/CaseStudy';
-
-export const dynamic = 'force-dynamic';
+import { CASE_STUDIES } from '@/content/work';
 
 export const metadata: Metadata = {
   title: 'IT Case Studies & Client Success Stories | Gatecode Technologies',
@@ -56,11 +52,6 @@ export const metadata: Metadata = {
   },
 };
 
-
-function plain(data: any) {
-  return JSON.parse(JSON.stringify(data));
-}
-
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Case Studies', href: '/case-study' },
@@ -79,26 +70,17 @@ const faqs = [
   },
 ];
 
-export default async function CaseStudyPage() {
-  // If the database is unreachable, still render the page (with no studies) instead of an error.
-  let studies = [];
-  try {
-    await connectDB();
-    studies = await CaseStudyModel.find({ isActive: true }).sort({ order: 1 }).lean();
-  } catch (error) {
-    console.error('case studies: database unavailable', error);
-  }
-
+export default function CaseStudyPage() {
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Gatecode Technologies Software Engineering Case Studies',
     description: 'Collection of IT case studies, web development success stories, and custom software engineering projects by Gatecode Technologies.',
-    itemListElement: (studies || []).map((study: any, index: number) => ({
+    itemListElement: CASE_STUDIES.map((study, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: study.title || `Case Study ${index + 1}`,
-      url: `https://www.gatecode.in/case-study/${study.slug || ''}`,
+      name: study.name,
+      url: `https://www.gatecode.in/case-study/${study.slug}`,
     })),
   };
 
@@ -119,7 +101,7 @@ export default async function CaseStudyPage() {
             crumbs={crumbs}
             eyebrow="Case studies · real projects"
             title="Case studies"
-            lead="Explore how Gatecode Technologies Pvt. Ltd. helps businesses overcome challenges and achieve measurable results through innovative solutions."
+            lead="Real projects for real clients: what each one needed, what we built or fixed, and where it stands today."
             primary={{ label: 'Start a project', href: '/get-started' }}
             secondary={{ label: 'Visit our portfolio', href: '/portfolio' }}
           />
@@ -127,11 +109,11 @@ export default async function CaseStudyPage() {
         after={
           <>
             <Faq id="faq" index="02" tone="ink" chapter="FAQ" eyebrow="Questions, answered" title="About our case studies" items={faqs} />
-            <FlowContact index="03" title="Want results like these?" />
+            <FlowContact index="03" title="Want a project like this?" />
           </>
         }
       >
-        <StudyList studies={plain(studies)} />
+        <CaseIndex studies={CASE_STUDIES} />
       </Shell>
     </>
   );

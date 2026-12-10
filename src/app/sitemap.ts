@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next';
 import connectDB from '@/lib/db';
 import BlogPost from '@/models/BlogPost';
 import BlogCategory from '@/models/BlogCategory';
-import CaseStudyModel from '@/models/CaseStudy';
 import { PLACES } from '@/content/places';
+import { CASE_STUDIES } from '@/content/work';
 
-// Built from MongoDB on request, so posts/categories/case studies published in
+// Built from MongoDB on request, so posts and categories published in
 // the admin appear without a redeploy.
 export const dynamic = 'force-dynamic';
 
@@ -56,6 +56,9 @@ const SOLUTIONS = [
   '/technology-banking', '/crm-custom-software',
 ];
 
+// Case studies live in content/work.ts since 2026-12-11.
+const WORK_LAST_MODIFIED = new Date('2026-12-11T00:00:00Z');
+
 const LEGAL = ['/privacy-policy', '/terms-and-conditions', '/cookie-policy'];
 
 // City pages (content/locations.ts). Added 2026-12-10.
@@ -74,6 +77,7 @@ function staticEntries(): MetadataRoute.Sitemap {
     ...EXPERTISE.map(slug => entry(`/expertise/${slug}`, 0.8, 'monthly')),
     ...SOLUTIONS.map(p => entry(p, 0.8, 'monthly')),
     ...LOCATIONS.map(p => entry(p, 0.8, 'monthly', LOCATIONS_LAST_MODIFIED)),
+    ...CASE_STUDIES.map(s => entry(`/case-study/${s.slug}`, 0.7, 'monthly', WORK_LAST_MODIFIED)),
     ...LEGAL.map(p => entry(p, 0.3, 'yearly')),
   ];
 }
@@ -81,7 +85,7 @@ function staticEntries(): MetadataRoute.Sitemap {
 async function dynamicEntries(): Promise<MetadataRoute.Sitemap> {
   await connectDB();
 
-  const [posts, categories, postCounts, studies] = await Promise.all([
+  const [posts, categories, postCounts] = await Promise.all([
     BlogPost.find({ status: 'published', isActive: true })
       .select('slug updatedAt publishedAt')
       .sort({ publishedAt: -1 })
@@ -91,7 +95,6 @@ async function dynamicEntries(): Promise<MetadataRoute.Sitemap> {
       { $match: { status: 'published', isActive: true, categoryId: { $ne: null } } },
       { $group: { _id: '$categoryId', lastPost: { $max: '$updatedAt' } } },
     ]),
-    CaseStudyModel.find({ isActive: true }).select('slug updatedAt').lean(),
   ]);
 
   const lastPostByCategory = new Map<string, Date>(postCounts.map((c: { _id: unknown; lastPost: Date }) => [String(c._id), c.lastPost]));
@@ -108,7 +111,6 @@ async function dynamicEntries(): Promise<MetadataRoute.Sitemap> {
       .filter(cat => lastPostByCategory.has(String(cat._id)))
       .map(cat => entry(`/blog/category/${cat.slug}`, 0.7, 'weekly', new Date(lastPostByCategory.get(String(cat._id)) as Date))),
 
-    ...studies.map(study => entry(`/case-study/${study.slug}`, 0.7, 'monthly', new Date(study.updatedAt || new Date()))),
   ];
 }
 

@@ -14,7 +14,7 @@ const pillars = [
   },
 ];
 
-/** Collaboration (Rmax, CARS24) followed by vision & mission — one continuous paper passage. */
+/** Collaboration (Rmax, CARS24, Loans24) followed by vision & mission — one continuous paper passage. */
 export default function FlowAbout() {
   return (
     <section className="fl-about" data-zone="paper" data-chapter="Partners" aria-labelledby="fl-partners-title">
@@ -52,6 +52,16 @@ export default function FlowAbout() {
                 As a strategic business expansion partner for CARS24, we deliver enterprise business process
                 management and operational excellence, ensuring efficient, reliable, and scalable outcomes for modern
                 enterprises.
+              </p>
+            </article>
+            <article className="fl-partner" data-reveal style={{ '--d': 240 } as CSSVars}>
+              <div className="fl-partner__logo">
+                <Image src="/images/clients/loans24.svg" alt="Loans24 logo" width={1891} height={460} unoptimized />
+              </div>
+              <h3>Loans24</h3>
+              <p>
+                We are an official channel partner of Loans24, a CARS24 company that offers used car loans, loans
+                against cars, top-up loans, personal loans and credit cards.
               </p>
             </article>
           </div>

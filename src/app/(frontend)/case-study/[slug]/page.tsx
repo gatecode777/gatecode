@@ -1,46 +1,36 @@
-// @ts-nocheck
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/frontend/Flow/page/kit';
-import StudyStory from '@/components/frontend/Flow/data/StudyStory';
+import CaseStory from '@/components/frontend/Flow/work/CaseStory';
+import { sized } from '@/components/frontend/Flow/work/Frames';
 import FlowContact from '@/components/frontend/Flow/FlowContact';
 import Shell from '@/components/frontend/Flow/page/Shell';
-import connectDB from '@/lib/db';
-import CaseStudyModel from '@/models/CaseStudy';
+import { CASE_STUDIES } from '@/content/work';
 
-export const dynamic = 'force-dynamic';
+type Params = { params: Promise<{ slug: string }> };
 
-// No database configured (e.g. a local preview): show the 404 page instead of crashing.
-// A real outage still errors, so search engines retry rather than drop the page.
-function dbMissing(error: unknown): never {
-  if (!process.env.MONGODB_URI) notFound();
-  throw error;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return CASE_STUDIES.map((s) => ({ slug: s.slug }));
 }
 
-function plain(data: any) {
-  return JSON.parse(JSON.stringify(data));
-}
+const find = (slug: string) => CASE_STUDIES.find((s) => s.slug === slug);
 
-export async function generateMetadata({ params }): Promise<Metadata> {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  await connectDB().catch(dbMissing);
-  const study = await CaseStudyModel.findOne({ slug, isActive: true }).lean();
+  const study = find(slug);
+  if (!study) return {};
 
-  if (!study) {
-    return {};
-  }
-
-  const title = `${study.title} | Gatecode Technologies`;
-  const description = study.shortDesc || study.description || undefined;
+  const title = `${study.meta?.title || study.name} | Gatecode Technologies`;
+  const description = study.meta?.description || study.tagline;
   const url = `https://www.gatecode.in/case-study/${slug}`;
-  const image = study.thumbnail || '/images/og-default.webp';
+  const image = sized(study.shots.desktop.src, 1200);
 
   return {
     title,
     description,
-    alternates: {
-      canonical: `/case-study/${slug}`,
-    },
+    alternates: { canonical: `/case-study/${slug}` },
     openGraph: {
       type: 'article',
       title,
@@ -48,36 +38,18 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       url,
       siteName: 'Gatecode Technologies',
       locale: 'en_US',
-      images: [{ url: image, alt: study.title }],
-      publishedTime: study.createdAt?.toISOString?.(),
-      modifiedTime: study.updatedAt?.toISOString?.(),
+      images: [{ url: image, alt: study.name }],
     },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [image],
-    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
 
-export default async function CaseStudyDetailPage({ params }) {
+export default async function CaseStudyDetailPage({ params }: Params) {
   const { slug } = await params;
-
-  await connectDB().catch(dbMissing);
-
-  const study = await CaseStudyModel.findOne({ slug, isActive: true }).lean();
-
-  if (!study) {
-    notFound();
-  }
-
-  const data = plain(study);
-  const blocks = data.contentBlocks || [];
-  const heroBlock = blocks.find((b) => b.type === 'hero' && b.isVisible !== false);
-  const raw = heroBlock?.data?.title || data.title;
-  // titles are often stored in capitals; show them in normal case
-  const name = raw === raw.toUpperCase() ? raw.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : raw;
+  const i = CASE_STUDIES.findIndex((s) => s.slug === slug);
+  if (i < 0) notFound();
+  const study = CASE_STUDIES[i];
+  const next = CASE_STUDIES[(i + 1) % CASE_STUDIES.length];
 
   return (
     <Shell
@@ -91,14 +63,14 @@ export default async function CaseStudyDetailPage({ params }) {
             { name: 'Home', href: '/' },
             { name: 'Case studies', href: '/case-study' },
           ]}
-          eyebrow="Case study"
-          title={name}
-          lead={heroBlock?.data?.subtitle || data.shortDesc || ''}
+          eyebrow={`Case study · ${study.services.join(' + ')}`}
+          title={study.name}
+          lead={study.tagline}
         />
       }
-      after={<FlowContact index="02" title="Want results like these?" />}
+      after={<FlowContact index="02" title="Want a project like this?" />}
     >
-      <StudyStory blocks={blocks} title={name} cover={data.thumbnail} summary={data.description || data.shortDesc} />
+      <CaseStory work={study} story={study.story} next={next.slug !== study.slug ? next : undefined} />
     </Shell>
   );
 }
