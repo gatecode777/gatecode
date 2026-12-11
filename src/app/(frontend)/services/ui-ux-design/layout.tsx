@@ -3,20 +3,6 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Best Ui/Ux Design Company In Jaipur | Gatecode Tech Pvt Ltd',
   description: 'Get Expert Ui/Ux Design Services In Jaipur From A Trusted Company. We Create User-friendly, Engaging, And Conversion-focused Digital Experiences.',
-  keywords: [
-    'ui ux design',
-    'ui ux design agency',
-    'ui ux design company',
-    'ui ux design services',
-    'ui ux design agency in india',
-    'ui ux designer',
-    'best ui ux agency',
-    'wireframing and prototyping',
-    'design system development services',
-    'mobile app ui ux design company',
-    'ui and ux design',
-    'Gatecode Technologies'
-  ],
   alternates: {
     canonical: '/services/ui-ux-design',
   },

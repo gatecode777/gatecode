@@ -4,18 +4,6 @@ export const metadata: Metadata = {
   title: 'Best Wordpress Website Development Services In Jaipur',
   description:
     'Get Expert Wordpress Website Design, Development, Maintenance And Ecommerce Services To Build A Fast, Secure And Professional Business Website.',
-  keywords: [
-    'wordpress development services',
-    'wordpress website design services',
-    'wordpress development agencies',
-    'wordpress website maintenance services',
-    'wordpress website development services',
-    'wordpress web design services',
-    'wordpress web development services',
-    'cms development services',
-    'wordpress ecommerce development company',
-    'wordpress site maintenance services',
-  ],
   alternates: {
     canonical: '/services/web-development/cms-website-development',
   },

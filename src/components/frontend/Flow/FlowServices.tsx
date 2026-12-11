@@ -83,10 +83,14 @@ export default function FlowServices() {
           <header className="fl-sx__head">
             <Eyebrow index="03">Our services</Eyebrow>
             <h2 id="fl-sx-title" className="fl-sx__title" data-reveal="words">
-              <Words text="Five service lines, one trusted partner." accent={[0, 1, 2]} />
+              <Words text="Nine service lines, one trusted partner." accent={[0, 1, 2]} />
             </h2>
             <p className="fl-sx__sub">
-              Choose what you need, or let us run it all. Scroll to walk through each one.
+              Scroll through the five clients ask for most, or{' '}
+              <Link href="/services" className="fl-sx__all">
+                see all nine
+              </Link>
+              .
             </p>
           </header>
 

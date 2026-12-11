@@ -9,8 +9,9 @@ import './NavbarCapsule.css';
 
 const navLinks = [
   { label: 'Company', path: '/about', hasDropdown: true },
-  { label: 'Services', path: '#', hasDropdown: true },
-  { label: 'Technical Expertise', path: '#', hasDropdown: true },
+  { label: 'Services', path: '/services', hasDropdown: true },
+  // No overview page: the trigger is a button that only opens the menu.
+  { label: 'Technical Expertise', path: null, hasDropdown: true },
   { label: 'Blog', path: '/blog', hasDropdown: false },
   { label: 'Contact Us', path: '/contact', hasDropdown: false },
 ];
@@ -92,20 +93,42 @@ export default function Navbar() {
                 key={link.label}
                 className={`navbar__item-wrapper${link.label === 'Services' ? ' has-mega-menu' : ''}${activeDropdown === link.label ? ' dropdown-active' : ''}`}
               >
-                <Link
-                  href={link.path}
-                  className="navbar__link"
-                  aria-label={link.hasDropdown ? `${link.label} menu` : link.label}
-                  aria-expanded={link.hasDropdown ? activeDropdown === link.label : undefined}
-                  onClick={link.hasDropdown ? (e) => { e.preventDefault(); toggleDropdown(link.label); } : handleDropdownItemClick}
-                >
-                  {link.label}
-                  {link.hasDropdown && (
-                    <svg className="navbar__dropdown-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  )}
-                </Link>
+                {(() => {
+                  const inner = (
+                    <>
+                      {link.label}
+                      {link.hasDropdown && (
+                        <svg className="navbar__dropdown-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      )}
+                    </>
+                  );
+                  if (!link.path) {
+                    return (
+                      <button
+                        type="button"
+                        className="navbar__link navbar__link--button"
+                        aria-label={`${link.label} menu`}
+                        aria-expanded={activeDropdown === link.label}
+                        onClick={() => toggleDropdown(link.label)}
+                      >
+                        {inner}
+                      </button>
+                    );
+                  }
+                  return (
+                    <Link
+                      href={link.path}
+                      className="navbar__link"
+                      aria-label={link.hasDropdown ? `${link.label} menu` : link.label}
+                      aria-expanded={link.hasDropdown ? activeDropdown === link.label : undefined}
+                      onClick={link.hasDropdown ? (e) => { e.preventDefault(); toggleDropdown(link.label); } : handleDropdownItemClick}
+                    >
+                      {inner}
+                    </Link>
+                  );
+                })()}
 
                 {link.label === 'Services' && activeDropdown === 'Services' && (
                   <ServicesDropdown onItemClick={handleDropdownItemClick} />
@@ -175,7 +198,7 @@ export default function Navbar() {
                   )}
                 </>
               ) : (
-                <Link href={link.path} className="navbar__mobile-link" aria-label={`Mobile ${link.label}`} onClick={() => setMenuOpen(false)}>{link.label}</Link>
+                <Link href={link.path ?? '/'} className="navbar__mobile-link" aria-label={`Mobile ${link.label}`} onClick={() => setMenuOpen(false)}>{link.label}</Link>
               )}
             </div>
           ))}

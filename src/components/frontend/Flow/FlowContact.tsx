@@ -164,7 +164,7 @@ export default function FlowContact({ index = '09', eyebrow = 'Start a project',
                     onChange={(e) => upd('projectDetails', e.target.value)}
                     aria-invalid={!!errors.projectDetails}
                   />
-                  {errors.projectDetails && <span className="fl-field__err">{errors.projectDetails}</span>}
+                  {errors.projectDetails && <span className="fl-field__err" role="alert">{errors.projectDetails}</span>}
                 </label>
                 <label className="fl-field">
                   <span className="fl-field__label">Name*</span>
@@ -176,7 +176,7 @@ export default function FlowContact({ index = '09', eyebrow = 'Start a project',
                     onChange={(e) => upd('name', e.target.value)}
                     aria-invalid={!!errors.name}
                   />
-                  {errors.name && <span className="fl-field__err">{errors.name}</span>}
+                  {errors.name && <span className="fl-field__err" role="alert">{errors.name}</span>}
                 </label>
                 <label className="fl-field">
                   <span className="fl-field__label">Business Email*</span>
@@ -188,7 +188,7 @@ export default function FlowContact({ index = '09', eyebrow = 'Start a project',
                     onChange={(e) => upd('email', e.target.value)}
                     aria-invalid={!!errors.email}
                   />
-                  {errors.email && <span className="fl-field__err">{errors.email}</span>}
+                  {errors.email && <span className="fl-field__err" role="alert">{errors.email}</span>}
                 </label>
                 <label className="fl-field">
                   <span className="fl-field__label">Phone Number*</span>
@@ -202,7 +202,7 @@ export default function FlowContact({ index = '09', eyebrow = 'Start a project',
                     onChange={(e) => upd('phone', e.target.value)}
                     aria-invalid={!!errors.phone}
                   />
-                  {errors.phone && <span className="fl-field__err">{errors.phone}</span>}
+                  {errors.phone && <span className="fl-field__err" role="alert">{errors.phone}</span>}
                 </label>
                 <div className="fl-checks">
                   <label className="fl-check">
@@ -213,11 +213,11 @@ export default function FlowContact({ index = '09', eyebrow = 'Start a project',
                   </label>
                   <label className="fl-check">
                     <input type="checkbox" checked={form.requestNda} onChange={(e) => upd('requestNda', e.target.checked)} />
-                    <span>Request NDA for confidentiality</span>
+                    <span>Send me a non-disclosure agreement (NDA) before I share project details</span>
                   </label>
-                  {errors.agreePrivacy && <span className="fl-field__err">{errors.agreePrivacy}</span>}
+                  {errors.agreePrivacy && <span className="fl-field__err" role="alert">{errors.agreePrivacy}</span>}
                 </div>
-                {errors.submit && <p className="fl-field__err fl-field__err--submit">{errors.submit}</p>}
+                {errors.submit && <p className="fl-field__err fl-field__err--submit" role="alert">{errors.submit}</p>}
                 <button type="submit" className="fl-btn fl-btn--solid fl-form__submit" disabled={submitting} data-magnetic="0.15">
                   <span>{submitting ? 'Submitting…' : 'Submit Your Request'}</span>
                   {!submitting && <Arrow />}

@@ -5,8 +5,9 @@ import SmokeField from './SmokeField';
 
 const stats = [
   { to: 100, suffix: '+', label: 'Clients Served', note: 'Businesses across industries' },
-  { to: 2, suffix: '+', label: 'Years Experience', note: 'Building, running and scaling' },
-  { to: 98, suffix: '%', label: 'Client Retention', note: 'Clients who stay with us' },
+  // Counts of what we offer, taken from the site's own service list.
+  { to: 9, suffix: '', label: 'Service Lines', note: 'From software and design to BPO' },
+  { to: 50, suffix: '', label: 'Specialist Services', note: 'From SEO to call centre support' },
   { text: '24/7', label: 'Support Coverage', note: 'Every day, around the clock' },
 ];
 

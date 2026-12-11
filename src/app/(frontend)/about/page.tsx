@@ -6,25 +6,6 @@ import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page
 export const metadata: Metadata = {
   title: 'About Gatecode Technologies | Top IT Software Company in India',
   description: 'Learn about Gatecode Technologies Pvt Ltd. Recognized among the top IT companies in India, we deliver digital transformation services, custom software engineering & IT solutions.',
-  keywords: [
-    'top it companies in india',
-    'best it companies in india',
-    'best it companies to work for in india',
-    'how much it cost to register a company in india',
-    'it company',
-    'software companies near me',
-    'it companies in jaipur',
-    'software development companies near me',
-    'app development companies near me',
-    'it software company near me',
-    'gatecode technologies',
-    'about gatecode technologies',
-    'Gatecode Technologies Pvt Ltd',
-    'gatecode',
-    'full services it company',
-    'digital transformation services',
-    'digital transformation companies'
-  ],
   alternates: {
     canonical: 'https://www.gatecode.in/about',
   },
@@ -323,7 +304,7 @@ export default function About() {
         links={[
           { label: 'Case studies', href: '/case-study', note: 'Real projects for real businesses' },
           { label: 'Engagement process', href: '/engagement-process', note: 'How a project runs, step by step' },
-          { label: 'All services', href: '/services', note: 'Five service lines, one partner' },
+          { label: 'All services', href: '/services', note: 'Nine service lines, one partner' },
           { label: 'Careers', href: '/careers', note: 'Join the team in Jaipur' },
         ]}
       />

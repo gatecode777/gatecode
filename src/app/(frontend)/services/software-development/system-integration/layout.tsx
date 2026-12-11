@@ -4,13 +4,6 @@ export const metadata: Metadata = {
   title: 'Best Custom App Development & System Integration Services',
   description:
     'Custom Application Development, System Integration, Custom Software And App Development, And Integrated Management Services For Businesses.',
-  keywords: [
-    'custom application development services',
-    'system integration services',
-    'custom software development services',
-    'custom app development services',
-    'integrated management services',
-  ],
   alternates: {
     canonical: '/services/software-development/system-integration',
   },

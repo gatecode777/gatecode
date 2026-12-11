@@ -21,9 +21,6 @@ html[data-flow-tone='ink'] .navbar.scrolled {
   -webkit-backdrop-filter: none;
   pointer-events: none;
 }
-html.gc-nav-hidden .navbar {
-  transform: translate3d(0, calc(-100% - 12px), 0);
-}
 
 html .navbar__container {
   position: relative;

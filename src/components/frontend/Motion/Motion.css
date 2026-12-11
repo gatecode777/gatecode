@@ -102,16 +102,12 @@
   scale: none !important;
 }
 
-/* ---------- header hide on read ---------- */
+/* ---------- header (always visible) ---------- */
 .navbar {
   transition:
     transform 0.55s var(--gc-ease-out),
     background 0.3s ease,
     box-shadow 0.3s ease;
-}
-.gc-nav-hidden .navbar {
-  transform: translate3d(0, -112%, 0);
-  box-shadow: none;
 }
 
 /* ---------- reading progress ---------- */

@@ -9,23 +9,6 @@ import { SERVICES, WORK } from '@/content/work';
 export const metadata: Metadata = {
   title: 'Web & Software Development Portfolio | Gatecode Tech',
   description: 'Explore the Gatecode Technologies portfolio showcasing custom web development, mobile app engineering, UI/UX design, and digital marketing success stories.',
-  keywords: [
-    'web development portfolio',
-    'software development portfolio',
-    'it project portfolio',
-    'ui ux design portfolio',
-    'mobile app development portfolio',
-    'Web and Mobile App Development Portfolio',
-    'Custom Software Projects Showcase',
-    'Graphic Design and Branding Portfolio',
-    'Digital Marketing Case Studies and Work',
-    'Gatecode Technologies Project Portfolio',
-    'best web design portfolio in india',
-    'custom software engineering showcase',
-    'e commerce website portfolio',
-    'Figma UI UX design portfolio',
-    'full stack development project showcase'
-  ],
   alternates: {
     canonical: 'https://www.gatecode.in/portfolio',
   },

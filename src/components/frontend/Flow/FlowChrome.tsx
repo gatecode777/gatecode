@@ -75,10 +75,6 @@ export default function FlowChrome() {
   return (
     <div ref={rootRef} className="fl-chrome" aria-hidden="true">
       <div className="fl-backdrop" />
-      <div className="fl-rails">
-        <span />
-        <span />
-      </div>
     </div>
   );
 }

@@ -4,14 +4,6 @@ export const metadata: Metadata = {
   title: 'Affordable Social Media Marketing Services Agency',
   description:
     'Need affordable social media marketing services for small business? Our expert agency provides the best SMM marketing services to grow your brand.',
-  keywords: [
-    'affordable social media marketing services',
-    'social media marketing agency',
-    'smm marketing services',
-    'social media marketing services for small business',
-    'best smm marketing services',
-    'Gatecode Technologies',
-  ],
   alternates: {
     canonical: '/services/digital-marketing/smm',
   },

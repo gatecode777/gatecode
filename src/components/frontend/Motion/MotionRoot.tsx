@@ -109,30 +109,14 @@ export default function MotionRoot() {
       );
     }
 
-    // Reading progress + hide the header while reading down, show it when going up.
-    let navHidden = false;
-    let acc = 0;
+    // Reading progress. The header always stays on screen (sticky).
     let lastScale = -1;
-    const unsub = motion.subscribe((y, vel) => {
+    const unsub = motion.subscribe((y) => {
       const max = motion.max || 1;
       const s = Math.min(1, Math.max(0, y / max));
       if (barRef.current && Math.abs(s - lastScale) > 0.0005) {
         lastScale = s;
         barRef.current.style.transform = `scaleX(${s.toFixed(4)})`;
-      }
-      if (document.body.style.overflow === 'hidden') return;
-      acc = Math.sign(vel) === Math.sign(acc) ? acc + vel : vel;
-      if (y < 160) {
-        if (navHidden) {
-          navHidden = false;
-          html.classList.remove('gc-nav-hidden');
-        }
-      } else if (acc > 24 && !navHidden) {
-        navHidden = true;
-        html.classList.add('gc-nav-hidden');
-      } else if (acc < -24 && navHidden) {
-        navHidden = false;
-        html.classList.remove('gc-nav-hidden');
       }
     });
 

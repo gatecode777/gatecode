@@ -3,21 +3,6 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Accounting and Bookkeeping Services | Accounting Firm in India',
   description: 'Gatecode Technologies is a leading accounting services company in India. We provide outsourced accounting and bookkeeping services, GST filing, payroll management services, and financial solutions.',
-  keywords: [
-    'accounting services',
-    'accounting and bookkeeping services',
-    'accounting bookkeeping service',
-    'bookkeeping services in india',
-    'accounting services company in india',
-    'outsourced accounting and bookkeeping services',
-    'accounting and taxation firm in india',
-    'payroll management services',
-    'indian cost accounts service',
-    'gst filing goods and services tax',
-    'accounting software company',
-    'accounting firms',
-    'Gatecode Technologies'
-  ],
   alternates: {
     canonical: '/services/accounting',
   },
