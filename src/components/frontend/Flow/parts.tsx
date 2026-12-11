@@ -24,7 +24,6 @@ export function Words({ text, start = 0, accent = [] }: { text: string; start?: 
 export function Eyebrow({ index, children }: { index?: string; children: ReactNode }) {
   return (
     <p className="fl-eyebrow" data-reveal="fade">
-      {index ? <span className="fl-eyebrow__idx">( {index} )</span> : null}
       <span className="fl-eyebrow__rule" aria-hidden="true" />
       <span>{children}</span>
     </p>

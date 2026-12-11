@@ -139,7 +139,7 @@ export function ServicesDropdown({ isMobile, onItemClick }: DropdownProps) {
         <Groups groups={SERVICE_GROUPS} onItemClick={onItemClick} />
         <div className="nm-group nm-group--popular">
           <p className="nm-group__title">
-            <span className="nm-group__num">★</span>Popular
+            Popular
           </p>
           <ul className="nm-chips">
             {POPULAR.map((it) => (

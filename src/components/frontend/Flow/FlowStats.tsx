@@ -41,7 +41,6 @@ export default function FlowStats() {
               <span className="fl-stat__value">{s.text ? s.text : <CountUp to={s.to!} suffix={s.suffix} />}</span>
               <span className="fl-stat__label">{s.label}</span>
               <span className="fl-stat__note">{s.note}</span>
-              <span className="fl-stat__glow" aria-hidden="true" />
             </li>
           ))}
         </ul>

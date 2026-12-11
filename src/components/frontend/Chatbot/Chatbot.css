@@ -41,30 +41,6 @@
 }
 
 /* Pulsing Outer Glow Effect */
-.pulse-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: 50%;
-  background: rgba(15, 185, 177, 0.4);
-  z-index: 1;
-  animation: pulseOuter 2s infinite ease-out;
-  will-change: transform, opacity;
-}
-
-@keyframes pulseOuter {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  100% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
 
 /* 2. Premium Chat Window Wrapper */
 .chatbot-window {
@@ -112,36 +88,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.status-dot-wrapper {
-  position: relative;
-  width: 10px;
-  height: 10px;
-}
-
-.status-dot {
-  display: block;
-  width: 10px;
-  height: 10px;
-  background: #4ade80;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #4ade80;
-  animation: pulseDot 2s infinite;
-}
-
-@keyframes pulseDot {
-
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: scale(1.2);
-    opacity: 0.6;
-  }
 }
 
 .header-info h3 {

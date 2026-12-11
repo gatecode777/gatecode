@@ -18,7 +18,6 @@ export default function FlowHero() {
         </div>
         <div className="fl-hero__copy">
           <p className="fl-hero__eyebrow fl-load" style={{ '--i': 0 } as CSSVars}>
-            <span className="fl-pulse" aria-hidden="true" />
             Gatecode Technologies Pvt. Ltd. · Jaipur, India
           </p>
 

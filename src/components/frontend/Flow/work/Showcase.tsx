@@ -26,7 +26,6 @@ export default function Showcase({ work }: { work: Work }) {
               Screenshots
             </button>
             <button type="button" role="tab" aria-selected={view === 'live'} aria-controls="wx-show-panel" onClick={() => setView('live')}>
-              <span className="wx-live-dot" aria-hidden="true" />
               Live site
             </button>
           </div>

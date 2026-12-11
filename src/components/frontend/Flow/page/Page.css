@@ -827,7 +827,9 @@ html:not(.gc-js) .pg-track__viewport {
   white-space: nowrap;
 }
 .pg-ticker__star {
-  font-size: 0.4em;
+  font-size: 0.5em;
+  font-weight: 200;
+  opacity: 0.45;
   color: var(--accent);
 }
 .pg-ind__strip {
@@ -1760,7 +1762,7 @@ a.pg-contact__card:hover {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 .services-dropdown__heading {
-  font-family: ui-monospace, Menlo, monospace;
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1820,7 +1822,7 @@ a.pg-contact__card:hover {
   align-items: baseline;
   gap: 10px;
   margin: 0 0 6px;
-  font: 500 11px/1 ui-monospace, Menlo, monospace;
+  font: 500 11px/1 var(--font-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #0fb9b1;
@@ -1882,7 +1884,7 @@ a.pg-contact__card:hover {
 .ft-visit { border-bottom-color: rgba(255, 255, 255, 0.07); }
 .ft-address { color: rgba(234, 242, 251, 0.62); }
 .ft-col h2 {
-  font: 500 11px/1.2 ui-monospace, Menlo, monospace;
+  font: 500 11px/1.2 var(--font-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #0fb9b1;

@@ -65,7 +65,7 @@ function TickerRow({ copy }: { copy: number }) {
       {ticker.map((t) => (
         <li key={t} className="fl-ticker__item">
           <span>{t}</span>
-          <i aria-hidden="true">✦</i>
+          <i aria-hidden="true">/</i>
         </li>
       ))}
     </ul>
