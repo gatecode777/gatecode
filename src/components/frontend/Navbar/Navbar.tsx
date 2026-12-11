@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { ServicesDropdown, CompanyDropdown, TechnicalExpertiseDropdown } from '../NavbarDropdown/NavbarDropdown';
+import './NavbarCapsule.css';
 
 const navLinks = [
   { label: 'Company', path: '/about', hasDropdown: true },
@@ -79,7 +80,6 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="navbar__topbar" />
       <header ref={headerRef} className={`navbar${scrolled ? ' scrolled' : ''}`} id="header">
         <div className="navbar__container">
           <Link href="/" className="navbar__logo" aria-label="Gatecode Technologies Home" onClick={() => setActiveDropdown(null)}>
