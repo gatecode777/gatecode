@@ -187,7 +187,6 @@
             #0B0F1A 240deg 360deg);
     background-origin: border-box;
     background-clip: padding-box, border-box;
-    animation: rotateBorder 4s linear infinite;
 }
 
 .btn--outline:hover {
@@ -205,9 +204,7 @@
 }
 
 .btn--primary:hover {
-    background: linear-gradient(135deg, #08837c 0%, #0e7490 40%, #0d9488 70%, #08837c 100%);
-    background-size: 200% 200%;
-    animation: gradientShift 1.5s ease infinite;
+    background: #0a9c94;
     border-color: transparent;
     box-shadow: 0 6px 20px rgba(8, 131, 124, 0.45);
     transform: translateY(-1px);

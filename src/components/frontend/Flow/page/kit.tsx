@@ -167,7 +167,6 @@ export function Plate({
       <span className="fl-smoke__corner fl-smoke__corner--br" />
       {label ? (
         <div className="pg-plate__label">
-          <span className="fl-smoke__dot" />
           <span>{label}</span>
         </div>
       ) : null}
@@ -258,7 +257,6 @@ export function PageHero(p: HeroProps) {
     <>
       <Crumbs trail={p.crumbs} />
       <p className="pg-hero__eyebrow fl-load" style={{ '--i': 1 } as CSSVars}>
-        <span className="fl-pulse" aria-hidden="true" />
         {p.eyebrow}
       </p>
       <h1 className={titleCls}>
@@ -725,7 +723,7 @@ export function Industries({
           <li key={t}>
             <span>{t}</span>
             <span className="pg-ticker__star" aria-hidden="true">
-              ✦
+              /
             </span>
           </li>
         ))}

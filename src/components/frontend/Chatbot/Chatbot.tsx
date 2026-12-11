@@ -210,7 +210,6 @@ export default function Chatbot() {
           onClick={() => setIsOpen(true)}
           aria-label="Open support chat"
         >
-          <span className="pulse-glow" />
           <FiMessageSquare className="trigger-icon" />
         </button>
       )}
@@ -221,9 +220,6 @@ export default function Chatbot() {
           {/* Header */}
           <div className="chatbot-header">
             <div className="header-info">
-              <div className="status-dot-wrapper">
-                <span className="status-dot" />
-              </div>
               <div>
                 <h3>Gatecode AI Assistant</h3>
                 <span className="status-text">Online • Standard Support</span>
