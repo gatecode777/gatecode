@@ -50,7 +50,7 @@
   --intro: 0.1s;
 }
 
-/* header height (15px top strip + navbar) per Navbar.css breakpoints */
+/* header height; the floating capsule header (NavbarCapsule.css) overrides --nav-h */
 @media (max-width: 968px) {
   .flow {
     --nav-h: 85px;
@@ -114,12 +114,7 @@
   color: var(--accent);
   transition: color 0.9s var(--gc-ease-io);
 }
-
-/* muted copy keeps its own colour so reveals can still fade opacity */
 .fl-clients__lead,
-.fl-services__sub,
-.fl-services__caption p,
-.fl-svc__mobile-desc,
 .fl-manifesto__foot p,
 .fl-caps__sub,
 .fl-cap__desc,
@@ -865,198 +860,6 @@ html[data-flow-tone='ink'] .navbar__hamburger:hover {
 }
 
 /* ---------- 03 · services ---------- */
-.fl-services {
-  position: relative;
-  height: 500vh;
-  scroll-margin-top: 0;
-}
-.fl-services__stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding-top: clamp(80px, 11vh, 128px);
-  padding-bottom: clamp(26px, 5vh, 56px);
-}
-.fl-services__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 0 40px;
-}
-.fl-services__head .fl-eyebrow {
-  flex-basis: 100%;
-  margin-bottom: clamp(14px, 2vh, 24px);
-}
-.fl-services__sub {
-  max-width: 28ch;
-  font-size: 16px;
-  text-align: right;
-}
-.fl-services__body {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: clamp(32px, 5vw, 96px);
-  margin-top: clamp(24px, 4.5vh, 56px);
-}
-.fl-services__list {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.fl-svc {
-  --dist: max(var(--step, 0) - var(--i), var(--i) - var(--step, 0));
-  --on: clamp(0, 1 - var(--dist), 1);
-  border-top: 1px solid var(--line);
-}
-.fl-svc:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.fl-svc__link,
-.flow .fl-svc__link:hover {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: clamp(12px, 2.3vh, 26px) 0;
-  color: inherit;
-}
-.fl-svc__link {
-  opacity: calc(0.3 + var(--on) * 0.7);
-  transition: opacity 0.5s ease;
-}
-.fl-svc__link:hover,
-.fl-svc__link:focus-visible {
-  opacity: 1;
-}
-.fl-svc__num {
-  font: 500 11.5px/1 var(--mono);
-  letter-spacing: 0.12em;
-  color: var(--accent);
-}
-.fl-svc__title {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: clamp(28px, 3.3vw, 58px);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  transform: translate3d(calc(var(--on) * 14px), 0, 0);
-  transition: transform 0.8s var(--gc-ease-out);
-}
-.fl-svc__arrow {
-  width: 22px;
-  height: 22px;
-  opacity: var(--on);
-  transform: rotate(calc((1 - var(--on)) * -45deg));
-  transition:
-    opacity 0.5s ease,
-    transform 0.7s var(--gc-ease-out);
-}
-.fl-svc__mobile-media,
-.fl-svc__mobile-desc {
-  display: none;
-}
-
-.fl-services__plate {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.fl-services__counter {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-  font: 500 11.5px/1.2 var(--mono);
-  letter-spacing: 0.12em;
-}
-.fl-odometer {
-  display: inline-block;
-  height: 1.2em;
-  overflow: clip;
-  color: var(--accent);
-}
-.fl-odometer__track {
-  display: flex;
-  flex-direction: column;
-  transform: translate3d(0, calc(var(--step, 0) * -1.2em), 0);
-  transition: transform 0.7s var(--gc-ease-out);
-}
-.fl-odometer__track span {
-  display: block;
-  height: 1.2em;
-}
-.fl-services__frame {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #d8dcd6;
-}
-.fl-services__img {
-  --dist: max(var(--step, 0) - var(--i), var(--i) - var(--step, 0));
-  --on: clamp(0, 1 - var(--dist), 1);
-  position: absolute;
-  inset: 0;
-  opacity: var(--on);
-  transform: scale(calc(1.1 - var(--on) * 0.1));
-  transition:
-    opacity 0.8s ease,
-    transform 1.4s var(--gc-ease-out);
-}
-.fl-services__captions {
-  display: grid;
-  margin-top: 16px;
-}
-.fl-services__caption {
-  --dist: max(var(--step, 0) - var(--i), var(--i) - var(--step, 0));
-  --on: clamp(0, 1 - var(--dist), 1);
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  opacity: var(--on);
-  transform: translate3d(0, calc((1 - var(--on)) * 12px), 0);
-  transition:
-    opacity 0.5s ease,
-    transform 0.7s var(--gc-ease-out);
-  pointer-events: none;
-}
-.fl-services__caption p {
-  max-width: 40ch;
-  font-size: 15px;
-  line-height: 1.55;
-}
-.fl-services__caption ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.fl-services__caption li {
-  padding: 7px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 500 10.5px/1 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-@media (max-height: 780px) and (min-width: 901px) {
-  .fl-svc__title {
-    font-size: clamp(24px, 2.5vw, 40px);
-  }
-  .fl-services__sub {
-    display: none;
-  }
-}
 
 /* ---------- 04 · stats ---------- */
 .fl-stats {
@@ -1895,51 +1698,6 @@ html:not(.gc-js) .fl-caps__viewport,
 }
 
 @media (max-width: 900px) {
-  .fl-services {
-    height: auto;
-  }
-  .fl-services__stage {
-    position: relative;
-    height: auto;
-    padding-block: clamp(96px, 16vw, 140px) 40px;
-  }
-  .fl-services__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .fl-services__sub {
-    text-align: left;
-  }
-  .fl-services__body {
-    display: block;
-  }
-  .fl-services__plate {
-    display: none;
-  }
-  .fl-svc__link {
-    opacity: 1;
-  }
-  .fl-svc__title {
-    transform: none;
-  }
-  .fl-svc__arrow {
-    opacity: 1;
-    transform: none;
-  }
-  .fl-svc__mobile-media {
-    display: block;
-    position: relative;
-    aspect-ratio: 16 / 10;
-    border-radius: 16px;
-    overflow: hidden;
-    margin: 2px 0 14px;
-  }
-  .fl-svc__mobile-desc {
-    display: block;
-    padding-bottom: 22px;
-    font-size: 15px;
-  }
 
   .fl-clients__head,
   .fl-stats__top {
@@ -2151,10 +1909,6 @@ html:not(.gc-js) .fl-caps__viewport,
   }
 }
 
-.fl-smoke.fl-services__frame {
-  background: #0b0d0f;
-  isolation: isolate;
-}
 .fl-smoke::before {
   /* faint vignette so the cloud sits in depth */
   content: '';
@@ -2164,12 +1918,7 @@ html:not(.gc-js) .fl-caps__viewport,
   pointer-events: none;
   background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55));
 }
-.fl-smoke .fl-services__img {
-  display: none;
-}
-.fl-smoke:has(canvas[data-fallback]) .fl-services__img {
-  display: block;
-}
+
 .fl-smoke__canvas {
   position: absolute;
   inset: 0;
@@ -2216,18 +1965,7 @@ html:not(.gc-js) .fl-caps__viewport,
   bottom: 22px;
   right: 18px;
 }
-.fl-smoke__label {
-  position: absolute;
-  z-index: 3;
-  left: 22px;
-  right: 50px;
-  bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: #f2f6f4;
-  pointer-events: none;
-}
+
 .fl-smoke__dot {
   flex: none;
   width: 8px;
@@ -2240,38 +1978,6 @@ html:not(.gc-js) .fl-caps__viewport,
   50% {
     opacity: 0.35;
   }
-}
-.fl-smoke__count {
-  display: inline-flex;
-  font: 500 15px/1.2 var(--body);
-  color: rgba(242, 246, 244, 0.5);
-  font-variant-numeric: tabular-nums;
-}
-.fl-smoke__count .fl-odometer {
-  color: rgba(242, 246, 244, 0.5);
-}
-.fl-smoke__names {
-  display: grid;
-  font: 500 17px/1.2 var(--display);
-  letter-spacing: -0.01em;
-}
-.fl-smoke__names span {
-  --dist: max(var(--step, 0) - var(--i), var(--i) - var(--step, 0));
-  --on: clamp(0, 1 - var(--dist), 1);
-  grid-area: 1 / 1;
-  opacity: var(--on);
-  filter: blur(calc((1 - var(--on)) * 6px));
-  transform: translate3d(0, calc((var(--i) - var(--step, 0)) * 10px), 0);
-  transition:
-    opacity 0.6s ease,
-    filter 0.6s ease,
-    transform 0.8s var(--gc-ease-out);
-}
-.fl-services__plate:has(.fl-smoke) .fl-services__counter {
-  display: none;
-}
-.fl-services__plate:has(.fl-smoke) .fl-services__captions {
-  margin-top: 18px;
 }
 
 /* ---------- more smoke: manifesto, stats, CTA ---------- */
@@ -2350,60 +2056,6 @@ html:not(.gc-js) .fl-caps__viewport,
   background:
     linear-gradient(165deg, rgba(15, 185, 177, 0.17), rgba(14, 58, 93, 0.16) 55%, rgba(128, 128, 128, 0.04)),
     rgba(7, 11, 16, 0.9);
-}
-
-/* Services, desktop: the heading moves into the left column so the particle
-   plate can run the full height of the pinned stage on the right. */
-@media (min-width: 901px) {
-  .fl-services__stage {
-    display: grid;
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    column-gap: clamp(32px, 4.5vw, 88px);
-  }
-  .fl-services__body {
-    display: contents;
-  }
-  .fl-services__head {
-    grid-column: 1;
-    grid-row: 1;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    gap: 0;
-  }
-  .fl-services__head .fl-eyebrow {
-    flex-basis: auto;
-  }
-  .fl-services__head .fl-h2 {
-    font-size: clamp(34px, min(3.7vw, 6.6vh), 66px);
-  }
-  .fl-services__sub {
-    margin-top: clamp(10px, 1.6vh, 18px);
-    text-align: left;
-  }
-  .fl-services__list {
-    grid-column: 1;
-    grid-row: 2;
-    min-height: 0;
-    justify-content: flex-end;
-    margin-top: clamp(18px, 3.4vh, 44px);
-  }
-  .fl-svc__link,
-  .flow .fl-svc__link:hover {
-    padding-block: clamp(8px, 1.9vh, 24px);
-  }
-  .fl-svc__title {
-    font-size: clamp(24px, min(3vw, 5.2vh), 54px);
-  }
-  .fl-services__plate {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    min-height: 0;
-  }
-  .fl-services__plate:has(.fl-smoke) .fl-services__captions {
-    margin-top: clamp(12px, 2vh, 18px);
-  }
 }
 
 /* ---------- perf: tone fades only where they can be seen ---------- */

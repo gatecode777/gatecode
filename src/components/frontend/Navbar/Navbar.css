@@ -44,12 +44,6 @@
     --radius-full: 50px;
 }
 
-.navbar__topbar {
-    width: 100%;
-    height: 15px;
-    background: linear-gradient(135deg, #0FB9B1 0%, #0E3A5D 50%, #0B0F1A 100%);
-}
-
 .navbar {
     position: sticky;
     top: 0;
@@ -350,10 +344,6 @@
 }
 
 @media (max-width: 1024px) {
-    .navbar__topbar {
-        background: #0FB9B1;
-    }
-
     .navbar__container {
         padding: 0 24px;
     }

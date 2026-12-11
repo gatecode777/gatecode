@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow, Eyebrow, Words, type CSSVars } from './parts';
 import SmokeField from './SmokeField';
+import ServicesRail from './ServicesRail';
+import './Services.css';
 
 const services = [
   {
@@ -46,109 +48,77 @@ const services = [
   },
 ];
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
 /**
- * Pinned service index: the list on the left, a cross-fading image plate on
- * the right. The engine sets `--step` (0–4); CSS does the cross-fade.
+ * Services: a full-screen dark scene, pinned while you scroll.
+ * Step 0 is the heading; steps 1–5 are one service each. The engine sets
+ * `--p` (0–1) and `--step`/`data-step`; the particles morph per step and
+ * CSS rolls the service text in and out. Below 900px (and without JS) it
+ * becomes a plain stacked list.
  */
 export default function FlowServices() {
+  const steps = services.length + 1;
   return (
     <section
-      className="fl-services"
+      className="fl-sx"
       id="services"
-      data-zone="paper"
+      data-zone="ink"
       data-chapter="Services"
       data-scene="pin"
-      data-steps={services.length}
-      aria-labelledby="fl-services-title"
+      data-steps={steps}
+      aria-labelledby="fl-sx-title"
+      style={{ '--n': services.length, '--steps': steps } as CSSVars}
     >
-      <div className="fl-services__stage fl-wrap">
-        <header className="fl-services__head">
-          <Eyebrow index="03">Our services</Eyebrow>
-          <h2 id="fl-services-title" className="fl-h2" data-reveal="words">
-            <Words text="Five service lines, one trusted partner." accent={[0, 1, 2]} />
-          </h2>
-          <p className="fl-services__sub" data-reveal style={{ '--d': 120 } as CSSVars}>
-            Choose what you need, or let us run it all.
-          </p>
-        </header>
+      <div className="fl-sx__stage">
+        <div className="fl-sx__field" aria-hidden="true">
+          <SmokeField
+            shapes={['core', 'browser', 'hub', 'chart', 'data', 'growth']}
+            count={80000}
+            className="fl-sx__canvas"
+          />
+        </div>
 
-        <div className="fl-services__body">
-          <ol className="fl-services__list">
+        <div className="fl-sx__inner fl-wrap">
+          <header className="fl-sx__head">
+            <Eyebrow index="03">Our services</Eyebrow>
+            <h2 id="fl-sx-title" className="fl-sx__title" data-reveal="words">
+              <Words text="Five service lines, one trusted partner." accent={[0, 1, 2]} />
+            </h2>
+            <p className="fl-sx__sub">
+              Choose what you need, or let us run it all. Scroll to walk through each one.
+            </p>
+          </header>
+
+          <ol className="fl-sx__list">
             {services.map((s, i) => (
-              <li key={s.title} className="fl-svc" style={{ '--i': i } as CSSVars}>
-                <Link href={s.link} className="fl-svc__link" data-cursor="Explore">
-                  <span className="fl-svc__num">0{i + 1}</span>
-                  <span className="fl-svc__title">{s.title}</span>
-                  <Arrow className="fl-svc__arrow" />
-                </Link>
-                <div className="fl-svc__mobile-media">
+              <li key={s.title} className="fl-sx__item" style={{ '--i': i + 1 } as CSSVars}>
+                <div className="fl-sx__num" aria-hidden="true">
+                  {pad(i + 1)}
+                </div>
+                <h3 className="fl-sx__name">
+                  <span className="fl-sx__mask">
+                    <span>{s.title}</span>
+                  </span>
+                </h3>
+                <div className="fl-sx__media">
                   <Image src={s.image} alt={s.alt} fill sizes="(max-width: 900px) 92vw, 1px" className="fl-cover" />
                 </div>
-                <p className="fl-svc__mobile-desc">{s.desc}</p>
+                <p className="fl-sx__desc">{s.desc}</p>
+                <ul className="fl-sx__tags">
+                  {s.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <Link href={s.link} className="fl-sx__cta" data-cursor="Explore">
+                  Explore {s.title}
+                  <Arrow className="fl-sx__arrow" />
+                </Link>
               </li>
             ))}
           </ol>
 
-          <div className="fl-services__plate" aria-hidden="true">
-            <div className="fl-services__counter">
-              <span className="fl-odometer">
-                <span className="fl-odometer__track">
-                  {services.map((_, i) => (
-                    <span key={i}>0{i + 1}</span>
-                  ))}
-                </span>
-              </span>
-              <span>/ 0{services.length}</span>
-            </div>
-            <div className="fl-services__frame fl-smoke">
-              {/* shown only if WebGL is unavailable */}
-              {services.map((s, i) => (
-                <div key={s.title} className="fl-services__img" style={{ '--i': i } as CSSVars}>
-                  <Image src={s.image} alt="" fill sizes="(max-width: 900px) 1px, 46vw" className="fl-cover" />
-                </div>
-              ))}
-              <SmokeField
-                shapes={['browser', 'hub', 'chart', 'data', 'growth']}
-                count={70000}
-                className="fl-smoke__canvas"
-              />
-              <span className="fl-smoke__corner fl-smoke__corner--tl" />
-              <span className="fl-smoke__corner fl-smoke__corner--tr" />
-              <span className="fl-smoke__corner fl-smoke__corner--br" />
-              <div className="fl-smoke__label">
-                <span className="fl-smoke__dot" />
-                <span className="fl-smoke__count">
-                  <span className="fl-odometer">
-                    <span className="fl-odometer__track">
-                      {services.map((_, i) => (
-                        <span key={i}>0{i + 1}</span>
-                      ))}
-                    </span>
-                  </span>
-                  &nbsp;/ 0{services.length}
-                </span>
-                <span className="fl-smoke__names">
-                  {services.map((s, i) => (
-                    <span key={s.title} style={{ '--i': i } as CSSVars}>
-                      {s.title}
-                    </span>
-                  ))}
-                </span>
-              </div>
-            </div>
-            <div className="fl-services__captions">
-              {services.map((s, i) => (
-                <div key={s.title} className="fl-services__caption" style={{ '--i': i } as CSSVars}>
-                  <p>{s.desc}</p>
-                  <ul>
-                    {s.tags.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ServicesRail names={services.map((s) => s.title)} />
         </div>
       </div>
     </section>

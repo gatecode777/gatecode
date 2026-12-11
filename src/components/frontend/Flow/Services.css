@@ -1,0 +1,382 @@
+/* ---------- 03 · services: full-screen pinned scene ----------
+   Engine sets on .fl-sx: --p (0–1 over the pinned stretch), --step and data-step
+   (0 = heading, 1–5 = services). Items use --i (1–5). */
+
+.fl-sx {
+  --sx-bg: #070b10;
+  position: relative;
+  height: calc(var(--steps, 6) * 100vh);
+  background:
+    radial-gradient(70% 60% at 72% 48%, rgba(15, 185, 177, 0.1), transparent 70%),
+    radial-gradient(50% 50% at 10% 100%, rgba(14, 58, 93, 0.35), transparent 70%),
+    var(--sx-bg);
+  color: #eef3f2;
+  --fg: #eef3f2;
+  --fg-mute: rgba(238, 243, 242, 0.66);
+  --accent: #5fe3da;
+  --line: rgba(255, 255, 255, 0.12);
+}
+.fl-sx__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* particles: full height, right of centre, edges dissolve into the section */
+.fl-sx__field {
+  position: absolute;
+  inset: 0 0 0 34%;
+  -webkit-mask-image: radial-gradient(62% 66% at 55% 50%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(62% 66% at 55% 50%, #000 52%, transparent 100%);
+  transform: translate3d(0, calc((var(--p, 0) - 0.5) * -40px), 0);
+}
+.fl-sx__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fl-sx__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-top: calc(var(--nav-h, 96px) + clamp(16px, 4vh, 48px));
+  padding-bottom: clamp(64px, 9vh, 92px);
+}
+
+/* ---- heading (step 0) ---- */
+.fl-sx__head {
+  grid-area: 1 / 1;
+  align-self: center;
+  width: min(56%, 860px);
+  transition:
+    opacity 0.7s ease,
+    transform 1s var(--gc-ease-out);
+}
+.fl-sx__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(46px, min(5.8vw, 10vh), 104px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.fl-sx__sub {
+  max-width: 34ch;
+  margin-top: clamp(16px, 3vh, 32px);
+  color: var(--fg-mute);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.fl-sx:not([data-step='0']) .fl-sx__head {
+  opacity: 0;
+  transform: translate3d(0, -60px, 0);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    transform 0.8s var(--gc-ease-out),
+    visibility 0s 0.5s;
+}
+
+/* ---- one service at a time ---- */
+.fl-sx__list {
+  grid-area: 1 / 1;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-sx__item {
+  --d: calc(var(--i) - var(--step, 0));
+  --dir: clamp(-1, var(--d), 1);
+  --on: clamp(0, 1 - max(var(--d), var(--d) * -1), 1);
+  /* progress inside this service's stretch, 0 → 1 */
+  --lp: clamp(0, var(--p, 0) * var(--steps, 6) - var(--i), 1);
+  grid-area: 1 / 1;
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  width: min(46%, 620px);
+  visibility: hidden;
+  pointer-events: none;
+}
+.fl-sx[data-step='1'] .fl-sx__item:nth-child(1),
+.fl-sx[data-step='2'] .fl-sx__item:nth-child(2),
+.fl-sx[data-step='3'] .fl-sx__item:nth-child(3),
+.fl-sx[data-step='4'] .fl-sx__item:nth-child(4),
+.fl-sx[data-step='5'] .fl-sx__item:nth-child(5) {
+  visibility: visible;
+  pointer-events: auto;
+}
+/* keep the outgoing item painted while it animates away */
+.fl-sx__item {
+  transition: visibility 0s 0.8s;
+}
+.fl-sx[data-step='1'] .fl-sx__item:nth-child(1),
+.fl-sx[data-step='2'] .fl-sx__item:nth-child(2),
+.fl-sx[data-step='3'] .fl-sx__item:nth-child(3),
+.fl-sx[data-step='4'] .fl-sx__item:nth-child(4),
+.fl-sx[data-step='5'] .fl-sx__item:nth-child(5) {
+  transition: visibility 0s 0s;
+}
+
+.fl-sx__num {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(90px, min(13vw, 22vh), 230px);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(95, 227, 218, 0.55);
+  opacity: var(--on);
+  transform: translate3d(0, calc(var(--dir) * 50% + (0.5 - var(--lp)) * 24px), 0);
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s var(--gc-ease-out);
+}
+.fl-sx__name {
+  margin: clamp(10px, 2vh, 22px) 0 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(44px, min(5.6vw, 9.5vh), 104px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.fl-sx__mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+}
+.fl-sx__mask > span {
+  display: block;
+  transform: translate3d(0, calc(var(--dir) * 110%), 0);
+  transition: transform 0.95s var(--gc-ease-out);
+}
+.fl-sx__desc,
+.fl-sx__tags,
+.fl-sx__cta {
+  opacity: var(--on);
+  transform: translate3d(0, calc(var(--dir) * 28px), 0);
+  transition:
+    opacity 0.55s ease,
+    transform 0.9s var(--gc-ease-out);
+}
+.fl-sx__desc {
+  max-width: 38ch;
+  margin: clamp(16px, 2.6vh, 28px) 0 0;
+  color: var(--fg-mute);
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.55;
+  transition-delay: 0.08s;
+}
+.fl-sx__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: clamp(16px, 2.4vh, 26px) 0 0;
+  padding: 0;
+  list-style: none;
+  transition-delay: 0.14s;
+}
+.fl-sx__tags li {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fl-sx__cta,
+.flow .fl-sx__cta:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(20px, 3.4vh, 36px);
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: #0fb9b1;
+  color: #041014;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition-delay: 0.2s;
+}
+.fl-sx__cta:hover {
+  background: #5fe3da;
+}
+.fl-sx__cta:focus-visible {
+  outline: 2px solid #5fe3da;
+  outline-offset: 3px;
+}
+.fl-sx__arrow {
+  width: 16px;
+  height: 16px;
+}
+.fl-sx__media {
+  display: none;
+}
+
+/* ---- progress rail ---- */
+.fl-sx__rail {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+  margin-right: 76px;
+}
+.fl-sx__seg {
+  --d: calc(var(--i) - var(--step, 0));
+  --on: clamp(0, 1 - max(var(--d), var(--d) * -1), 1);
+  --fill: clamp(0, var(--p, 0) * var(--steps, 6) - var(--i), 1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fl-sx__bar {
+  position: relative;
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.fl-sx__bar span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0fb9b1, #5fe3da);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+}
+.fl-sx__label {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: calc(0.42 + var(--on) * 0.58);
+  transition: opacity 0.4s ease;
+}
+.fl-sx__idx {
+  margin-right: 6px;
+  color: var(--accent);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+}
+.fl-sx__seg:hover .fl-sx__label {
+  opacity: 1;
+}
+.fl-sx__seg:focus-visible {
+  outline: 2px solid #5fe3da;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .fl-sx__tags {
+    display: none;
+  }
+}
+
+/* ---------- stacked layout: small screens, no JS, reduced motion ---------- */
+@media (max-width: 900px) {
+  .fl-sx {
+    height: auto;
+  }
+  .fl-sx__stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .fl-sx__field {
+    inset: 0 0 auto 0;
+    height: 80vh;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent);
+    mask-image: linear-gradient(#000 40%, transparent);
+    opacity: 0.6;
+    transform: none;
+  }
+  .fl-sx__inner {
+    display: block;
+    height: auto;
+    padding-block: clamp(96px, 18vw, 140px) 64px;
+  }
+  .fl-sx__head,
+  .fl-sx:not([data-step='0']) .fl-sx__head {
+    width: auto;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .fl-sx__title {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+  .fl-sx__list {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    margin-top: 56px;
+  }
+  .fl-sx__item,
+  .fl-sx__item[class] {
+    width: 100%;
+    visibility: visible;
+    pointer-events: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .fl-sx__num,
+  .fl-sx__mask > span,
+  .fl-sx__desc,
+  .fl-sx__tags,
+  .fl-sx__cta {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .fl-sx__num {
+    font-size: 64px;
+  }
+  .fl-sx__name {
+    font-size: clamp(34px, 9vw, 52px);
+  }
+  .fl-sx__media {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-top: 18px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .fl-sx__tags {
+    display: flex;
+  }
+  .fl-sx__rail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-sx__head,
+  .fl-sx__num,
+  .fl-sx__mask > span,
+  .fl-sx__desc,
+  .fl-sx__tags,
+  .fl-sx__cta,
+  .fl-sx__field {
+    transition-duration: 0.01s;
+  }
+}
