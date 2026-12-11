@@ -3,17 +3,6 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Best Website Development Company In Jaipur',
   description: 'Gatecode Technologies is a trusted web development company in Jaipur, delivering custom, SEO-friendly websites to 100+ businesses. Get a free quote',
-  keywords: [
-    'web development services',
-    'website development services',
-    'website design services',
-    'website redesign services',
-    'web design services',
-    'best website development company',
-    'website development',
-    'website development company',
-    'website programming company'
-  ],
   alternates: {
     canonical: '/services/web-development',
   },

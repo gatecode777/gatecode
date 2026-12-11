@@ -11,8 +11,8 @@ import './frontend.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.gatecode.in'),
-  title: 'Best Software Development Company | It Solutions',
-  description: 'Looking for the best software development companies? We provide top-tier IT software development services to scale and transform your business.',
+  title: 'Software Development & IT Services Company in Jaipur | Gatecode',
+  description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing for businesses across India. Based in Jaipur.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [{ url: '/images/og-default.webp', width: 1200, height: 630, alt: 'Gatecode Technologies' }],
-    title: 'Best Software Development Company | It Solutions',
-    description: 'Looking for the best software development companies? We provide top-tier IT software development services to scale and transform your business.',
+    title: 'Software Development & IT Services Company in Jaipur | Gatecode',
+    description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing for businesses across India. Based in Jaipur.',
     url: 'https://www.gatecode.in',
     siteName: 'Gatecode Technologies',
     locale: 'en_US',
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   twitter: {
     images: ['/images/og-default.webp'],
     card: 'summary_large_image',
-    title: 'Best Software Development Company | It Solutions',
-    description: 'Looking for the best software development companies? We provide top-tier IT software development services to scale and transform your business.',
+    title: 'Software Development & IT Services Company in Jaipur | Gatecode',
+    description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing for businesses across India. Based in Jaipur.',
   },
 };
 

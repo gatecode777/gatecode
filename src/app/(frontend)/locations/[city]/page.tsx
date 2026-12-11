@@ -16,7 +16,6 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   return {
     title: { absolute: city.meta.title },
     description: city.meta.description,
-    keywords: city.meta.keywords,
     alternates: { canonical: `/locations/${city.slug}` },
     openGraph: {
       title: city.meta.title,

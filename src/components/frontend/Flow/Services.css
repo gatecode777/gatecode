@@ -380,3 +380,10 @@
     transition-duration: 0.01s;
   }
 }
+
+.fl-sx__all {
+  color: var(--teal-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  pointer-events: auto;
+}

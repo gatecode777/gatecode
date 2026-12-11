@@ -3,22 +3,6 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Software Development Company in Jaipur | Custom Software Services | Gatecode',
   description: 'Gatecode is a software development company in Jaipur building custom software, CRM, ERP and integrations for businesses across India and worldwide.',
-  keywords: [
-    'software development company',
-    'custom software development company',
-    'custom software development services',
-    'software development services',
-    'software development company in india',
-    'custom software development company in india',
-    'software application development services',
-    'enterprise application software',
-    'enterprise software development',
-    'custom crm development services',
-    'erp software development services',
-    'b2b software',
-    'embedded software development services',
-    'Gatecode Technologies'
-  ],
   alternates: {
     canonical: '/services/software-development',
   },

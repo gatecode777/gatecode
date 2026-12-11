@@ -4,14 +4,6 @@ export const metadata: Metadata = {
   title: 'Top-rated Lead Generation Company & Services Agency',
   description:
     'Looking for a top lead generation company? Our lead generation agency provides expert lead generation services to boost sales for small businesses',
-  keywords: [
-    'top lead generation company',
-    'lead generation services agency',
-    'lead generation agency',
-    'lead generation services to boost sales',
-    'lead generation for small businesses',
-    'Gatecode Technologies',
-  ],
   alternates: {
     canonical: '/services/digital-marketing/lead-generation',
   },

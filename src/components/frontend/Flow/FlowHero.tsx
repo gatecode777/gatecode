@@ -17,10 +17,6 @@ export default function FlowHero() {
           <SmokeField shapes={['portal']} count={45000} className="fl-hero__smoke-canvas" />
         </div>
         <div className="fl-hero__copy">
-          <p className="fl-hero__eyebrow fl-load" style={{ '--i': 0 } as CSSVars}>
-            Gatecode Technologies Pvt. Ltd. · Jaipur, India
-          </p>
-
           <h1 className="fl-hero__title">
             <span className="fl-line">
               <span className="fl-load-up" style={{ '--i': 1 } as CSSVars}>One team</span>

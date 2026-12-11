@@ -6,18 +6,6 @@ import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page
 export const metadata: Metadata = {
   title: 'Software Engagement Process & Models | Gatecode Tech',
   description: 'Discover the transparent software engagement process at Gatecode Technologies. Explore our agile IT development workflows, dedicated engineering teams, and fixed-price project models.',
-  keywords: [
-    'software engagement models',
-    'agile software development process',
-    'IT engagement process',
-    'dedicated software development team model',
-    'software project development methodology',
-    'Gatecode engagement process',
-    'requirement analysis & discovery',
-    'IT outsourcing workflow',
-    'fixed price vs dedicated team model',
-    'Gatecode Technologies'
-  ],
   alternates: {
     canonical: 'https://www.gatecode.in/engagement-process',
   },

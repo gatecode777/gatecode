@@ -121,6 +121,13 @@
     white-space: nowrap;
 }
 
+.navbar__link--button {
+    background: none;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
 .navbar__item-wrapper.dropdown-active .navbar__link {
     color: var(--color-primary);
     background: rgba(13, 148, 136, 0.06);

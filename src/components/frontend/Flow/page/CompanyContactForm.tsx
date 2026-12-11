@@ -70,7 +70,7 @@ export default function CompanyContactForm() {
     <label className={`fl-field${full ? ' fl-field--full' : ''}`}>
       <span className="fl-field__label">{label}</span>
       <input value={form[k]} onChange={(e) => upd(k, e.target.value)} aria-invalid={!!errors[k]} {...props} />
-      {errors[k] && <span className="fl-field__err">{errors[k]}</span>}
+      {errors[k] && <span className="fl-field__err" role="alert">{errors[k]}</span>}
     </label>
   );
 
@@ -104,9 +104,9 @@ export default function CompanyContactForm() {
         <label className="fl-field fl-field--full">
           <span className="fl-field__label">Message*</span>
           <textarea rows={4} placeholder="Tell us a little more…" value={form.message} onChange={(e) => upd('message', e.target.value)} aria-invalid={!!errors.message} />
-          {errors.message && <span className="fl-field__err">{errors.message}</span>}
+          {errors.message && <span className="fl-field__err" role="alert">{errors.message}</span>}
         </label>
-        {errors.submit && <p className="fl-field__err fl-field__err--submit">{errors.submit}</p>}
+        {errors.submit && <p className="fl-field__err fl-field__err--submit" role="alert">{errors.submit}</p>}
         <button type="submit" className="fl-btn fl-btn--solid fl-form__submit" disabled={submitting}>
           <span>{submitting ? 'Sending…' : 'Send message'}</span>
           {!submitting && <Arrow />}

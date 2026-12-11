@@ -6,17 +6,6 @@ import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page
 export const metadata: Metadata = {
   title: 'IT & Software Internship Program in India | Gatecode Technologies',
   description: 'Kickstart your IT career with the Gatecode Technologies internship program. Gain hands-on live project experience, mentorship in software development, web design & digital marketing.',
-  keywords: [
-    'software engineering internship',
-    'web development internship in India',
-    'IT internship Jaipur',
-    'React developer internship',
-    'fresher IT internship',
-    'Gatecode Technologies internship',
-    'UI UX design internship',
-    'digital marketing internship',
-    'Gatecode Technologies'
-  ],
   alternates: {
     canonical: 'https://www.gatecode.in/internship',
   },

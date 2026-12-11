@@ -3,17 +3,6 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Get Started | Hire Software & Web Developers | Gatecode',
   description: 'Start your digital transformation journey with Gatecode Technologies. Share your requirements for custom software development, web & mobile app engineering, and digital solutions.',
-  keywords: [
-    'get started IT project',
-    'share software requirements',
-    'hire software development company',
-    'custom web development estimate',
-    'start software project India',
-    'Gatecode Technologies get started',
-    'custom software engineering consultation',
-    'mobile app project estimate',
-    'Gatecode Technologies'
-  ],
   alternates: {
     canonical: 'https://www.gatecode.in/get-started',
   },

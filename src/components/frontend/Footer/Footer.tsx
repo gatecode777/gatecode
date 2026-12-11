@@ -28,10 +28,10 @@ const expertiseLinks = [
   { name: 'Web Developers', slug: 'web-developers' },
   { name: 'App Developers', slug: 'app-developers' },
   { name: 'E-Commerce & CMS', slug: 'e-commerce-cms' },
-  { name: 'Java Script Developers', slug: 'javascript-developers' },
+  { name: 'JavaScript Developers', slug: 'javascript-developers' },
   { name: 'UI/UX Designers', slug: 'ui-ux-designers' },
   { name: 'Graphic Designers', slug: 'graphic-designers' },
-  { name: 'Digital Marketer', slug: 'digital-marketer' },
+  { name: 'Digital Marketers', slug: 'digital-marketer' },
 ];
 
 export default function Footer() {
@@ -55,7 +55,7 @@ export default function Footer() {
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/portfolio">Portfolio</Link></li>
               <li><Link href="/case-study">Case Studies</Link></li>
-              <li><Link href="/careers">Career</Link></li>
+              <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/internship">Internship</Link></li>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/engagement-process">Engagement Process</Link></li>

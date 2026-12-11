@@ -4,14 +4,6 @@ export const metadata: Metadata = {
   title: 'Best SEO Services in Jaipur | Expert SEO Company',
   description:
     'Looking for the best SEO services in Jaipur? Our expert services company delivers affordable search engine optimization for unmatched local growth.',
-  keywords: [
-    'best seo services in jaipur',
-    'expert seo company',
-    'affordable search engine optimization',
-    'seo company jaipur',
-    'seo services in jaipur',
-    'Gatecode Technologies',
-  ],
   alternates: {
     canonical: '/services/digital-marketing/seo',
   },

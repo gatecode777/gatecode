@@ -6,12 +6,20 @@ import FlowContact from '../FlowContact';
 import { Faq, FlowChrome, Industries, Intro, Offer, PageHero, Related, Steps, Why, pad, type LinkItem, type Tone } from './kit';
 import { JsonLd, breadcrumbLd, serviceLd } from './seo';
 
-const HERO = ['plate', 'center', 'frame'] as const;
-const INTRO = ['statement', 'split'] as const;
-const OFFER = ['grid', 'rows', 'sticky', 'track'] as const;
-const WHY = ['check', 'statements'] as const;
-const STEPS = ['rail', 'timeline', 'cards'] as const;
-const IND = ['mosaic', 'marquee'] as const;
+/**
+ * Every service page uses the same layout so the section reads as one family:
+ * left-aligned hero with the image below, then the same block designs in the
+ * same order and the same ink/paper rhythm.
+ */
+const V = {
+  hero: 'frame',
+  intro: 'split',
+  offer: 'grid',
+  why: 'check',
+  steps: 'timeline',
+  ind: 'mosaic',
+  whyFirst: true,
+} as const;
 
 const lineDoc = (line: string) => SERVICE_DOCS.find((d) => d.slug === line)!;
 const href = (d: ServiceDoc) => `/services/${d.slug}`;
@@ -32,8 +40,8 @@ function relatedFor(doc: ServiceDoc): LinkItem[] {
 }
 
 /**
- * One service page. The copy comes from `content/services.ts`; the layout of
- * every block is chosen per page, so neighbouring pages never look the same.
+ * One service page. The copy comes from `content/services.ts`; the layout is
+ * shared by every service page (see `V`).
  */
 export default function ServicePage({
   doc,
@@ -46,7 +54,6 @@ export default function ServicePage({
   /** Extra blocks placed after the process; each gets its own tone and number. */
   extra?: ((p: { tone: Tone; index: string }) => ReactNode)[];
 }) {
-  const i = SERVICE_DOCS.indexOf(doc);
   const isLine = doc.slug === doc.line;
   const line = lineDoc(doc.line);
   const path = href(doc);
@@ -58,17 +65,8 @@ export default function ServicePage({
     { name: doc.name, href: path },
   ];
 
-  const v = {
-    hero: HERO[i % 3],
-    intro: INTRO[(i >> 1) % 2],
-    offer: OFFER[(i * 3 + 1) % 4],
-    why: WHY[(i >> 2) % 2],
-    steps: STEPS[(i + 2) % 3],
-    ind: IND[(i >> 1) % 2],
-    whyFirst: i % 4 !== 3,
-  };
-  const altTones = i % 2 === 1;
-  const tone = (k: number): Tone => (altTones ? (k % 2 ? 'paper' : 'ink') : k % 2 ? 'ink' : 'paper');
+  const v = V;
+  const tone = (k: number): Tone => (k % 2 ? 'ink' : 'paper');
   const idx = (k: number) => pad(k + 1);
 
   const faqList = faqs ?? (doc.faq ? getServiceFaqs(doc.faq) : []);

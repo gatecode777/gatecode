@@ -3,24 +3,6 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Hire Dedicated Digital Marketers & SEO Experts | Gatecode',
   description: 'Looking for the best digital marketing agency or digital marketing company in India? Gatecode Technologies provides top digital marketing services, SEO specialist hiring, PPC ads & performance growth marketing.',
-  keywords: [
-    'digital marketing agency near me',
-    'digital marketing company near me',
-    'best digital marketing company near me',
-    'digital marketing agency',
-    'digital marketing company',
-    'marketing agency',
-    'best digital marketing agency',
-    'digital marketing company in india',
-    'top digital marketing companies',
-    'best digital marketing company in india',
-    'digital marketing services',
-    'digital marketing hiring',
-    'digital marketing websites',
-    'best digital marketing company',
-    'best marketing agencies',
-    'hire seo specialist'
-  ],
   alternates: {
     canonical: 'https://www.gatecode.in/expertise/digital-marketer',
   },

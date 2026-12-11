@@ -551,6 +551,16 @@
     padding-bottom: 0.04em;
 }
 
+/* Optical spacing: the T's crossbar sits tight against the E and leaves a hole
+   after the A, so pull the T towards the A and give the E room. */
+.ft-wordmark .w:nth-child(3) {
+    margin-left: -0.03em;
+}
+
+.ft-wordmark .w:nth-child(4) {
+    margin-left: 0.07em;
+}
+
 @media (max-width: 900px) {
     .ft-visit-inner {
         grid-template-columns: 1fr;

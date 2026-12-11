@@ -62,6 +62,17 @@ const nextConfig: NextConfig = {
     unoptimized: false,
   },
   compress: true,
+  // Preview and staging deployments live on *.vercel.app. Keep them out of search
+  // results so they never compete with www.gatecode.in.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
   // Real server-side 308s (crawlers see them, unlike a client-side router.replace)
   async redirects() {
     return [
