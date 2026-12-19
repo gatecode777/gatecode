@@ -36,8 +36,12 @@ export async function generateMetadata({ params }): Promise<Metadata> {
     notFound();
   }
 
-  const title = `${post.title} | Gatecode Technologies Blog`;
-  const description = post.shortDesc || post.subtitle || 'Read our latest blog post.';
+  const title = post.metaTitle?.trim() || post.title;
+  const description = post.metaDescription?.trim() || post.subtitle || 'Read our latest blog post.';
+  const canonical = post.canonicalUrl?.trim() || `/blog/${slug}`;
+  const keywords = Array.isArray(post.metaKeywords)
+    ? post.metaKeywords.map((k: string) => String(k).trim()).filter(Boolean)
+    : [];
   const url = `https://www.gatecode.in/blog/${slug}`;
   // Admin-set OG image first, then the cover image, then the site-wide card
   const image = post.ogImage || post.coverImage || '/images/og-default.webp';
@@ -46,8 +50,9 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   return {
     title,
     description,
+    ...(keywords.length ? { keywords } : {}),
     alternates: {
-      canonical: `/blog/${slug}`,
+      canonical,
     },
     openGraph: {
       type: 'article',
