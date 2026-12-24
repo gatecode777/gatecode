@@ -385,13 +385,15 @@ function startField(canvas: HTMLCanvasElement, o: StartOptions): (() => void) | 
     cloud(i);
     cancelIdle = whenIdle(buildNext);
   };
-  if (list.length > 1) cancelIdle = whenIdle(buildNext);
 
   // only animate while on screen
   const io = new IntersectionObserver(
     ([e]) => {
       visible = e.isIntersecting;
-      if (visible) kick();
+      if (!visible) return;
+      // the other clouds are only needed once this field is actually seen
+      if (list.length > 1 && !cancelIdle) cancelIdle = whenIdle(buildNext);
+      kick();
     },
     { rootMargin: '80px' }
   );
