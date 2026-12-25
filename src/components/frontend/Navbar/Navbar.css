@@ -210,7 +210,9 @@
     transition: background-position 0.5s ease, box-shadow var(--transition-base), transform var(--transition-base);
 }
 
-.btn--primary:hover {
+.btn--primary:hover,
+.btn--primary:focus-visible {
+    color: var(--color-white);
     background: #0a9c94;
     border-color: transparent;
     box-shadow: 0 6px 20px rgba(8, 131, 124, 0.45);
