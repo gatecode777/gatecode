@@ -27,6 +27,16 @@ function plain(data) {
   return JSON.parse(JSON.stringify(data));
 }
 
+// The admin "canonical URL" field may only point at a non-blog page on this site.
+// Anything else (another domain, a missing post, pasted markdown) would tell Google
+// not to index the post, so the post's own address is used instead.
+function canonicalFor(slug: string, stored?: string): string {
+  const own = `/blog/${slug}`;
+  const match = stored?.trim().match(/^(?:https?:\/\/(?:www\.)?gatecode\.in)?(\/[a-z0-9\-\/]*)$/i);
+  if (!match || /^\/(?:\/|blog(?:\/|$))/i.test(match[1])) return own;
+  return match[1];
+}
+
 export async function generateMetadata({ params }): Promise<Metadata> {
   const { slug } = await params;
   await connectDB().catch(dbMissing);
@@ -38,7 +48,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
 
   const title = post.metaTitle?.trim() || post.title;
   const description = post.metaDescription?.trim() || post.subtitle || 'Read our latest blog post.';
-  const canonical = post.canonicalUrl?.trim() || `/blog/${slug}`;
+  const canonical = canonicalFor(slug, post.canonicalUrl);
   const keywords = Array.isArray(post.metaKeywords)
     ? post.metaKeywords.map((k: string) => String(k).trim()).filter(Boolean)
     : [];
