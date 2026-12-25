@@ -355,11 +355,13 @@ function startField(canvas: HTMLCanvasElement, o: StartOptions): (() => void) | 
       gl.uniform1f(u.px, 1.25 * o.size * dpr);
     };
 
+    let wanted = current; // latest requested shape; a slower, older request is dropped
     const goTo = async (idx: number) => {
       idx = ((idx % list.length) + list.length) % list.length;
+      wanted = idx;
       if (idx === current) return;
       const target = (clouds[idx] ??= await loadShape(list[idx], n));
-      if (disposed || gl.isContextLost()) return;
+      if (disposed || gl.isContextLost() || idx !== wanted || idx === current) return;
       // start the new morph from wherever the particles roughly are now
       let start = clouds[current]!;
       if (mixV < 1) {
@@ -451,6 +453,8 @@ function startField(canvas: HTMLCanvasElement, o: StartOptions): (() => void) | 
         void goTo(Number(host!.dataset.step || 0));
       });
       mo.observe(host!, { attributes: true, attributeFilter: ['data-step'] });
+      // the step may have changed while the first cloud was loading
+      void goTo(Number(host!.dataset.step || 0));
     }
     let timer: ReturnType<typeof setInterval> | undefined;
     if (o.auto && list.length > 1) timer = setInterval(() => visible && void goTo(current + 1), o.auto);
