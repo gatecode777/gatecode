@@ -208,7 +208,7 @@ function whenIdle(fn: () => void) {
     cancelIdleCallback?: (id: number) => void;
   };
   if (w.requestIdleCallback && w.cancelIdleCallback) {
-    const id = w.requestIdleCallback(fn, { timeout: 700 });
+    const id = w.requestIdleCallback(fn, { timeout: 2000 });
     return () => w.cancelIdleCallback!(id);
   }
   const id = window.setTimeout(fn, 50);
@@ -235,7 +235,7 @@ function queueWarm(fn: () => void) {
       whenIdle(next);
     };
     whenIdle(next);
-  }, 1500);
+  }, 6000);
 }
 function unqueueWarm(fn: () => void) {
   const i = warmQueue.indexOf(fn);
