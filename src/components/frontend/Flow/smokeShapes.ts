@@ -32,25 +32,15 @@ class Builder {
   out: Float32Array;
   i = 0;
   r: () => number;
-  private hasSpare = false;
-  private spare = 0;
   constructor(public n: number, seed: number) {
     this.out = new Float32Array(n * 3);
     this.r = mulberry32(seed);
   }
   gauss() {
-    // Box–Muller with cached spare sample (halves log/sqrt/trig calls, identical N(0,1) distribution)
-    if (this.hasSpare) {
-      this.hasSpare = false;
-      return this.spare;
-    }
+    // Box–Muller
     const u = 1 - this.r();
     const v = this.r();
-    const mag = Math.sqrt(-2 * Math.log(u));
-    const ang = 2 * Math.PI * v;
-    this.spare = mag * Math.sin(ang);
-    this.hasSpare = true;
-    return mag * Math.cos(ang);
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
   push(x: number, y: number, z: number) {
     if (this.i >= this.n) return;
