@@ -75,7 +75,7 @@ export function Browser({
         role={mode === 'scroll' ? 'region' : undefined}
         aria-label={mode === 'scroll' ? `${alt}, scrollable` : undefined}
       >
-        <Pic shot={shot} alt={alt} widths={[640, 960, 1440, 2000]} sizes={sizes} eager={eager} />
+        <Pic shot={shot} alt={alt} widths={[640, 768, 960, 1440, 2000]} sizes={sizes} eager={eager} />
       </div>
     </div>
   );
@@ -91,7 +91,7 @@ export function Phone({ shot, alt, mode = 'hover', sizes = '200px' }: { shot: Sh
         role={mode === 'scroll' ? 'region' : undefined}
         aria-label={mode === 'scroll' ? `${alt}, scrollable` : undefined}
       >
-        <Pic shot={shot} alt={alt} widths={[390, 780]} sizes={sizes} />
+        <Pic shot={shot} alt={alt} widths={[280, 390, 780]} sizes={sizes} />
       </div>
     </div>
   );

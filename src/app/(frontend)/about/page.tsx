@@ -5,14 +5,14 @@ import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page
 
 export const metadata: Metadata = {
   title: 'About Gatecode Technologies | Top IT Software Company in India',
-  description: 'Learn about Gatecode Technologies Pvt Ltd. Recognized among the top IT companies in India, we deliver digital transformation services, custom software engineering & IT solutions.',
+  description: 'Learn about Gatecode Technologies Pvt Ltd, an IT company in India delivering digital transformation, custom software engineering and IT solutions.',
   alternates: {
     canonical: 'https://www.gatecode.in/about',
   },
   openGraph: {
     images: [{ url: '/images/og-default.webp', width: 1200, height: 630, alt: 'Gatecode Technologies' }],
     title: 'About Gatecode Technologies | Top IT Software Company in India',
-    description: 'Learn about Gatecode Technologies Pvt Ltd. Recognized among the top IT companies in India, we deliver digital transformation services, custom software engineering & IT solutions.',
+    description: 'Learn about Gatecode Technologies Pvt Ltd, an IT company in India delivering digital transformation, custom software engineering and IT solutions.',
     url: 'https://www.gatecode.in/about',
     siteName: 'Gatecode Technologies',
     locale: 'en_US',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     images: ['/images/og-default.webp'],
     card: 'summary_large_image',
     title: 'About Gatecode Technologies | Top IT Software Company in India',
-    description: 'Learn about Gatecode Technologies Pvt Ltd. Recognized among the top IT companies in India, we deliver digital transformation services and IT solutions.',
+    description: 'Learn about Gatecode Technologies Pvt Ltd, an IT company in India delivering digital transformation, custom software engineering and IT solutions.',
   },
 };
 

@@ -5,14 +5,14 @@ import { JsonLd, breadcrumbLd, webPageLd } from '@/components/frontend/Flow/page
 
 export const metadata: Metadata = {
   title: 'Software Engagement Process & Models | Gatecode Tech',
-  description: 'Discover the transparent software engagement process at Gatecode Technologies. Explore our agile IT development workflows, dedicated engineering teams, and fixed-price project models.',
+  description: 'See how Gatecode Technologies works with clients: agile development workflows, dedicated engineering teams and fixed-price project models.',
   alternates: {
     canonical: 'https://www.gatecode.in/engagement-process',
   },
   openGraph: {
     images: [{ url: '/images/og-default.webp', width: 1200, height: 630, alt: 'Gatecode Technologies' }],
     title: 'Software Engagement Process & Models | Gatecode Tech',
-    description: 'Discover the transparent software engagement process at Gatecode Technologies. Explore our agile IT development workflows, dedicated engineering teams, and fixed-price project models.',
+    description: 'See how Gatecode Technologies works with clients: agile development workflows, dedicated engineering teams and fixed-price project models.',
     url: 'https://www.gatecode.in/engagement-process',
     siteName: 'Gatecode Technologies',
     locale: 'en_US',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     images: ['/images/og-default.webp'],
     card: 'summary_large_image',
     title: 'Software Engagement Process & Models | Gatecode Tech',
-    description: 'Discover the transparent software engagement process at Gatecode Technologies. Explore our agile IT development workflows.',
+    description: 'See how Gatecode Technologies works with clients: agile development workflows, dedicated engineering teams and fixed-price project models.',
   },
 };
 

@@ -44,7 +44,7 @@ export const CITIES: CityDoc[] = [
     meta: {
       title: 'IT Company in Jaipur | Software, Web & App Development | Gatecode',
       description:
-        'Gatecode Technologies is an IT company in Mansarovar, Jaipur. Custom software, websites, mobile apps and digital marketing for Jaipur and Rajasthan businesses. Visit our office or call +91 85028 88838.',
+        'IT company in Mansarovar, Jaipur for custom software, websites, mobile apps and digital marketing across Rajasthan. Call +91 85028 88838.',
       keywords: [
         'it company in jaipur',
         'software development company in jaipur',
@@ -167,7 +167,7 @@ export const CITIES: CityDoc[] = [
     meta: {
       title: 'Software Development Company for Delhi Businesses | Gatecode',
       description:
-        'Custom software, websites and mobile apps for Delhi businesses — wholesale, education, healthcare and D2C. Built by our Jaipur team, with meetings in Delhi by appointment.',
+        'Custom software, websites and mobile apps for Delhi wholesale, education, healthcare and D2C businesses, built by our Jaipur team.',
       keywords: [
         'software development company delhi',
         'website development company in delhi',
@@ -289,7 +289,7 @@ export const CITIES: CityDoc[] = [
     meta: {
       title: 'Software & App Development for Gurugram Companies | Gatecode',
       description:
-        'Product engineering, web platforms, mobile apps and dedicated developers for Gurugram startups and enterprises. Jaipur-based team, on-site in Gurugram when you need us.',
+        'Product engineering, web platforms, mobile apps and dedicated developers for Gurugram startups and enterprises, from our Jaipur team.',
       keywords: [
         'software development company gurugram',
         'app development company gurgaon',
@@ -411,7 +411,7 @@ export const CITIES: CityDoc[] = [
     meta: {
       title: 'Web, App & Software Development for Mumbai Companies | Gatecode',
       description:
-        'Websites, mobile apps and custom software for Mumbai businesses in finance, media, logistics and D2C. Jaipur-based engineering team with meetings in Mumbai by appointment.',
+        'Websites, mobile apps and custom software for Mumbai finance, media, logistics and D2C businesses, from our Jaipur engineering team.',
       keywords: [
         'software development company mumbai',
         'website development company in mumbai',
@@ -533,7 +533,7 @@ export const CITIES: CityDoc[] = [
     meta: {
       title: 'Software Development & IT Services for Pune Businesses | Gatecode',
       description:
-        'Custom software, dealer portals, web and mobile apps for Pune manufacturers, edtech and startups. Jaipur-based team with on-site visits to Pune when projects need them.',
+        'Custom software, dealer portals, web and mobile apps for Pune manufacturers, edtech firms and startups, from our Jaipur team.',
       keywords: [
         'software development company pune',
         'it services pune',

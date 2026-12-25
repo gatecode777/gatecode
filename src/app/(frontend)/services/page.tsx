@@ -8,7 +8,7 @@ import { CITY_LINKS } from '@/content/places';
 
 const title = 'Our Services | Software, Design, Marketing & BPO | Gatecode';
 const description =
-  'Explore Gatecode Technologies services: web, software and mobile app development, UI/UX and graphic design, digital marketing, accounting, BPO and data management in Jaipur, India.';
+  'Web, software and app development, UI/UX and graphic design, digital marketing, accounting, BPO and data management from Gatecode Technologies, Jaipur.';
 
 export const metadata: Metadata = {
   title,

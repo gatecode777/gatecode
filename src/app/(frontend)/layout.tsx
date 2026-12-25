@@ -12,7 +12,7 @@ import './frontend.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.gatecode.in'),
   title: 'Software Development & IT Services Company in Jaipur | Gatecode',
-  description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing for businesses across India. Based in Jaipur.',
+  description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing. Based in Jaipur.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [{ url: '/images/og-default.webp', width: 1200, height: 630, alt: 'Gatecode Technologies' }],
     title: 'Software Development & IT Services Company in Jaipur | Gatecode',
-    description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing for businesses across India. Based in Jaipur.',
+    description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing. Based in Jaipur.',
     url: 'https://www.gatecode.in',
     siteName: 'Gatecode Technologies',
     locale: 'en_US',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     images: ['/images/og-default.webp'],
     card: 'summary_large_image',
     title: 'Software Development & IT Services Company in Jaipur | Gatecode',
-    description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing for businesses across India. Based in Jaipur.',
+    description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing. Based in Jaipur.',
   },
 };
 

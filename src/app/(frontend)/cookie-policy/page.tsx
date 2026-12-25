@@ -4,7 +4,7 @@ import CookieBody, { COOKIE_DATE, COOKIE_LEAD, COOKIE_TOC } from '@/components/f
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | Gatecode Technologies',
-  description: 'Read the Cookie Policy for Gatecode Technologies to learn how we use cookies and similar technologies to improve website performance, functionality, and user experience.',
+  description: 'Read how Gatecode Technologies uses cookies and similar technologies to improve website performance, functionality and user experience.',
   alternates: {
     canonical: '/cookie-policy',
   },

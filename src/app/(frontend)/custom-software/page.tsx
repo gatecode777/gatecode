@@ -5,7 +5,7 @@ import { LANDING } from '@/content/landing';
 export const metadata: Metadata = {
   alternates: { canonical: '/custom-software' },
   title: 'Custom Software Development | Gatecode Technologies',
-  description: 'Custom CRM and business software solutions.',
+  description: 'Custom CRM and business software from Gatecode Technologies, built around the way your team works. Based in Jaipur, India.',
 };
 
 export default function CustomSoftwareRoutePage() {

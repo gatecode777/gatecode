@@ -38,7 +38,8 @@ export async function generateMetadata({ params }): Promise<Metadata> {
 
   const title = post.metaTitle?.trim() || post.title;
   const description = post.metaDescription?.trim() || post.subtitle || 'Read our latest blog post.';
-  const canonical = post.canonicalUrl?.trim() || `/blog/${slug}`;
+  // Every post is its own canonical; the stored admin value pointed posts at other pages.
+  const canonical = `/blog/${slug}`;
   const keywords = Array.isArray(post.metaKeywords)
     ? post.metaKeywords.map((k: string) => String(k).trim()).filter(Boolean)
     : [];
