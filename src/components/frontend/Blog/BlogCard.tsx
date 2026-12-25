@@ -26,14 +26,14 @@ const BlogCard = ({ post }) => {
         {/* Image link: anchor text for crawlers is the alt. Removed from tab order / a11y tree
             because the title link below already names the same destination. */}
         <Link href={href} tabIndex={-1} aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
-          <img src={coverImg} alt={post.coverImageAlt || post.title} className="card-image" width={400} height={250} loading="lazy" />
+          <img src={coverImg} alt={post.coverImageAlt || post.title} title={post.coverImageAlt || post.title} className="card-image" width={400} height={250} loading="lazy" />
         </Link>
         <div className="card-category">{catName}</div>
       </div>
 
       <div className="card-body">
         <div className="card-author">
-          <img src={authorImg} alt={authorName} className="author-img" width={40} height={40} loading="lazy" />
+          <img src={authorImg} alt={authorName} title={authorName} className="author-img" width={40} height={40} loading="lazy" />
           <div className="author-infoo">
             <span className="author-namee">{authorName}</span>
             <div className="card-meta">

@@ -15,7 +15,7 @@ const VisionMissionBox = ({ title, imageSrc, description }: VisionMissionBoxProp
     <div className="vm-image-container">
       <Image 
         src={imageSrc} 
-        alt={`${title} Statement - Gatecode Technologies`} 
+        alt={`${title} Statement - Gatecode Technologies`} title={`${title} Statement - Gatecode Technologies`} 
         className="vm-image" 
         width={600} 
         height={300} 

@@ -28,7 +28,7 @@ export default function FlowStats() {
           <div className="fl-stats__media" data-scene="view" data-reveal="clip">
             <Image
               src="/images/exp_3.webp"
-              alt="Team reviewing an analytics dashboard together"
+              alt="Team reviewing an analytics dashboard together" title="Team reviewing an analytics dashboard together"
               fill
               sizes="(max-width: 900px) 92vw, 34vw"
               className="fl-cover fl-parallax"

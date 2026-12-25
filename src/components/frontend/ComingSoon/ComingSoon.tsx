@@ -8,7 +8,7 @@ function ComingSoon({ category }: { category?: string }) {
       <div className="coming-soon__icon-wrapper">
         <img
           src="/images/coming-soon-icon.webp"
-          alt="Coming Soon"
+          alt="Coming Soon" title="Coming Soon"
           className="coming-soon__icon"
         />
       </div>

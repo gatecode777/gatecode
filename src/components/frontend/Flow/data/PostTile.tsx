@@ -27,7 +27,7 @@ export default function PostTile({ post, lead = false }: { post: Post; lead?: bo
     <article className={`bl-tile${lead ? ' bl-tile--lead' : ''}`}>
       <div className="bl-tile__media" data-cursor="Read">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} alt={post.coverImageAlt || ''} loading={lead ? 'eager' : 'lazy'} decoding="async" width={800} height={500} />
+        <img src={img} alt={post.coverImageAlt || ''} title={post.coverImageAlt || ''} loading={lead ? 'eager' : 'lazy'} decoding="async" width={800} height={500} />
       </div>
       <div className="bl-tile__body">
         <p className="bl-tile__meta">

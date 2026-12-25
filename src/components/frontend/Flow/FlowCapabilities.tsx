@@ -116,7 +116,7 @@ export default function FlowCapabilities() {
               return (
                 <li key={c.title} className="fl-cap" style={{ '--i': n } as CSSVars}>
                   <div className="fl-cap__media">
-                    <Image src={c.image} alt={c.alt} fill sizes="(max-width: 900px) 78vw, 360px" className="fl-cover" />
+                    <Image src={c.image} alt={c.alt} title={c.alt} fill sizes="(max-width: 900px) 78vw, 360px" className="fl-cover" />
                     <span className="fl-cap__num" aria-hidden="true">
                       {String(n + 1).padStart(2, '0')}
                     </span>

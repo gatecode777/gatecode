@@ -265,7 +265,7 @@ const ServicesSlider = () => {
               <div className="services-slider-card-image-wrapper">
                 <Image
                   src={service.image}
-                  alt={service.title}
+                  alt={service.title} title={service.title}
                   className="services-slider-card-image"
                   width={600}
                   height={400}

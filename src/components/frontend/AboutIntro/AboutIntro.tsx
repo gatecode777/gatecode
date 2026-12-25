@@ -45,7 +45,7 @@ const AboutIntro = () => {
           <div className="about-intro__visual">
             <Image
               src="/images/who_we_are.webp"
-              alt="Gatecode Technologies Business and IT Solutions Overview"
+              alt="Gatecode Technologies Business and IT Solutions Overview" title="Gatecode Technologies Business and IT Solutions Overview"
               className="about-intro__illustration"
               width={500}
               height={400}

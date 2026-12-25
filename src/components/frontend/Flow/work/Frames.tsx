@@ -26,7 +26,7 @@ export function Pic({ shot, alt, widths, sizes, eager, className }: ImgProps) {
       src={sized(shot.src, widths[widths.length - 1])}
       srcSet={srcSet(shot.src, widths)}
       sizes={sizes}
-      alt={alt}
+      alt={alt} title={alt}
       width={shot.w}
       height={shot.h}
       loading={eager ? 'eager' : 'lazy'}

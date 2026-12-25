@@ -29,7 +29,7 @@ export default function FlowAbout() {
           <div className="fl-partners__grid">
             <article className="fl-partner" data-reveal>
               <div className="fl-partner__logo">
-                <Image src="/images/rmax.webp" alt="Rmax Solutions Partnership Logo - Gatecode Technologies" width={135} height={61} sizes="135px" />
+                <Image src="/images/rmax.webp" alt="Rmax Solutions Partnership Logo - Gatecode Technologies" title="Rmax Solutions Partnership Logo - Gatecode Technologies" width={135} height={61} sizes="135px" />
               </div>
               <h3>Rmax Solutions</h3>
               <p>
@@ -41,7 +41,7 @@ export default function FlowAbout() {
               <div className="fl-partner__logo">
                 <Image
                   src="/images/Cars24 new logo.svg"
-                  alt="CARS24 Partnership Logo - Gatecode Technologies"
+                  alt="CARS24 Partnership Logo - Gatecode Technologies" title="CARS24 Partnership Logo - Gatecode Technologies"
                   width={175}
                   height={36}
                   unoptimized
@@ -56,7 +56,7 @@ export default function FlowAbout() {
             </article>
             <article className="fl-partner" data-reveal style={{ '--d': 240 } as CSSVars}>
               <div className="fl-partner__logo">
-                <Image src="/images/clients/loans24.svg" alt="Loans24 logo" width={1891} height={460} unoptimized />
+                <Image src="/images/clients/loans24.svg" alt="Loans24 logo" title="Loans24 logo" width={1891} height={460} unoptimized />
               </div>
               <h3>Loans24</h3>
               <p>
@@ -73,7 +73,7 @@ export default function FlowAbout() {
               <div className="fl-pillar__media" data-scene="view" data-reveal="clip">
                 <Image
                   src={p.image}
-                  alt={`${p.title.toUpperCase()} Statement - Gatecode Technologies`}
+                  alt={`${p.title.toUpperCase()} Statement - Gatecode Technologies`} title={`${p.title.toUpperCase()} Statement - Gatecode Technologies`}
                   fill
                   sizes="(max-width: 900px) 92vw, 44vw"
                   className="fl-cover fl-parallax"

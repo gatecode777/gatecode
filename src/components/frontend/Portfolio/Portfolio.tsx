@@ -105,7 +105,7 @@ function Portfolio({ slides, isLoading }) {
                     >
                       <Image
                         src={item.image}
-                        alt={`${item.altText || 'Client Project Showcase'} - Gatecode Technologies`}
+                        alt={`${item.altText || 'Client Project Showcase'} - Gatecode Technologies`} title={`${item.altText || 'Client Project Showcase'} - Gatecode Technologies`}
                         className="portfolio__card-image"
                         fill
                         sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"

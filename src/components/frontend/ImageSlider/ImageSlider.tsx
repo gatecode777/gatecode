@@ -105,7 +105,7 @@ const ImageSlider = () => {
                 <div className="panorama-image-wrapper">
                   <Image
                     src={slide.src}
-                    alt={slide.alt}
+                    alt={slide.alt} title={slide.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 420px"
                     loading="lazy"

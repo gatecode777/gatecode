@@ -106,7 +106,7 @@ export default function FlowServices() {
                   </span>
                 </h3>
                 <div className="fl-sx__media">
-                  <Image src={s.image} alt={s.alt} fill sizes="(max-width: 900px) 92vw, 1px" className="fl-cover" />
+                  <Image src={s.image} alt={s.alt} title={s.alt} fill sizes="(max-width: 900px) 92vw, 1px" className="fl-cover" />
                 </div>
                 <p className="fl-sx__desc">{s.desc}</p>
                 <ul className="fl-sx__tags">

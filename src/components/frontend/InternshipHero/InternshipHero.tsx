@@ -11,7 +11,7 @@ const InternshipHero = () => {
         <div className="internship-hero__image-wrapper">
           <Image
             src="/images/Hero_img.webp"
-            alt="Professional Internship Program at Gatecode Technologies"
+            alt="Professional Internship Program at Gatecode Technologies" title="Professional Internship Program at Gatecode Technologies"
             className="internship-hero__image"
             width={420}
             height={500}

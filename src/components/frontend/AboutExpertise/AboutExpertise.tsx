@@ -58,7 +58,7 @@ const AboutExpertise = () => {
               <div className="expertise-card__img">
                 <Image 
                   src={card.img} 
-                  alt={`${card.title} - Gatecode Technologies`} 
+                  alt={`${card.title} - Gatecode Technologies`} title={`${card.title} - Gatecode Technologies`} 
                   width={400} 
                   height={180} 
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 300px"
