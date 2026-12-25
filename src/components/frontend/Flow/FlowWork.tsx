@@ -135,7 +135,7 @@ export default function FlowWork() {
                 </div>
                 <div className="fl-case__brand">
                   <span className="fl-case__logo">
-                    <Image src={s.logo} alt="" width={56} height={56} sizes="56px" />
+                    <Image src={s.logo} alt={`${s.title} logo`} width={56} height={56} sizes="56px" />
                   </span>
                   <h3 className="fl-case__title">{s.title}</h3>
                 </div>
