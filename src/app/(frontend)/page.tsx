@@ -5,7 +5,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Software Development & IT Services Company in Jaipur | Gatecode',
-  description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing for businesses across India. Based in Jaipur.',
+  description: 'Gatecode Technologies builds websites, apps and business software, and handles BPO, data entry, accounting and digital marketing. Based in Jaipur.',
   alternates: {
     canonical: '/',
   },

@@ -99,7 +99,7 @@ export async function getBlogListingMetadata({ categorySlug = 'all', page = 1 })
       .lean();
     if (!category) return { title: 'Category not found', robots: { index: false, follow: false } };
 
-    title = `${category.name} Articles & Insights | Gatecode Technologies Blog`;
+    title = `${category.name} Articles | Gatecode`;
     description =
       category.description?.trim() ||
       `Read the latest ${category.name} articles, insights and guides from the Gatecode Technologies team.`;

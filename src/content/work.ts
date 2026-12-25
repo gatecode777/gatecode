@@ -58,6 +58,7 @@ const w = (slug: keyof typeof WORK_IMAGES) => WORK_IMAGES[slug];
 export const WORK: Work[] = [
   {
     slug: 'valnqix',
+    meta: { title: 'Valnqix', description: 'Valnqix case study: a B2B marketplace for IT hardware, built from scratch by Gatecode Technologies.' },
     name: 'Valnqix',
     tagline: 'A B2B marketplace for IT hardware, built from scratch',
     summary:
@@ -95,6 +96,7 @@ export const WORK: Work[] = [
   },
   {
     slug: 'finoxis',
+    meta: { title: 'Finoxis', description: 'Finoxis case study: a wholesale B2B marketplace for Indian manufacturers and buyers, built by Gatecode Technologies.' },
     name: 'Finoxis',
     tagline: 'A wholesale B2B marketplace for Indian manufacturers and buyers',
     summary:
@@ -168,6 +170,7 @@ export const WORK: Work[] = [
   },
   {
     slug: 'vipul-stone-suppliers',
+    meta: { title: 'Vipul Stone Suppliers', description: 'Vipul Stone Suppliers case study: an ERP web app for a natural stone business, built by Gatecode Technologies.' },
     name: 'Vipul Stone Suppliers',
     tagline: 'An ERP web app for a natural stone business',
     summary:
@@ -199,6 +202,7 @@ export const WORK: Work[] = [
   },
   {
     slug: 'vedvet-seo',
+    meta: { title: 'Vedvet', description: 'Vedvet case study: SEO and technical fixes by Gatecode Technologies for an animal health exporter in Dehradun.' },
     name: 'Vedvet',
     tagline: 'SEO and technical fixes for an animal health exporter',
     summary:
@@ -243,6 +247,7 @@ export const WORK: Work[] = [
   },
   {
     slug: 'sanjeevani-ent-hospital-seo',
+    meta: { title: 'Sanjeevani ENT Hospital', description: 'Sanjeevani ENT Hospital case study: local SEO and technical fixes for an ENT hospital in Jhotwara, Jaipur.' },
     name: 'Sanjeevani ENT Hospital',
     tagline: 'Local SEO and technical fixes for an ENT hospital in Jhotwara, Jaipur',
     summary:
@@ -325,7 +330,7 @@ export const WORK: Work[] = [
   },
   {
     slug: 'eco-bin',
-    meta: { title: 'ECO-BIN', description: 'Environmental & Cleaning Services Website' },
+    meta: { title: 'ECO-BIN', description: 'ECO-BIN case study: a corporate website for an environmental services company in Dubai, designed and built by Gatecode.' },
     name: 'Ecobin',
     tagline: 'A corporate website for an environmental services company in Dubai',
     summary:
@@ -360,7 +365,7 @@ export const WORK: Work[] = [
   },
   {
     slug: 'cocofina-sugar',
-    meta: { title: 'Cocofina sugar', description: 'Coconut Sugar E-Commerce Website' },
+    meta: { title: 'Cocofina sugar', description: 'Cocofina sugar case study: an e-commerce website for coconut sugar products, designed and built by Gatecode Technologies.' },
     name: 'Cocofina Sugar',
     tagline: 'An e-commerce website for coconut sugar products',
     summary:

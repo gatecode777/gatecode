@@ -6,7 +6,7 @@ import { CITIES } from '@/content/locations';
 
 const title = 'Locations | Software & IT Services Across India | Gatecode';
 const description =
-  'Gatecode Technologies builds software, websites and apps for businesses across India from its office in Jaipur — with in-person meetings in Delhi, Gurugram, Mumbai, Pune and across Rajasthan.';
+  'Gatecode Technologies builds software, websites and apps for businesses across India from Jaipur, with meetings in Delhi, Gurugram, Mumbai and Pune.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
