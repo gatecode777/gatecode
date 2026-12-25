@@ -1,7 +1,87 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { buildShape, type ShapeName } from './smokeShapes';
+import type { ShapeName } from './smokeShapes';
+
+// Shared Web Worker + main-thread caches so point clouds and random attributes
+// are built off the main thread once per (shape, count) without blocking TBT.
+let worker: Worker | null = null;
+let workerFailed = false;
+let nextReqId = 1;
+const pending = new Map<number, { resolve: (d: Float32Array) => void; reject: (e: unknown) => void }>();
+const shapeCache = new Map<string, Promise<Float32Array>>();
+const rndCache = new Map<number, Promise<Float32Array>>();
+
+function buildRndSync(n: number) {
+  const rnd = new Float32Array(n * 4);
+  let seed = 12345;
+  for (let i = 0; i < rnd.length; i++) {
+    seed = (seed * 16807) % 2147483647;
+    rnd[i] = seed / 2147483647;
+  }
+  return rnd;
+}
+
+function getWorker(): Worker | null {
+  if (workerFailed || typeof Worker === 'undefined') return null;
+  if (worker) return worker;
+  try {
+    worker = new Worker(new URL('./smokeWorker.ts', import.meta.url));
+    worker.onmessage = (e: MessageEvent<{ id: number; data: Float32Array }>) => {
+      const p = pending.get(e.data.id);
+      if (p) {
+        pending.delete(e.data.id);
+        p.resolve(e.data.data);
+      }
+    };
+    worker.onerror = (err) => {
+      workerFailed = true;
+      worker?.terminate();
+      worker = null;
+      pending.forEach((p) => p.reject(err));
+      pending.clear();
+    };
+    return worker;
+  } catch {
+    workerFailed = true;
+    return null;
+  }
+}
+
+function loadShape(name: ShapeName, n: number): Promise<Float32Array> {
+  const key = `${name}:${n}`;
+  let p = shapeCache.get(key);
+  if (p) return p;
+  const w = getWorker();
+  if (w) {
+    const id = nextReqId++;
+    p = new Promise<Float32Array>((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      w.postMessage({ id, kind: 'shape', name, n });
+    }).catch(async () => (await import('./smokeShapes')).buildShape(name, n));
+  } else {
+    p = import('./smokeShapes').then((m) => m.buildShape(name, n));
+  }
+  shapeCache.set(key, p);
+  return p;
+}
+
+function loadRnd(n: number): Promise<Float32Array> {
+  let p = rndCache.get(n);
+  if (p) return p;
+  const w = getWorker();
+  if (w) {
+    const id = nextReqId++;
+    p = new Promise<Float32Array>((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      w.postMessage({ id, kind: 'rnd', n });
+    }).catch(() => buildRndSync(n));
+  } else {
+    p = Promise.resolve(buildRndSync(n));
+  }
+  rndCache.set(n, p);
+  return p;
+}
 
 type Props = {
   /** Shapes to morph between. With more than one, the active index follows `data-step`
@@ -186,238 +266,248 @@ function startField(canvas: HTMLCanvasElement, o: StartOptions): (() => void) | 
   const follow = !!host && list.length > 1 && !o.auto;
   const first = follow ? Number(host!.dataset.step || 0) % list.length : 0;
 
-  // Only the first cloud is built now; the rest are built one per idle slot,
-  // or on demand if the visitor scrolls to them before that.
+  // Only the first cloud and rnd buffer are built now (in a shared Web Worker
+  // so the main thread stays unblocked); the rest follow in idle slots.
+  let disposed = false;
   const clouds: (Float32Array | undefined)[] = list.map(() => undefined);
-  const cloud = (i: number) => (clouds[i] ??= buildShape(list[i], n));
-  cloud(first);
+  let cleanupInner: (() => void) | undefined;
 
-  const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return;
-  const prog = gl.createProgram()!;
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
+  const init = async () => {
+    const [firstCloud, rnd] = await Promise.all([loadShape(list[first], n), loadRnd(n)]);
+    if (disposed) return;
+    clouds[first] = firstCloud;
 
-  // random per-particle attributes
-  const rnd = new Float32Array(n * 4);
-  let seed = 12345;
-  for (let i = 0; i < rnd.length; i++) {
-    seed = (seed * 16807) % 2147483647;
-    rnd[i] = seed / 2147483647;
-  }
-  const bufs: WebGLBuffer[] = [];
-  const mkBuf = (data: Float32Array, name: string, size: number, usage: number) => {
-    const buf = gl.createBuffer()!;
-    bufs.push(buf);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, data, usage);
-    const loc = gl.getAttribLocation(prog, name);
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-    return buf;
-  };
-  const fromBuf = mkBuf(clouds[first]!, 'aFrom', 3, gl.DYNAMIC_DRAW);
-  const toBuf = mkBuf(clouds[first]!, 'aTo', 3, gl.DYNAMIC_DRAW);
-  mkBuf(rnd, 'aRand', 4, gl.STATIC_DRAW);
+    const vs = compile(gl, gl.VERTEX_SHADER, VERT);
+    const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs || disposed) return;
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
 
-  const U = (name: string) => gl.getUniformLocation(prog, name);
-  const u = {
-    mix: U('uMix'),
-    time: U('uTime'),
-    aspect: U('uAspect'),
-    px: U('uPx'),
-    hover: U('uHover'),
-    fit: U('uFit'),
-    mouse: U('uMouse'),
-    vel: U('uVel'),
-    rot: U('uRot'),
-    color: U('uColor'),
-    fade: U('uFade'),
-    wave: U('uWave'),
-  };
-  gl.uniform3f(u.color, o.color[0], o.color[1], o.color[2]);
-  gl.uniform1f(u.wave, o.wave);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  gl.disable(gl.DEPTH_TEST);
+    const bufs: WebGLBuffer[] = [];
+    const mkBuf = (data: Float32Array, name: string, size: number, usage: number) => {
+      const buf = gl.createBuffer()!;
+      bufs.push(buf);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, data, usage);
+      const loc = gl.getAttribLocation(prog, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+      return buf;
+    };
+    const fromBuf = mkBuf(clouds[first]!, 'aFrom', 3, gl.DYNAMIC_DRAW);
+    const toBuf = mkBuf(clouds[first]!, 'aTo', 3, gl.DYNAMIC_DRAW);
+    mkBuf(rnd, 'aRand', 4, gl.STATIC_DRAW);
 
-  // ---- state ----
-  let current = first; // shape currently being morphed towards
-  let fromData = clouds[first]!;
-  let scratch: Float32Array | null = null;
-  let mixV = 1;
-  let fade = 0;
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, hover: 0, thover: 0 };
-  let dpr = 1;
-  let aspect = 1;
-  let visible = false;
-  let raf = 0;
-  const t0 = performance.now();
-  let last = t0;
+    const U = (name: string) => gl.getUniformLocation(prog, name);
+    const u = {
+      mix: U('uMix'),
+      time: U('uTime'),
+      aspect: U('uAspect'),
+      px: U('uPx'),
+      hover: U('uHover'),
+      fit: U('uFit'),
+      mouse: U('uMouse'),
+      vel: U('uVel'),
+      rot: U('uRot'),
+      color: U('uColor'),
+      fade: U('uFade'),
+      wave: U('uWave'),
+    };
+    gl.uniform3f(u.color, o.color[0], o.color[1], o.color[2]);
+    gl.uniform1f(u.wave, o.wave);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.DEPTH_TEST);
 
-  const resize = () => {
-    // 1.5x is plenty for soft points and saves ~45% of the pixels on 2x/3x screens
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    const cw = Math.max(1, Math.round(w * dpr));
-    const ch = Math.max(1, Math.round(h * dpr));
-    if (canvas.width !== cw || canvas.height !== ch) {
-      canvas.width = cw;
-      canvas.height = ch;
-    }
-    aspect = w / Math.max(1, h);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform1f(u.aspect, aspect);
-    // keep the shape inside narrow (portrait) frames
-    gl.uniform1f(u.fit, Math.min(1, aspect * 0.95));
-    gl.uniform1f(u.px, 1.25 * o.size * dpr);
-  };
+    // ---- state ----
+    let current = first; // shape currently being morphed towards
+    let fromData = clouds[first]!;
+    let scratch: Float32Array | null = null;
+    let mixV = 1;
+    let fade = 0;
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, hover: 0, thover: 0 };
+    let dpr = 1;
+    let aspect = 1;
+    let visible = false;
+    let raf = 0;
+    const t0 = performance.now();
+    let last = t0;
 
-  const goTo = (idx: number) => {
-    idx = ((idx % list.length) + list.length) % list.length;
-    if (idx === current) return;
-    const target = cloud(idx);
-    // start the new morph from wherever the particles roughly are now
-    let start = clouds[current]!;
-    if (mixV < 1) {
-      const e = mixV * mixV * (3 - 2 * mixV);
-      const to = clouds[current]!;
-      scratch ??= new Float32Array(n * 3);
-      for (let i = 0; i < scratch.length; i++) scratch[i] = fromData[i] + (to[i] - fromData[i]) * e;
-      start = scratch.slice();
-    }
-    fromData = start;
-    gl.bindBuffer(gl.ARRAY_BUFFER, fromBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, start, gl.DYNAMIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, toBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, target, gl.DYNAMIC_DRAW);
-    current = idx;
-    mixV = 0;
-  };
+    const resize = () => {
+      // 1.5x is plenty for soft points and saves ~45% of the pixels on 2x/3x screens
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const cw = Math.max(1, Math.round(w * dpr));
+      const ch = Math.max(1, Math.round(h * dpr));
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+      aspect = w / Math.max(1, h);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(u.aspect, aspect);
+      // keep the shape inside narrow (portrait) frames
+      gl.uniform1f(u.fit, Math.min(1, aspect * 0.95));
+      gl.uniform1f(u.px, 1.25 * o.size * dpr);
+    };
 
-  const frame = (now: number) => {
-    raf = 0;
-    if (gl.isContextLost()) return;
-    if (now - last < MIN_FRAME_MS && fade > 0) {
+    const goTo = async (idx: number) => {
+      idx = ((idx % list.length) + list.length) % list.length;
+      if (idx === current) return;
+      const target = (clouds[idx] ??= await loadShape(list[idx], n));
+      if (disposed || gl.isContextLost()) return;
+      // start the new morph from wherever the particles roughly are now
+      let start = clouds[current]!;
+      if (mixV < 1) {
+        const e = mixV * mixV * (3 - 2 * mixV);
+        const to = clouds[current]!;
+        scratch ??= new Float32Array(n * 3);
+        for (let i = 0; i < scratch.length; i++) scratch[i] = fromData[i] + (to[i] - fromData[i]) * e;
+        start = scratch.slice();
+      }
+      fromData = start;
+      gl.bindBuffer(gl.ARRAY_BUFFER, fromBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, start, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, toBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, target, gl.DYNAMIC_DRAW);
+      current = idx;
+      mixV = 0;
+      kick();
+    };
+
+    const frame = (now: number) => {
+      raf = 0;
+      if (disposed || gl.isContextLost()) return;
+      if (now - last < MIN_FRAME_MS && fade > 0) {
+        if (visible && !reduce) raf = requestAnimationFrame(frame);
+        return;
+      }
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const time = reduce ? 0 : (now - t0) / 1000;
+
+      mixV = Math.min(1, mixV + dt / (reduce ? 0.01 : 1.9));
+      fade = Math.min(1, fade + dt / 1.2);
+
+      const k = 1 - Math.pow(0.0015, dt);
+      const px = mouse.x;
+      const py = mouse.y;
+      mouse.x += (mouse.tx - mouse.x) * k;
+      mouse.y += (mouse.ty - mouse.y) * k;
+      mouse.vx += (mouse.x - px - mouse.vx) * 0.2;
+      mouse.vy += (mouse.y - py - mouse.vy) * 0.2;
+      mouse.hover += (mouse.thover - mouse.hover) * (1 - Math.pow(0.02, dt));
+
+      const yaw = -0.38 + (reduce ? 0 : o.spin ? time * o.spin : Math.sin(time * 0.16) * 0.32) + mouse.x * 0.3 * mouse.hover;
+      const tilt = o.pitch + (reduce ? 0 : Math.sin(time * 0.11) * 0.08) + mouse.y * 0.15 * mouse.hover;
+
+      gl.uniform1f(u.mix, mixV);
+      gl.uniform1f(u.time, time);
+      gl.uniform1f(u.hover, reduce ? 0 : mouse.hover);
+      gl.uniform2f(u.mouse, mouse.x, mouse.y);
+      gl.uniform2f(u.vel, mouse.vx, mouse.vy);
+      gl.uniform2f(u.rot, tilt, yaw);
+      gl.uniform1f(u.fade, fade);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.POINTS, 0, n);
+
       if (visible && !reduce) raf = requestAnimationFrame(frame);
-      return;
+    };
+    const kick = () => {
+      if (!raf) {
+        if (!visible || reduce) last = performance.now() - 1000 / 60;
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
+    // ---- inputs ----
+    const onMove = (e: PointerEvent) => {
+      if (!visible) return; // off-screen fields ignore the pointer entirely
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      mouse.tx = x;
+      mouse.ty = y;
+      mouse.thover = Math.abs(x) < 1.15 && Math.abs(y) < 1.15 ? 1 : 0;
+      if (reduce) kick();
+    };
+    const onLeave = () => {
+      mouse.thover = 0;
+      mouse.tx *= 0.3;
+      mouse.ty *= 0.3;
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+
+    // step from the scroll engine
+    let mo: MutationObserver | null = null;
+    if (follow) {
+      mo = new MutationObserver(() => {
+        void goTo(Number(host!.dataset.step || 0));
+      });
+      mo.observe(host!, { attributes: true, attributeFilter: ['data-step'] });
     }
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    const time = reduce ? 0 : (now - t0) / 1000;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    if (o.auto && list.length > 1) timer = setInterval(() => visible && void goTo(current + 1), o.auto);
 
-    mixV = Math.min(1, mixV + dt / (reduce ? 0.01 : 1.9));
-    fade = Math.min(1, fade + dt / 1.2);
+    // build the remaining clouds in the background (off main thread via worker)
+    let cancelIdle: (() => void) | null = null;
+    const buildNext = () => {
+      cancelIdle = null;
+      const i = clouds.findIndex((c) => !c);
+      if (i < 0 || disposed) return;
+      void loadShape(list[i], n).then((data) => {
+        if (disposed) return;
+        clouds[i] = data;
+        cancelIdle = whenIdle(buildNext);
+      });
+    };
+    if (list.length > 1) cancelIdle = whenIdle(buildNext);
 
-    const k = 1 - Math.pow(0.0015, dt);
-    const px = mouse.x;
-    const py = mouse.y;
-    mouse.x += (mouse.tx - mouse.x) * k;
-    mouse.y += (mouse.ty - mouse.y) * k;
-    mouse.vx += (mouse.x - px - mouse.vx) * 0.2;
-    mouse.vy += (mouse.y - py - mouse.vy) * 0.2;
-    mouse.hover += (mouse.thover - mouse.hover) * (1 - Math.pow(0.02, dt));
-
-    const yaw = -0.38 + (reduce ? 0 : o.spin ? time * o.spin : Math.sin(time * 0.16) * 0.32) + mouse.x * 0.3 * mouse.hover;
-    const tilt = o.pitch + (reduce ? 0 : Math.sin(time * 0.11) * 0.08) + mouse.y * 0.15 * mouse.hover;
-
-    gl.uniform1f(u.mix, mixV);
-    gl.uniform1f(u.time, time);
-    gl.uniform1f(u.hover, reduce ? 0 : mouse.hover);
-    gl.uniform2f(u.mouse, mouse.x, mouse.y);
-    gl.uniform2f(u.vel, mouse.vx, mouse.vy);
-    gl.uniform2f(u.rot, tilt, yaw);
-    gl.uniform1f(u.fade, fade);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.POINTS, 0, n);
-
-    if (visible && !reduce) raf = requestAnimationFrame(frame);
-  };
-  const kick = () => {
-    if (!raf) {
-      if (!visible || reduce) last = performance.now() - 1000 / 60;
-      raf = requestAnimationFrame(frame);
-    }
-  };
-
-  // ---- inputs ----
-  const onMove = (e: PointerEvent) => {
-    if (!visible) return; // off-screen fields ignore the pointer entirely
-    const rect = canvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-    mouse.tx = x;
-    mouse.ty = y;
-    mouse.thover = Math.abs(x) < 1.15 && Math.abs(y) < 1.15 ? 1 : 0;
-    if (reduce) kick();
-  };
-  const onLeave = () => {
-    mouse.thover = 0;
-    mouse.tx *= 0.3;
-    mouse.ty *= 0.3;
-  };
-  window.addEventListener('pointermove', onMove, { passive: true });
-  document.addEventListener('pointerleave', onLeave);
-
-  // step from the scroll engine
-  let mo: MutationObserver | null = null;
-  if (follow) {
-    mo = new MutationObserver(() => {
-      goTo(Number(host!.dataset.step || 0));
+    // only animate while on screen
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible) kick();
+      },
+      { rootMargin: '80px' }
+    );
+    io.observe(canvas);
+    const ro = new ResizeObserver(() => {
+      resize();
       kick();
     });
-    mo.observe(host!, { attributes: true, attributeFilter: ['data-step'] });
-  }
-  let timer: ReturnType<typeof setInterval> | undefined;
-  if (o.auto && list.length > 1) timer = setInterval(() => visible && goTo(current + 1), o.auto);
-
-  // build the remaining clouds in the background, one per idle slot
-  let cancelIdle: (() => void) | null = null;
-  const buildNext = () => {
-    cancelIdle = null;
-    const i = clouds.findIndex((c) => !c);
-    if (i < 0) return;
-    cloud(i);
-    cancelIdle = whenIdle(buildNext);
-  };
-  if (list.length > 1) cancelIdle = whenIdle(buildNext);
-
-  // only animate while on screen
-  const io = new IntersectionObserver(
-    ([e]) => {
-      visible = e.isIntersecting;
-      if (visible) kick();
-    },
-    { rootMargin: '80px' }
-  );
-  io.observe(canvas);
-  const ro = new ResizeObserver(() => {
+    ro.observe(canvas);
     resize();
     kick();
-  });
-  ro.observe(canvas);
-  resize();
-  kick();
+
+    cleanupInner = () => {
+      cancelAnimationFrame(raf);
+      cancelIdle?.();
+      if (timer) clearInterval(timer);
+      mo?.disconnect();
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      // free GPU memory but keep the context: a remount (React dev / HMR) reuses this canvas
+      bufs.forEach((b) => gl.deleteBuffer(b));
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    };
+  };
+
+  void init();
 
   return () => {
-    cancelAnimationFrame(raf);
-    cancelIdle?.();
-    if (timer) clearInterval(timer);
-    mo?.disconnect();
-    io.disconnect();
-    ro.disconnect();
-    window.removeEventListener('pointermove', onMove);
-    document.removeEventListener('pointerleave', onLeave);
-    // free GPU memory but keep the context: a remount (React dev / HMR) reuses this canvas
-    bufs.forEach((b) => gl.deleteBuffer(b));
-    gl.deleteProgram(prog);
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
+    disposed = true;
+    cleanupInner?.();
   };
 }
 
