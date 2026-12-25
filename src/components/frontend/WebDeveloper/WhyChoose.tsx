@@ -74,7 +74,7 @@ const WhyChoose = () => {
               <div className="why-card-image">
                 <Image 
                   src={item.image} 
-                  alt={item.title} 
+                  alt={item.title} title={item.title} 
                   fill 
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px" 
                   style={{ objectFit: 'cover' }} 

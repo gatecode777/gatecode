@@ -83,7 +83,7 @@ const Slider3D = () => {
               <div className="slider-card-3d">
                 <Image
                   src={slide.src}
-                  alt={slide.alt}
+                  alt={slide.alt} title={slide.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, 380px"
                   style={{ objectFit: 'cover' }}

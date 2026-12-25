@@ -36,7 +36,7 @@ const DigitalWhyChoose = () => {
           <div className="dm-why-choose-image">
             <img
               src="/images/path.webp"
-              alt="Digital Marketing Illustration"
+              alt="Digital Marketing Illustration" title="Digital Marketing Illustration"
               className="dm-path-illustration"
               width={500}
               height={400}

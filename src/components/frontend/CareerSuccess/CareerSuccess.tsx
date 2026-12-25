@@ -32,7 +32,7 @@ const CareerSuccess = () => {
           <div className="tech-image">
             <Image 
               src="/images/moto_img.webp" 
-              alt="Next Generation Career Success and Tech Solutions - Gatecode Technologies" 
+              alt="Next Generation Career Success and Tech Solutions - Gatecode Technologies" title="Next Generation Career Success and Tech Solutions - Gatecode Technologies" 
               width={450} 
               height={300} 
               sizes="(max-width: 768px) 100vw, 450px"

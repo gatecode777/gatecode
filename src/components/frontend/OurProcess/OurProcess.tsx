@@ -10,7 +10,7 @@ const OurProcess = () => {
       <div className="core-values__bg">
         <Image
           src="/images/our-process-bg.webp"
-          alt="Gatecode Technologies Core Values and Business Processing Timeline Background"
+          alt="Gatecode Technologies Core Values and Business Processing Timeline Background" title="Gatecode Technologies Core Values and Business Processing Timeline Background"
           fill
           sizes="100vw"
           style={{ objectFit: 'cover' }}

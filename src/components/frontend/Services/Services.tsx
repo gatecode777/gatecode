@@ -56,7 +56,7 @@ const Services = () => {
             <div className="service-card-img">
               <Image 
                 src={service.image} 
-                alt={service.alt} 
+                alt={service.alt} title={service.alt} 
                 fill 
                 sizes="(max-width: 480px) 95vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 260px" 
                 style={{ objectFit: 'cover' }} 

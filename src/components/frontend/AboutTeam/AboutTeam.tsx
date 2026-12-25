@@ -25,7 +25,7 @@ const AboutTeam = () => {
               <div className="team-card__img">
                 <Image 
                   src={m.img} 
-                  alt={m.name} 
+                  alt={m.name} title={m.name} 
                   width={400} 
                   height={400} 
                   sizes="(max-width: 768px) 100vw, 300px" 

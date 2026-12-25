@@ -38,7 +38,7 @@ const FeaturesResults = () => {
         <div className="box">
           <Image 
             src="/images/homepage.webp" 
-            alt="Damru By Namo Restaurant Homepage Design - Gatecode Technologies" 
+            alt="Damru By Namo Restaurant Homepage Design - Gatecode Technologies" title="Damru By Namo Restaurant Homepage Design - Gatecode Technologies" 
             width={380} 
             height={2000} 
             sizes="(max-width: 768px) 320px, 380px" 

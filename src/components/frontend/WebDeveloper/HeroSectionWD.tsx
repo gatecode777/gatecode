@@ -35,7 +35,7 @@ const HeroSectionWD = () => {
         <div className="wd-hero-right">
           <img
             src={heroImage}
-            alt="Website Development"
+            alt="Website Development" title="Website Development"
           />
         </div>
       </div>

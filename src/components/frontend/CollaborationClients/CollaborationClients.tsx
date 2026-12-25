@@ -14,7 +14,7 @@ const CollaborationClients = () => {
             <div className="cc-collab-logo-item">
               <Image 
                 src="/images/rmax.webp" 
-                alt="Rmax Solutions Partnership Logo - Gatecode Technologies" 
+                alt="Rmax Solutions Partnership Logo - Gatecode Technologies" title="Rmax Solutions Partnership Logo - Gatecode Technologies" 
                 width={135} 
                 height={61} 
                 className="cc-collab-logo cc-logo-rmax" 
@@ -26,7 +26,7 @@ const CollaborationClients = () => {
             <div className="cc-collab-logo-item">
               <Image 
                 src="/images/Cars24 new logo.svg" 
-                alt="CARS24 Partnership Logo - Gatecode Technologies" 
+                alt="CARS24 Partnership Logo - Gatecode Technologies" title="CARS24 Partnership Logo - Gatecode Technologies" 
                 width={175} 
                 height={36} 
                 className="cc-collab-logo cc-logo-cars24" 
@@ -52,25 +52,25 @@ const CollaborationClients = () => {
           </h2>
           <div className="cc-clients-grid">
             <a href="https://gatexpay.in/" target='_blank' rel="noopener noreferrer">
-              <Image src="/images/client-logo-1.webp" alt="Gatexpay Client Logo - Gatecode Technologies" width={1254} height={1254} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
+              <Image src="/images/client-logo-1.webp" alt="Gatexpay Client Logo - Gatecode Technologies" title="Gatexpay Client Logo - Gatecode Technologies" width={1254} height={1254} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
             </a>
             <div className="cc-client-item">
-              <Image src="/images/client-logo-2.webp" alt="Valued Enterprise Client Logo - Gatecode Technologies" width={1320} height={731} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
+              <Image src="/images/client-logo-2.webp" alt="Valued Enterprise Client Logo - Gatecode Technologies" title="Valued Enterprise Client Logo - Gatecode Technologies" width={1320} height={731} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
             </div>
             <div className="cc-client-item">
-              <Image src="/images/client-logo-3.webp" alt="Partner Business Client Logo - Gatecode Technologies" width={588} height={177} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
+              <Image src="/images/client-logo-3.webp" alt="Partner Business Client Logo - Gatecode Technologies" title="Partner Business Client Logo - Gatecode Technologies" width={588} height={177} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
             </div>
             <a href="https://cocofinasugar.com/" target='_blank' rel="noopener noreferrer">
-              <Image src="/images/client-logo-7.webp" alt="Cocofina Sugar Brand Client Logo - Gatecode Technologies" width={260} height={260} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
+              <Image src="/images/client-logo-7.webp" alt="Cocofina Sugar Brand Client Logo - Gatecode Technologies" title="Cocofina Sugar Brand Client Logo - Gatecode Technologies" width={260} height={260} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
             </a>
             <a href="https://ecobinuae.com/" target='_blank' rel="noopener noreferrer">
-              <Image src="/images/client-logo-4.webp" alt="Ecobin UAE Client Logo - Gatecode Technologies" width={1289} height={949} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
+              <Image src="/images/client-logo-4.webp" alt="Ecobin UAE Client Logo - Gatecode Technologies" title="Ecobin UAE Client Logo - Gatecode Technologies" width={1289} height={949} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
             </a>
             <a href="https://destoura.com/" target='_blank' rel="noopener noreferrer">
-              <Image src="/images/client-logo-5.webp" alt="Destoura Client Logo - Gatecode Technologies" width={1563} height={1563} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
+              <Image src="/images/client-logo-5.webp" alt="Destoura Client Logo - Gatecode Technologies" title="Destoura Client Logo - Gatecode Technologies" width={1563} height={1563} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
             </a>
             <a href="https://damrurestro.com/" target='_blank' rel="noopener noreferrer">
-              <Image src="/images/client-logo-6.webp" alt="The Damru Dynamo Pratapnagar Client Logo - Gatecode Technologies" width={290} height={290} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
+              <Image src="/images/client-logo-6.webp" alt="The Damru Dynamo Pratapnagar Client Logo - Gatecode Technologies" title="The Damru Dynamo Pratapnagar Client Logo - Gatecode Technologies" width={290} height={290} className="cc-clients-image" style={{ width: 'auto', height: 'auto' }} />
             </a>
           </div>
         </div>

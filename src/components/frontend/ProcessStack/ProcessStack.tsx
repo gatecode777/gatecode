@@ -333,7 +333,7 @@ const ProcessStack = () => {
               <div className="process-flow-card-image-wrapper">
                 <Image
                   src={step.image}
-                  alt={step.alt}
+                  alt={step.alt} title={step.alt}
                   className="process-flow-card-image"
                   width={600}
                   height={400}

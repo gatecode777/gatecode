@@ -58,7 +58,7 @@ export default function FlowProcess() {
                 <p className="fl-step__desc">{s.desc}</p>
               </div>
               <div className="fl-step__media" data-reveal="clip" style={{ '--d': 80 } as CSSVars}>
-                <Image src={s.image} alt={s.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" />
+                <Image src={s.image} alt={s.alt} title={s.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" />
               </div>
             </li>
           ))}

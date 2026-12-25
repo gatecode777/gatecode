@@ -17,7 +17,7 @@ const WhatMakesDifferent = () => {
           <div className="wmd-img-card wmd-img-card--side">
             <Image
               src="/images/wmd-data-points.webp"
-              alt="Custom Software and Digital Interaction Solutions - Gatecode Technologies"
+              alt="Custom Software and Digital Interaction Solutions - Gatecode Technologies" title="Custom Software and Digital Interaction Solutions - Gatecode Technologies"
               width={220}
               height={170}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -26,7 +26,7 @@ const WhatMakesDifferent = () => {
           <div className="wmd-img-card wmd-img-card--center">
             <Image
               src="/images/wmd-ui-ux-design.webp"
-              alt="UI UX Design Services - Gatecode Technologies"
+              alt="UI UX Design Services - Gatecode Technologies" title="UI UX Design Services - Gatecode Technologies"
               width={290}
               height={230}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -35,7 +35,7 @@ const WhatMakesDifferent = () => {
           <div className="wmd-img-card wmd-img-card--side">
             <Image
               src="/images/wmd-home-office.webp"
-              alt="Enterprise Analytics and Operations Management Workspace - Gatecode Technologies"
+              alt="Enterprise Analytics and Operations Management Workspace - Gatecode Technologies" title="Enterprise Analytics and Operations Management Workspace - Gatecode Technologies"
               width={220}
               height={170}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}

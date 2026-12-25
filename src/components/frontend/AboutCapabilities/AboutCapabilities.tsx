@@ -38,7 +38,7 @@ const AboutCapabilities = () => {
               </ul>
             </div>
             <div className="about-cap__image">
-              <img src={cap.img} alt={cap.heading} width={640} height={460} loading="lazy" />
+              <img src={cap.img} alt={cap.heading} title={cap.heading} width={640} height={460} loading="lazy" />
             </div>
           </div>
         ))}

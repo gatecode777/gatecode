@@ -71,7 +71,7 @@ const Hero = () => {
               <source media="(max-width: 768px)" srcSet="/images/hero-showcase-1-mobile.webp" />
               <img
                 src="/images/hero-showcase-1.webp"
-                alt="Modern Business Growth and IT Infrastructure - Gatecode Technologies"
+                alt="Modern Business Growth and IT Infrastructure - Gatecode Technologies" title="Modern Business Growth and IT Infrastructure - Gatecode Technologies"
                 fetchPriority="high"
                 decoding="async"
                 width={287}
@@ -84,7 +84,7 @@ const Hero = () => {
               <source media="(max-width: 768px)" srcSet="/images/hero-showcase-2-mobile.webp" />
               <img
                 src="/images/hero-showcase-2.webp"
-                alt="Professional IT and Business Support Specialist at Work - Gatecode Technologies"
+                alt="Professional IT and Business Support Specialist at Work - Gatecode Technologies" title="Professional IT and Business Support Specialist at Work - Gatecode Technologies"
                 loading="lazy"
                 decoding="async"
                 width={287}
@@ -97,7 +97,7 @@ const Hero = () => {
               <source media="(max-width: 768px)" srcSet="/images/hero-showcase-3-mobile.webp" />
               <img
                 src="/images/hero-showcase-3.webp"
-                alt="Future Ready Technology Solutions and Innovation - Gatecode Technologies"
+                alt="Future Ready Technology Solutions and Innovation - Gatecode Technologies" title="Future Ready Technology Solutions and Innovation - Gatecode Technologies"
                 loading="lazy"
                 decoding="async"
                 width={287}

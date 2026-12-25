@@ -135,7 +135,7 @@ export default function FlowWork() {
                 </div>
                 <div className="fl-case__brand">
                   <span className="fl-case__logo">
-                    <Image src={s.logo} alt={`${s.title} logo`} width={56} height={56} sizes="56px" />
+                    <Image src={s.logo} alt={`${s.title} logo`} title={`${s.title} logo`} width={56} height={56} sizes="56px" />
                   </span>
                   <h3 className="fl-case__title">{s.title}</h3>
                 </div>
@@ -165,7 +165,7 @@ export default function FlowWork() {
                   <span className="fl-browser__screen">
                     <Image
                       src={s.shot}
-                      alt={`${s.title} website designed and developed by Gatecode Technologies`}
+                      alt={`${s.title} website designed and developed by Gatecode Technologies`} title={`${s.title} website designed and developed by Gatecode Technologies`}
                       width={400}
                       height={680}
                       sizes="(max-width: 900px) 86vw, 420px"

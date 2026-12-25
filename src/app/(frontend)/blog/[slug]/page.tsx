@@ -188,7 +188,7 @@ function BlockImageGrid({ data }) {
         <img
           key={i}
           src={img.url || img}
-          alt={img.alt || `Image ${i + 1}`}
+          alt={img.alt || `Image ${i + 1}`} title={img.alt || `Image ${i + 1}`}
           className={imgClasses[i] || imgClasses[imgClasses.length - 1]}
         />
       ))}
@@ -200,7 +200,7 @@ function BlockSingleImage({ data }) {
   if (!data?.url) return null;
   return (
     <div className="article-banner" style={{ margin: '24px 0' }}>
-      <img src={data.url} alt={data.alt || ''} />
+      <img src={data.url} alt={data.alt || ''} title={data.alt || ''} />
       {data.caption && <p style={{ textAlign: 'center', fontSize: 13, color: '#888', marginTop: 6 }}>{parseFormattedText(data.caption)}</p>}
     </div>
   );
@@ -342,7 +342,7 @@ export default async function BlogDetailPage({ params }) {
         {coverImg && (
           <figure className="ar-cover" data-reveal="clip">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={coverImg} alt={blogPost.coverImageAlt || blogPost.title} width={1200} height={630} />
+            <img src={coverImg} alt={blogPost.coverImageAlt || blogPost.title} title={blogPost.coverImageAlt || blogPost.title} width={1200} height={630} />
           </figure>
         )}
         <div className="ar-grid">

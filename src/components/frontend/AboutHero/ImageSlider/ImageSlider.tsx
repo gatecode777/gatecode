@@ -105,7 +105,7 @@ const ImageSlider = () => {
                 <div className="panorama-image-wrapper">
                   <img
                     src={slide.src}
-                    alt={slide.alt}
+                    alt={slide.alt} title={slide.alt}
                     loading="lazy"
                   />
                   <div className="panorama-text-overlay">

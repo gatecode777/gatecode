@@ -308,7 +308,7 @@ export function PageHero(p: HeroProps) {
           </div>
           <div className="pg-hero__media fl-load" style={{ '--i': 5 } as CSSVars}>
             {p.image ? (
-              <Image src={p.image.src} alt={p.image.alt} fill priority sizes="(max-width: 1500px) 94vw, 1440px" className="fl-cover pg-hero__img" />
+              <Image src={p.image.src} alt={p.image.alt} title={p.image.alt} fill priority sizes="(max-width: 1500px) 94vw, 1440px" className="fl-cover pg-hero__img" />
             ) : null}
             <div className="pg-hero__media-smoke" aria-hidden="true">
               <SmokeField shapes={[p.shape, look.mix]} auto={look.auto} count={40000} spin={look.spin} pitch={look.pitch} color={look.color} size={look.size} wave={look.wave} className="fl-smoke__canvas" />
@@ -370,7 +370,7 @@ export function Intro({
       <Section id={b.id} tone={b.tone} chapter={b.chapter} className="pg-intro pg-intro--split" labelledBy={`${b.id}-t`}>
         <div className="fl-wrap pg-intro__grid">
           <div className="pg-intro__media" data-reveal="clip">
-            {image ? <Image src={image.src} alt={image.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" /> : null}
+            {image ? <Image src={image.src} alt={image.alt} title={image.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" /> : null}
           </div>
           <div>
             <Eyebrow index={b.index}>{b.eyebrow}</Eyebrow>
@@ -592,7 +592,7 @@ export function Why({
           ))}
           {image ? (
             <div className="pg-why__media" data-reveal="clip">
-              <Image src={image.src} alt={image.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" />
+              <Image src={image.src} alt={image.alt} title={image.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" />
             </div>
           ) : null}
         </div>
@@ -745,7 +745,7 @@ export function Industries({
           <div className="fl-wrap pg-ind__strip">
             {images.slice(0, 5).map((im, i) => (
               <div key={im.src} className="pg-ind__tile" data-reveal="clip" style={{ '--d': i * 60 } as CSSVars}>
-                <Image src={im.src} alt={im.alt} fill sizes="(max-width: 900px) 46vw, 18vw" className="fl-cover" />
+                <Image src={im.src} alt={im.alt} title={im.alt} fill sizes="(max-width: 900px) 46vw, 18vw" className="fl-cover" />
               </div>
             ))}
           </div>
@@ -772,7 +772,7 @@ export function Industries({
           <div className="pg-mosaic">
             {images.slice(0, 5).map((im, i) => (
               <div key={im.src} className={`pg-mosaic__tile pg-mosaic__tile--${i + 1}`} data-reveal="clip" style={{ '--d': i * 70 } as CSSVars}>
-                <Image src={im.src} alt={im.alt} fill sizes="(max-width: 900px) 46vw, 22vw" className="fl-cover" />
+                <Image src={im.src} alt={im.alt} title={im.alt} fill sizes="(max-width: 900px) 46vw, 22vw" className="fl-cover" />
               </div>
             ))}
           </div>
@@ -864,7 +864,7 @@ export function Pair({ cards, ...b }: BlockBase & { cards: { title: string; text
             <article key={c.title} className="pg-pair__card" data-reveal style={{ '--d': i * 100 } as CSSVars}>
               {c.image ? (
                 <div className="pg-pair__media">
-                  <Image src={c.image.src} alt={c.image.alt} fill sizes="(max-width: 900px) 92vw, 44vw" className="fl-cover" />
+                  <Image src={c.image.src} alt={c.image.alt} title={c.image.alt} fill sizes="(max-width: 900px) 92vw, 44vw" className="fl-cover" />
                 </div>
               ) : null}
               <h3 className="pg-pair__title">{c.title}</h3>
@@ -904,7 +904,7 @@ export function MediaCards({
             const body = (
               <>
                 <div className="pg-mcards__media" data-reveal="clip" style={{ '--d': i * 70 } as CSSVars}>
-                  <Image src={it.image.src} alt={it.image.alt} fill sizes="(max-width: 900px) 92vw, 25vw" className="fl-cover" />
+                  <Image src={it.image.src} alt={it.image.alt} title={it.image.alt} fill sizes="(max-width: 900px) 92vw, 25vw" className="fl-cover" />
                 </div>
                 <span className="pg-num">{pad(i + 1)}</span>
                 <h3 className="pg-card__title">{it.title}</h3>
@@ -970,7 +970,7 @@ export function Lines({
               </ul>
               {r.image ? (
                 <div className="pg-lines__media" data-reveal="clip">
-                  <Image src={r.image.src} alt={r.image.alt} fill sizes="(max-width: 900px) 92vw, 22vw" className="fl-cover" />
+                  <Image src={r.image.src} alt={r.image.alt} title={r.image.alt} fill sizes="(max-width: 900px) 92vw, 22vw" className="fl-cover" />
                 </div>
               ) : null}
             </li>
@@ -1013,7 +1013,7 @@ export function MediaSteps({
                 <p className="fl-step__desc"><Rich text={s.desc} /></p>
               </div>
               <div className="fl-step__media" data-reveal="clip" style={{ '--d': 80 } as CSSVars}>
-                <Image src={s.image.src} alt={s.image.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" />
+                <Image src={s.image.src} alt={s.image.alt} title={s.image.alt} fill sizes="(max-width: 900px) 92vw, 40vw" className="fl-cover" />
               </div>
             </li>
           ))}

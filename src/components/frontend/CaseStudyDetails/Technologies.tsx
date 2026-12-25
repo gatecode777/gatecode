@@ -33,7 +33,7 @@ export default function Technologies() {
         {techData.map((tech, index) => (
           <div className="tech-item" key={index}>
             <div className={`tech-circle ${index === 0 ? "active" : ""}`}>
-              <img src={tech.img} alt={tech.name} width={40} height={40} loading="lazy" />
+              <img src={tech.img} alt={tech.name} title={tech.name} width={40} height={40} loading="lazy" />
             </div>
             <p>{tech.name}</p>
           </div>

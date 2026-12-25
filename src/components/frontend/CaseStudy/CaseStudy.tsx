@@ -66,7 +66,7 @@ function CaseStudy({ studies: initialStudies, hideHero = false }) {
       <div className="cs-hero" style={{ backgroundImage: `url(${heroBg})` }}>
         <Image 
           src={heroMan} 
-          alt="Professional IT Consultant Analyzing Case Studies - Gatecode Technologies" 
+          alt="Professional IT Consultant Analyzing Case Studies - Gatecode Technologies" title="Professional IT Consultant Analyzing Case Studies - Gatecode Technologies" 
           width={600} 
           height={700} 
           priority 
@@ -113,7 +113,7 @@ function CaseStudy({ studies: initialStudies, hideHero = false }) {
                 <div className="cs-card__image-wrapper">
                   <Image 
                     src={study.thumbnail} 
-                    alt={`${study.title} - Gatecode Technologies Case Study Success`} 
+                    alt={`${study.title} - Gatecode Technologies Case Study Success`} title={`${study.title} - Gatecode Technologies Case Study Success`} 
                     width={600} 
                     height={400} 
                     className="cs-card__image" 

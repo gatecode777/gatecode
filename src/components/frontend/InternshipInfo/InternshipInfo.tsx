@@ -37,7 +37,7 @@ const InternshipInfo = () => {
           <div className="benefits-image">
             <Image 
               src="/images/bird_img.webp" 
-              alt="Professional IT and Software Internship Benefits - Gatecode Technologies" 
+              alt="Professional IT and Software Internship Benefits - Gatecode Technologies" title="Professional IT and Software Internship Benefits - Gatecode Technologies" 
               width={280} 
               height={280} 
               style={{ width: '100%', height: 'auto' }}
