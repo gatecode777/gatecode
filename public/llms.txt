@@ -1,0 +1,172 @@
+# Gatecode Technologies
+
+> Gatecode Technologies Pvt. Ltd. is an IT services and software development company based in Jaipur, Rajasthan, India. It builds custom websites, mobile apps, and business software, and provides UI/UX design, graphic design, digital marketing, accounting, BPO, and data management services for businesses across India.
+
+## Company Facts
+
+- Website: https://www.gatecode.in
+- Sitemap: https://www.gatecode.in/sitemap.xml
+- Email: info@gatecode.in
+- Phone: +918502888838
+- Address: 412, Sumer Nagar, Mansarovar, Jaipur, Rajasthan 302020, India
+- Service Area: India (dedicated city pages for Jaipur, Delhi, Gurugram, Mumbai, and Pune)
+- Core Tech Stack: React, Next.js, Node.js, MongoDB, WordPress
+- Social Profiles:
+  - LinkedIn: https://in.linkedin.com/company/gatecode-technologies
+  - X (Twitter): https://x.com/gatecodein
+  - Instagram: https://www.instagram.com/gatecode_technologies_pvt/
+  - Facebook: https://www.facebook.com/people/Gatecode-Technologies-Private-Limited/61583453039836/
+
+## Core Pages
+
+- [Home](https://www.gatecode.in/): Overview of Gatecode Technologies, services, selected client work, and contact options.
+- [About](https://www.gatecode.in/about): Company overview, capabilities, and team background.
+- [Services](https://www.gatecode.in/services): Full index of all 9 service lines and sub-services.
+- [Portfolio](https://www.gatecode.in/portfolio): Showcase of client projects across web, software, mobile, UI/UX, SEO, and graphic design.
+- [Case Studies](https://www.gatecode.in/case-study): Detailed breakdowns of delivered client projects.
+- [Engagement Process](https://www.gatecode.in/engagement-process): Agile workflows, delivery models, and collaboration process.
+- [Get Started](https://www.gatecode.in/get-started): Project enquiry and consultation request page.
+- [Contact](https://www.gatecode.in/contact): Direct contact details and enquiry form.
+- [Careers](https://www.gatecode.in/careers): Open roles and working at Gatecode Technologies.
+- [Internship](https://www.gatecode.in/internship): Hands-on IT internship program in software development, web design, and digital marketing.
+
+## Services
+
+### Web Development
+- [Web Development](https://www.gatecode.in/services/web-development): Fast, responsive, search-friendly websites, from custom builds to CMS-powered sites.
+- [Custom Website Development](https://www.gatecode.in/services/web-development/custom-website-development): Tailored web applications and business websites built to spec.
+- [CMS Website Development](https://www.gatecode.in/services/web-development/cms-website-development): Easy-to-edit content-managed websites.
+
+### Software Development
+- [Software Development](https://www.gatecode.in/services/software-development): Custom business software, system integrations, and long-term support.
+- [Scalable Solutions](https://www.gatecode.in/services/software-development/scalable-solutions): Architecture and applications engineered to grow with business load.
+- [System Integration](https://www.gatecode.in/services/software-development/system-integration): Connecting CRM, ERP, accounting, payment, and third-party APIs.
+- [Ongoing Support](https://www.gatecode.in/services/software-development/ongoing-support): Post-launch maintenance, bug fixes, security updates, and feature enhancements.
+
+### Mobile App Development
+- [Mobile App Development](https://www.gatecode.in/services/mobile-app-development): Android, iOS, and cross-platform apps from design to store launch.
+- [Android App Development](https://www.gatecode.in/services/mobile-app-development/android-development): Custom native Android applications built for performance and Play Store delivery.
+
+### UI/UX Design
+- [UI/UX Design](https://www.gatecode.in/services/ui-ux-design): Research-led interface and experience design for websites and apps.
+- [UI Design](https://www.gatecode.in/services/ui-ux-design/ui-design): Visual interface design systems and responsive layouts.
+- [UX Design](https://www.gatecode.in/services/ui-ux-design/ux-design): User flows, information architecture, and usability engineering.
+- [User Research](https://www.gatecode.in/services/ui-ux-design/user-research): Discovery and testing to validate product decisions.
+- [Wireframing & Prototyping](https://www.gatecode.in/services/ui-ux-design/wireframing): Interactive wireframes and prototypes before development.
+
+### Graphic Design
+- [Graphic Design](https://www.gatecode.in/services/graphic-design): Logos, brand identities, social creatives, packaging, and motion graphics.
+- [Logo Design](https://www.gatecode.in/services/graphic-design/logo-design): Custom brand marks and logotypes.
+- [Brand Identity](https://www.gatecode.in/services/graphic-design/brand-identity): Cohesive visual identity systems and guidelines.
+- [Social Media Design](https://www.gatecode.in/services/graphic-design/social-media-design): Campaign visuals and templates for social platforms.
+- [Banner & Poster Design](https://www.gatecode.in/services/graphic-design/banner-design): Digital and print promotional graphics.
+- [Packaging Design](https://www.gatecode.in/services/graphic-design/packaging-design): Product packaging visuals and layouts.
+- [Motion Graphics](https://www.gatecode.in/services/graphic-design/motion-graphics): Animated visuals for web and social media.
+
+### Digital Marketing
+- [Digital Marketing](https://www.gatecode.in/services/digital-marketing): Search, social, content, and email marketing focused on qualified leads.
+- [SEO](https://www.gatecode.in/services/digital-marketing/seo): Technical, on-page, and local search engine optimization.
+- [Search Engine Marketing (SEM)](https://www.gatecode.in/services/digital-marketing/sem): Paid search and PPC campaign management.
+- [Social Media Marketing (SMM)](https://www.gatecode.in/services/digital-marketing/smm): Paid and organic social media campaigns.
+- [Social Media Optimisation (SMO)](https://www.gatecode.in/services/digital-marketing/smo): Profile, content, and engagement optimization across social channels.
+- [Content Marketing](https://www.gatecode.in/services/digital-marketing/content-marketing): Content strategy and organic growth campaigns.
+- [Content Writing](https://www.gatecode.in/services/digital-marketing/content-writing): Website copy, blog articles, and SEO content.
+- [Email Marketing](https://www.gatecode.in/services/digital-marketing/email-marketing): Automated and campaign-based email outreach.
+- [Lead Generation](https://www.gatecode.in/services/digital-marketing/lead-generation): Inbound and outbound funnel optimization.
+- [Brand Strategy](https://www.gatecode.in/services/digital-marketing/brand-strategy): Positioning and messaging for digital growth.
+
+### Accounting
+- [Accounting](https://www.gatecode.in/services/accounting): Bookkeeping, taxation, audit support, and financial planning.
+- [Financial Management](https://www.gatecode.in/services/accounting/financial-management): Ongoing accounting operations and reporting.
+- [Financial Solutions](https://www.gatecode.in/services/accounting/financial-solutions): Tailored financial workflows and advisory support.
+- [Taxation](https://www.gatecode.in/services/accounting/taxation): Tax preparation, filings, and compliance support.
+- [Audit & Compliance](https://www.gatecode.in/services/accounting/audit-compliance): Audit preparation and statutory compliance assistance.
+
+### BPO Services
+- [BPO Services](https://www.gatecode.in/services/bpo-services): Call center, back office, and technical support teams.
+- [Call Center](https://www.gatecode.in/services/bpo-services/call-center): Inbound and outbound customer communication support.
+- [Back Office](https://www.gatecode.in/services/bpo-services/back-office): Operational and administrative process outsourcing.
+- [Technical Support](https://www.gatecode.in/services/bpo-services/technical-support): Dedicated customer and product technical assistance.
+- [Custom Support](https://www.gatecode.in/services/bpo-services/custom-support): Tailored support workflows matched to business needs.
+
+### Data Management
+- [Data Management](https://www.gatecode.in/services/data-management): Data entry, cleansing, migration, analysis, and digitization.
+- [Data Entry](https://www.gatecode.in/services/data-management/data-entry): Accurate structured data entry services.
+- [Data Cleansing](https://www.gatecode.in/services/data-management/data-cleansing): Deduplication, standardization, and validation of datasets.
+- [Data Processing](https://www.gatecode.in/services/data-management/data-processing): High-volume data transformation and structuring.
+- [Data Migration](https://www.gatecode.in/services/data-management/data-migration): Safe transfer of records between legacy and modern systems.
+- [Data Analysis](https://www.gatecode.in/services/data-management/data-analysis): Reporting and actionable insights from business data.
+- [CRM Data Management](https://www.gatecode.in/services/data-management/crm-data): Keeping customer and pipeline records clean and current.
+- [Document Digitisation](https://www.gatecode.in/services/data-management/document-digitization): Converting physical and unstructured records to digital formats.
+- [Excel Management](https://www.gatecode.in/services/data-management/excel-management): Spreadsheet structuring, reporting, and cleanup.
+
+## Solutions
+
+- [App Development](https://www.gatecode.in/app-development): Custom native iOS, Android, and cross-platform mobile applications.
+- [Website Development](https://www.gatecode.in/website-development): Fast, conversion-focused custom websites and e-commerce platforms.
+- [Custom Software](https://www.gatecode.in/custom-software): Custom CRM and business software solutions.
+- [Technology & Connected Banking](https://www.gatecode.in/technology-banking): Core banking systems, digital lending platforms, UPI/NACH API integrations, and RBI-compliant fintech solutions.
+- [CRM & Custom Software Engineering](https://www.gatecode.in/crm-custom-software): Tailored CRM systems, ERP portals, and enterprise automation engines.
+
+## Technical Expertise
+
+- [Web Developers](https://www.gatecode.in/expertise/web-developers): Full-stack, frontend, backend, and custom web app developers.
+- [App Developers](https://www.gatecode.in/expertise/app-developers): Native and cross-platform mobile application specialists.
+- [E-Commerce & CMS](https://www.gatecode.in/expertise/e-commerce-cms): Shopify, WooCommerce, Magento, and CMS engineering.
+- [JavaScript Developers](https://www.gatecode.in/expertise/javascript-developers): React, Next.js, Node.js, and modern JavaScript specialists.
+- [UI/UX Designers](https://www.gatecode.in/expertise/ui-ux-designers): Research, Figma prototyping, and interface design experts.
+- [Graphic Designers](https://www.gatecode.in/expertise/graphic-designers): Branding, social creative, packaging, and visual designers.
+- [Digital Marketers](https://www.gatecode.in/expertise/digital-marketer): SEO, PPC, and performance growth marketing specialists.
+
+## Locations
+
+- [Locations](https://www.gatecode.in/locations): Cities served across India by Gatecode Technologies.
+- [Jaipur](https://www.gatecode.in/locations/jaipur): Software development, web, app, and IT services in Jaipur (headquarters).
+- [Delhi](https://www.gatecode.in/locations/delhi): Software development and IT services for businesses in Delhi.
+- [Gurugram](https://www.gatecode.in/locations/gurugram): Software development and IT services for businesses in Gurugram.
+- [Mumbai](https://www.gatecode.in/locations/mumbai): Software development and IT services for businesses in Mumbai.
+- [Pune](https://www.gatecode.in/locations/pune): Software development and IT services for businesses in Pune.
+
+## Case Studies
+
+- [Valnqix](https://www.gatecode.in/case-study/valnqix): B2B marketplace for IT hardware, built from scratch.
+- [Finoxis](https://www.gatecode.in/case-study/finoxis): Wholesale B2B marketplace for Indian manufacturers and buyers.
+- [Kortya Pay](https://www.gatecode.in/case-study/kortya-pay): Digital wallet and payments web app, with the mobile app in development.
+- [Vipul Stone Suppliers](https://www.gatecode.in/case-study/vipul-stone-suppliers): Custom ERP web app for a natural stone business.
+- [Vedvet](https://www.gatecode.in/case-study/vedvet-seo): SEO and technical fixes for an animal health exporter.
+- [Sanjeevani ENT Hospital](https://www.gatecode.in/case-study/sanjeevani-ent-hospital-seo): Local SEO and technical fixes for an ENT hospital in Jhotwara, Jaipur.
+- [Damru By Namo](https://www.gatecode.in/case-study/damru-by-namo): Restaurant website with online ordering and banquet booking.
+- [Ecobin](https://www.gatecode.in/case-study/eco-bin): Corporate website for an environmental services company in Dubai.
+- [Cocofina Sugar](https://www.gatecode.in/case-study/cocofina-sugar): E-commerce website for coconut sugar products.
+
+## Blog
+
+- [Blog Hub](https://www.gatecode.in/blog): Articles, guides, and insights across software, web, mobile, UI/UX, SEO, accounting, and BPO.
+
+### Blog Categories
+- [IT & Technology Trends](https://www.gatecode.in/blog/category/it-technology-trends)
+- [Web & Software Development](https://www.gatecode.in/blog/category/web-software-development)
+- [Enterprise Software & CRM](https://www.gatecode.in/blog/category/enterprise-software-crm)
+- [Mobile App Development](https://www.gatecode.in/blog/category/mobile-app-development)
+- [Digital Marketing & SEO](https://www.gatecode.in/blog/category/digital-marketing-seo)
+- [Finance & Accounting](https://www.gatecode.in/blog/category/finance-accounting)
+- [UI/UX & Web Design](https://www.gatecode.in/blog/category/ui-ux-web-design)
+- [BPO & Business Outsourcing](https://www.gatecode.in/blog/category/bpo-business-outsourcing)
+
+### Featured Articles
+- [Google Core Update December 2026: What Changed & SEO Guide](https://www.gatecode.in/blog/google-core-update-december-2026-what-changed-seo-guide-gatecode-technologies): Comparison with November's rollout and 5-step SEO recovery checklist.
+- [Latest Google Update 2026: Complete SEO Guide](https://www.gatecode.in/blog/latest-google-update-2026-complete-seo-guide): Breakdown of the Nov & Dec 2026 Google Core Updates.
+- [UI/UX Design: A Complete Guide to Creating Better Digital Experiences](https://www.gatecode.in/blog/uiux-design-a-complete-guide-to-creating-better-digital-experiences-for-businesses): User research, wireframing, UI design, and UX strategies.
+- [What Is Web Development? A Complete Guide for Businesses in 2026](https://www.gatecode.in/blog/what-is-web-development-a-complete-guide-for-businesses-in-2026): Process, tech stacks, UI/UX, and frontend vs. backend.
+- [Custom CRM Development: Benefits, Essential Features & Cost Guide](https://www.gatecode.in/blog/custom-crm-development-benefits-features-cost): Benefits, features, and CRM development cost in India.
+- [Mobile App Development Cost in India](https://www.gatecode.in/blog/mobile-app-development-cost-in-india): Cost estimates for custom Android and iOS app development.
+- [10 Signs Your Business Needs Custom Software Solutions](https://www.gatecode.in/blog/signs-your-business-needs-custom-software): Workflow automation, integrations, and when to go custom.
+- [B2B Digital Marketing Strategies](https://www.gatecode.in/blog/b2b-digital-marketing-strategies): SEO, performance marketing, and inbound lead generation.
+- [How Outsourced Accounting Saves Time & Money](https://www.gatecode.in/blog/how-outsourced-accounting-saves-time-and-money): Outsourced accounting and bookkeeping for growing businesses.
+- [How BPO Services Help Startups Scale Faster](https://www.gatecode.in/blog/how-bpo-services-help-startups-scale-faster): Customer support and back-office outsourcing.
+
+## Optional
+
+- [Privacy Policy](https://www.gatecode.in/privacy-policy): How Gatecode Technologies collects, uses, and safeguards personal information.
+- [Terms & Conditions](https://www.gatecode.in/terms-and-conditions): Terms governing use of the Gatecode Technologies website and services.
+- [Cookie Policy](https://www.gatecode.in/cookie-policy): How cookies and similar technologies are used on the site.

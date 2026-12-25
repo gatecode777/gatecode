@@ -29,7 +29,7 @@ function LogoRow({ copy }: { copy: number }) {
         const img = (
           <Image
             src={l.src}
-            alt={hidden ? '' : l.alt}
+            alt={l.alt}
             width={l.w}
             height={l.h}
             sizes="240px"

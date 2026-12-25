@@ -62,7 +62,7 @@ export default function FlowHero() {
           <div className="fl-hero__frame">
             <Image
               src="/images/engage-hero-team.webp"
-              alt=""
+              alt="Gatecode Technologies team collaborating on software and IT projects"
               fill
               sizes="100vw"
               loading="eager"

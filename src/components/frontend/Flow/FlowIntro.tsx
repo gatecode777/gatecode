@@ -4,7 +4,7 @@ export default function FlowIntro() {
     <div className="fl-intro" aria-hidden="true">
       <div className="fl-intro__inner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="fl-intro__logo" src="/images/gatecode.webp" alt="" width={767} height={384} decoding="sync" />
+        <img className="fl-intro__logo" src="/images/gatecode.webp" alt="Gatecode Technologies logo" width={767} height={384} decoding="sync" />
         <div className="fl-intro__bar">
           <span />
         </div>
